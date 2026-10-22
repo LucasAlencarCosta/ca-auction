@@ -1,14 +1,14 @@
-import { createTestApp } from './app';
+import { createTestApp, TestApp } from './app';
 
-describe('esqueleto da API', () => {
-  let t: Awaited<ReturnType<typeof createTestApp>>;
+describe('API skeleton', () => {
+  let t: TestApp;
   beforeAll(async () => { t = await createTestApp(); });
   afterAll(async () => { await t.close(); });
-  it('GET /api/time devolve o relógio do servidor', async () => {
+  it('GET /api/time returns the server clock', async () => {
     const r = await t.http().get('/api/time').expect(200);
     expect(new Date(r.body.serverNow).getTime()).toBeGreaterThan(0);
   });
-  it('banco isolado migrado', async () => {
-    expect(await t.prisma.role.count()).toBe(2); // papéis semeados na subida (RbacService)
+  it('seeds the initial roles on boot', async () => {
+    expect(await t.prisma.role.count()).toBe(2);
   });
 });

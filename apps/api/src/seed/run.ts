@@ -1,8 +1,8 @@
 import 'reflect-metadata';
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from '../app.module';
-import { PrismaService } from '../common/prisma.service';
-import { ClockService } from '../common/clock.service';
+import { PrismaService } from '../shared/prisma.service';
+import { ClockService } from '../shared/clock.service';
 import { seedScenario } from './scenario';
 
 /** npm run db:seed -w @leiloes/api */

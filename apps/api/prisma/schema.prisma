@@ -7,7 +7,7 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-// ---- Contas, papéis e permissões (RN-PRM: dados, não regra fixa) ----
+// ---- Auth domain: users, roles and permissions (BR-RBAC: data, not hard-coded rules) ----
 model Role {
   id           String           @id @default(uuid())
   name         String           @unique
@@ -15,105 +15,114 @@ model Role {
   users        User[]
   permissions  RolePermission[]
 }
+
 model Permission {
   id    String           @id @default(uuid())
   key   String           @unique
   roles RolePermission[]
 }
+
 model RolePermission {
   roleId       String
   permissionId String
   role         Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
   permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
   @@id([roleId, permissionId])
 }
+
 model User {
-  id           String        @id @default(uuid())
-  email        String        @unique
-  passwordHash String
-  displayName  String
-  roleId       String
-  role         Role          @relation(fields: [roleId], references: [id])
-  createdAt    DateTime      @default(now())
-  wallet       Wallet?
+  id            String        @id @default(uuid())
+  email         String        @unique
+  passwordHash  String
+  displayName   String
+  roleId        String
+  role          Role          @relation(fields: [roleId], references: [id])
+  createdAt     DateTime      @default(now())
+  wallet        Wallet?
   walletEntries WalletEntry[]
-  lots         Lot[]         @relation("SellerLots")
-  bids         Bid[]
+  lots          Lot[]         @relation("SellerLots")
+  bids          Bid[]
 }
 
-// ---- Carteira (valores em centavos) ----
+// ---- Payments domain: wallet and ledger (amounts in cents) ----
 model Wallet {
   userId         String @id
-  totalCents     Int    @default(0) // depositado menos arremates pagos (+ recebimentos, p/ leiloeiro)
-  committedCents Int    @default(0) // soma dos lances com que lidera lotes abertos
+  totalCents     Int    @default(0) // deposited minus paid (plus received, for auctioneers)
+  committedCents Int    @default(0) // sum of the bids the user currently leads
   user           User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
   @@map("wallets")
 }
+
 model WalletEntry {
-  id          String   @id @default(uuid())
-  userId      String
-  type        String   // DEPOSIT | COMMIT | RELEASE | SETTLEMENT_DEBIT | SETTLEMENT_CREDIT
-  amountCents Int
-  lotId       String?
-  description String
+  id             String   @id @default(uuid())
+  userId         String
+  type           String // DEPOSIT | COMMIT | RELEASE | SETTLEMENT_DEBIT | SETTLEMENT_CREDIT
+  amountCents    Int
+  lotId          String?
+  lotTitle       String?
   idempotencyKey String?
-  createdAt   DateTime @default(now())
-  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  @@index([userId, createdAt])
+  createdAt      DateTime @default(now())
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
   @@unique([userId, idempotencyKey])
+  @@index([userId, createdAt])
   @@map("wallet_entries")
 }
 
-// ---- Catálogo externo: cópia das consultas recentes (RN-EXT-03) ----
+// ---- Catalog domain: copy of recently viewed external items (BR-EXT-03) ----
 model CatalogItemCache {
   source    String
   sourceId  String
-  snapshot  Json     // CatalogItem normalizado (sem inActiveLot/fromCache)
+  snapshot  Json // normalized CatalogItem (without inActiveLot/fromCache)
   fetchedAt DateTime @default(now())
+
   @@id([source, sourceId])
   @@map("catalog_item_cache")
 }
 
-// ---- Lotes ----
+// ---- Auctions domain ----
 model Lot {
-  id               String    @id @default(uuid())
-  sellerId         String
-  seller           User      @relation("SellerLots", fields: [sellerId], references: [id])
-  // cópia completa do item no momento da criação (RN-LOT-01 / EXT-02)
-  source           String
-  sourceItemId     String
-  title            String
-  subtitle         String
-  imageUrl         String?
-  attributes       Json
-  sourceUrl        String
-  credits          String
-  description      String?
-  startingBidCents Int
+  id                String       @id @default(uuid())
+  sellerId          String
+  seller            User         @relation("SellerLots", fields: [sellerId], references: [id])
+  // full copy of the item at creation time (BR-LOT-01 / BR-EXT-02)
+  source            String
+  sourceItemId      String
+  title             String
+  subtitle          String
+  imageUrl          String?
+  attributes        Json
+  sourceUrl         String
+  description       String?
+  startingBidCents  Int
   minIncrementCents Int
-  startsAt         DateTime
-  originalEndsAt   DateTime
-  endsAt           DateTime  // fim vigente
-  extendedMs       Int       @default(0)
-  // estado do leilão
-  currentBidCents  Int?
-  leaderId         String?
-  bidCount         Int       @default(0)
-  cancelledAt      DateTime?
-  closedAt         DateTime? // preenchido pela liquidação (F08)
-  outcome          String?   // SOLD | UNSOLD
-  winnerId         String?
-  finalCents       Int?
-  chainHead        String?   // hash do último AuditEntry (RN-AUD-04)
-  createdAt        DateTime  @default(now())
-  bids             Bid[]
-  audit            AuditEntry[]
-  receipt          Receipt?
+  startsAt          DateTime
+  originalEndsAt    DateTime
+  endsAt            DateTime // current end
+  extendedMs        Int          @default(0)
+  // auction state
+  currentBidCents   Int?
+  leaderId          String?
+  bidCount          Int          @default(0)
+  cancelledAt       DateTime?
+  closedAt          DateTime? // set by settlement
+  outcome           String? // SOLD | UNSOLD
+  winnerId          String?
+  finalCents        Int?
+  chainHead         String? // hash of the last audit entry (BR-AUD-04)
+  createdAt         DateTime     @default(now())
+  bids              Bid[]
+  audit             AuditEntry[]
+  receipt           Receipt?
+
   @@index([endsAt])
   @@index([startsAt])
   @@index([sellerId])
   @@map("lots")
 }
+
 model Bid {
   id             String   @id @default(uuid())
   lotId          String
@@ -121,34 +130,35 @@ model Bid {
   bidderId       String
   amountCents    Int
   idempotencyKey String?
-  createdAt      DateTime // relógio do servidor (Clock)
+  createdAt      DateTime // server clock (ClockService)
   lot            Lot      @relation(fields: [lotId], references: [id], onDelete: Cascade)
   bidder         User     @relation(fields: [bidderId], references: [id])
+
   @@unique([lotId, seq])
   @@unique([bidderId, lotId, idempotencyKey])
   @@index([bidderId])
   @@map("bids")
 }
 
-// ---- Histórico à prova de adulteração (F10): cadeia de hashes por lote ----
+// ---- Audit domain: tamper-evident hash chain per lot ----
 model AuditEntry {
   id        String   @id @default(uuid())
   lotId     String
-  seq       Int      // 1, 2, 3... por lote (lances, prorrogações, cancelamento, fechamento)
-  type      String   // BID | EXTENSION | CANCELLED | CLOSED
-  payload   Json     // cópia imutável do fato (para BID: bidId, bidderId, amountCents, at)
+  seq       Int // 1, 2, 3... per lot (bids, extensions, cancellation, closing)
+  type      String // BID | EXTENSION | CANCELLED | CLOSED
+  payload   Json // immutable copy of the fact (for BID: bidId, bidderId, amountCents, at)
   prevHash  String
   hash      String
   createdAt DateTime
   lot       Lot      @relation(fields: [lotId], references: [id], onDelete: Cascade)
+
   @@unique([lotId, seq])
   @@map("audit_entries")
 }
 
-// ---- Comprovante (F08/F09) ----
 model Receipt {
   id          String   @id @default(uuid())
-  code        String   @unique // imprevisível (ex.: 12 caracteres aleatórios)
+  code        String   @unique // unguessable (random)
   lotId       String   @unique
   winnerId    String
   sellerId    String
@@ -157,5 +167,6 @@ model Receipt {
   chainHead   String
   issuedAt    DateTime
   lot         Lot      @relation(fields: [lotId], references: [id], onDelete: Cascade)
+
   @@map("receipts")
 }

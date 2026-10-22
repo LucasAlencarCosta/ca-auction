@@ -2,7 +2,7 @@ import 'reflect-metadata';
 import { NestFactory } from '@nestjs/core';
 import cookieParser from 'cookie-parser';
 import { AppModule } from './app.module';
-import { AllExceptionsFilter } from './common/exception.filter';
+import { AllExceptionsFilter } from './shared/exception.filter';
 import { cfg } from './config';
 
 export async function createApp() {
@@ -15,6 +15,6 @@ export async function createApp() {
 async function bootstrap() {
   const app = await createApp();
   await app.listen(cfg().port);
-  console.log(`API em http://localhost:${cfg().port}/api`);
+  console.log(`API on http://localhost:${cfg().port}/api`);
 }
 if (require.main === module) bootstrap();

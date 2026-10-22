@@ -4,12 +4,12 @@ import { INestApplication } from '@nestjs/common';
 import cookieParser from 'cookie-parser';
 import request from 'supertest';
 import { AppModule } from '../src/app.module';
-import { AllExceptionsFilter } from '../src/common/exception.filter';
-import { PrismaService } from '../src/common/prisma.service';
-import { ClockService } from '../src/common/clock.service';
+import { AllExceptionsFilter } from '../src/shared/exception.filter';
+import { PrismaService } from '../src/shared/prisma.service';
+import { ClockService } from '../src/shared/clock.service';
 import { createTestDb } from './db';
 
-/** App Nest completo em banco isolado. Uso: const t = await createTestApp(); ... await t.close(); */
+/** Full Nest app on an isolated database. Usage: const t = await createTestApp(); ... await t.close(); */
 export async function createTestApp(env: Record<string, string> = {}) {
   const db = await createTestDb();
   process.env.DATABASE_URL = db.url;
@@ -29,3 +29,4 @@ export async function createTestApp(env: Record<string, string> = {}) {
     async close() { await app.close(); await db.drop(); },
   };
 }
+export type TestApp = Awaited<ReturnType<typeof createTestApp>>;

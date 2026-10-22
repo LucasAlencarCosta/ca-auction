@@ -1,15 +1,15 @@
-/** Constantes de negócio (ver docs/ESPECIFICACAO.md, seção 4). */
+/** Business constants (see docs/product/requirements.md, business rules). */
 export const RULES = {
-  MIN_LOT_DURATION_MS: 5 * 60_000, // RN-LOT-03
-  EXTENSION_WINDOW_MS: 2 * 60_000, // RN-TMP-01: janela de anti-sniping
-  EXTENSION_STEP_MS: 2 * 60_000, // RN-TMP-01: soma ao fim vigente (opção B)
-  MAX_TOTAL_EXTENSION_MS: 10 * 60_000, // RN-TMP-02: soma máxima de prorrogação por lote
-  VISITOR_POLL_MS: 5_000, // RN-PER-03
-  VITRINE_POLL_MS: 10_000, // RN-PER-04
-  MAX_DEPOSIT_CENTS: 100_000_000, // R$ 1.000.000,00 por depósito
+  MIN_LOT_DURATION_MS: 5 * 60_000, // BR-LOT-03
+  EXTENSION_WINDOW_MS: 2 * 60_000, // BR-TIME-01: anti-sniping window
+  EXTENSION_STEP_MS: 2 * 60_000, // BR-TIME-01: added to the current end (option B)
+  MAX_TOTAL_EXTENSION_MS: 10 * 60_000, // BR-TIME-02: max accumulated extension per lot
+  VISITOR_POLL_MS: 5_000, // BR-PERF-03
+  SHOWCASE_POLL_MS: 10_000, // BR-PERF-04
+  MAX_DEPOSIT_CENTS: 100_000_000, // R$ 1,000,000.00 per deposit
   MIN_PASSWORD_LENGTH: 8,
   PAGE_SIZE: 12,
-  TURNSTILE_PASS_TTL_MS: 4 * 60_000, // RN-SEG-04/05: passe de leitura renovado antes dos 5 min do token
+  TURNSTILE_PASS_TTL_MS: 4 * 60_000, // BR-SEC-04/05: read pass renewed before the 5 min token window
 } as const;
 
 export type LotState = 'SCHEDULED' | 'LIVE' | 'ENDED' | 'CANCELLED';
@@ -18,7 +18,7 @@ export type LotOutcome = 'SOLD' | 'UNSOLD';
 type Dateish = Date | string | number;
 const t = (d: Dateish) => new Date(d).getTime();
 
-/** RN-LOT-05. O fim é exclusivo: em `endsAt` exato o lote já está ENDED (RN-LAN-01). */
+/** BR-LOT-05. The end is exclusive: at exactly `endsAt` the lot is already ENDED (BR-BID-01). */
 export function lotState(
   l: { startsAt: Dateish; endsAt: Dateish; cancelledAt?: Dateish | null; closedAt?: Dateish | null },
   now: Dateish,
@@ -31,7 +31,7 @@ export function lotState(
   return 'ENDED';
 }
 
-/** Menor lance aceito agora (RN-LAN-02/03). */
+/** Lowest bid accepted right now (BR-BID-02/03). */
 export const minAcceptableBid = (l: {
   currentBidCents: number | null;
   startingBidCents: number;
@@ -39,8 +39,8 @@ export const minAcceptableBid = (l: {
 }): number => (l.currentBidCents == null ? l.startingBidCents : l.currentBidCents + l.minIncrementCents);
 
 /**
- * RN-TMP-01/02: lance aceito quando restam <= 2 min soma 2 min ao fim vigente,
- * até 10 min de prorrogação acumulada. Passado o limite o fim não muda.
+ * BR-TIME-01/02: a bid accepted with <= 2 min left adds 2 min to the current end,
+ * up to 10 min of accumulated extension. Past the cap the end no longer moves.
  */
 export function computeExtension(
   endsAt: Dateish,

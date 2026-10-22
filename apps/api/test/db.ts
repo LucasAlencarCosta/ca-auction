@@ -3,8 +3,8 @@ import { randomBytes } from 'crypto';
 
 const BASE = process.env.TEST_DB_ADMIN_URL ?? 'postgresql://lucascosta@localhost:5432';
 /**
- * Cria um banco isolado a partir do template migrado (leiloes_template) para cada suíte.
- * Se o template estiver desatualizado: `npm run db:template -w @leiloes/api`.
+ * Creates an isolated database for each suite from the migrated template (leiloes_template).
+ * If the template is stale: `npm run db:template -w @leiloes/api`.
  */
 export async function createTestDb() {
   const name = `leiloes_t_${randomBytes(5).toString('hex')}`;

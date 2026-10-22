@@ -1,18 +1,18 @@
 import type { LotRoom, BidRow, Wallet } from './dto';
 
-/** Tempo real (Socket.IO). Só usuários logados usam socket; visitantes fazem consulta periódica (RN-PER-03). */
+/** Real time (Socket.IO). Only signed-in users use sockets; visitors poll (BR-PERF-03). */
 export const EVT = {
-  // cliente -> servidor
+  // client -> server
   JOIN: 'lot:join', // payload: { lotId }
   LEAVE: 'lot:leave', // payload: { lotId }
-  // servidor -> sala do lote (room = `lot:${lotId}`)
-  SNAPSHOT: 'lot:snapshot', // LotRoom (resposta ao JOIN e após reconexão: foto completa, RN 6.1.3)
+  // server -> lot room (`lot:${lotId}`)
+  SNAPSHOT: 'lot:snapshot', // LotRoom (answer to JOIN and after reconnect: full state)
   BID: 'lot:bid', // LotBidEvent
   EXTENDED: 'lot:extended', // LotExtendedEvent
   OPENED: 'lot:opened',
   CLOSED: 'lot:closed', // LotClosedEvent
   CANCELLED: 'lot:cancelled',
-  // servidor -> sala do usuário (room = `user:${userId}`)
+  // server -> user room (`user:${userId}`)
   WALLET: 'wallet:updated', // Wallet
   OUTBID: 'lot:outbid', // OutbidEvent
 } as const;

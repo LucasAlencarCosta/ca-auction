@@ -1,20 +1,14 @@
 import { Module } from '@nestjs/common';
-import { CommonModule } from './common/common.module';
-import { AuthModule } from './modules/auth/auth.module';
-import { RbacModule } from './modules/rbac/rbac.module';
-import { TurnstileModule } from './modules/turnstile/turnstile.module';
-import { WalletModule } from './modules/wallet/wallet.module';
-import { CatalogModule } from './modules/catalog/catalog.module';
-import { LotsModule } from './modules/lots/lots.module';
-import { BiddingModule } from './modules/bidding/bidding.module';
-import { SettlementModule } from './modules/settlement/settlement.module';
-import { AuditModule } from './modules/audit/audit.module';
-import { RealtimeModule } from './modules/realtime/realtime.module';
-import { ReceiptsModule } from './modules/receipts/receipts.module';
-import { MeModule } from './modules/me/me.module';
-import { TestSupportModule } from './modules/test-support/test-support.module';
+import { KernelModule } from './shared/kernel.module';
+import { AuthModule } from './domains/auth/auth.module';
+import { PaymentsModule } from './domains/payments/payments.module';
+import { CatalogModule } from './domains/catalog/catalog.module';
+import { AuditModule } from './domains/audit/audit.module';
+import { AuctionsModule } from './domains/auctions/auctions.module';
+import { SecurityModule } from './domains/security/security.module';
+import { RealtimeModule } from './domains/realtime/realtime.module';
+import { TestingModule } from './domains/testing/testing.module';
 
-@Module({
-  imports: [CommonModule, RealtimeModule, TurnstileModule, RbacModule, AuthModule, WalletModule, CatalogModule, AuditModule, LotsModule, BiddingModule, SettlementModule, ReceiptsModule, MeModule, TestSupportModule],
-})
+// SecurityModule (Turnstile guard) must come before AuthModule so its global guard runs first.
+@Module({ imports: [KernelModule, RealtimeModule, SecurityModule, AuthModule, PaymentsModule, CatalogModule, AuditModule, AuctionsModule, TestingModule] })
 export class AppModule {}

@@ -1,26 +1,26 @@
-/** RN-PRM: toda ação é protegida por permissão, não por nome de papel. */
+/** BR-RBAC: every action is protected by a permission, never by a role name. Roles are data. */
 export const PERMISSIONS = {
-  LANCE_DAR: 'lance.dar',
-  CARTEIRA_VER: 'carteira.ver',
-  CARTEIRA_DEPOSITAR: 'carteira.depositar',
-  ARREMATES_VER: 'arremates.ver',
-  LOTE_CRIAR: 'lote.criar',
-  LOTE_CANCELAR: 'lote.cancelar',
-  LOTES_PROPRIOS_VER: 'lotes.proprios.ver',
-  CATALOGO_BUSCAR: 'catalogo.buscar',
+  BID_PLACE: 'bid.place',
+  WALLET_VIEW: 'wallet.view',
+  WALLET_DEPOSIT: 'wallet.deposit',
+  BIDS_VIEW_OWN: 'bids.view_own',
+  LOT_CREATE: 'lot.create',
+  LOT_CANCEL: 'lot.cancel',
+  LOT_VIEW_OWN: 'lot.view_own',
+  CATALOG_SEARCH: 'catalog.search',
 } as const;
 export type PermissionKey = (typeof PERMISSIONS)[keyof typeof PERMISSIONS];
 
-/** Papéis iniciais (dados, semeados na subida). Visitante = sem login, sem permissões privadas. */
+/** Initial roles (seeded on boot). Visitor = no session, no private permissions. */
 export const DEFAULT_ROLES: { name: string; publicSignup: boolean; permissions: PermissionKey[] }[] = [
   {
-    name: 'licitante',
+    name: 'bidder',
     publicSignup: true,
-    permissions: [PERMISSIONS.LANCE_DAR, PERMISSIONS.CARTEIRA_VER, PERMISSIONS.CARTEIRA_DEPOSITAR, PERMISSIONS.ARREMATES_VER],
+    permissions: [PERMISSIONS.BID_PLACE, PERMISSIONS.WALLET_VIEW, PERMISSIONS.WALLET_DEPOSIT, PERMISSIONS.BIDS_VIEW_OWN],
   },
   {
-    name: 'leiloeiro',
+    name: 'auctioneer',
     publicSignup: true,
-    permissions: [PERMISSIONS.LOTE_CRIAR, PERMISSIONS.LOTE_CANCELAR, PERMISSIONS.LOTES_PROPRIOS_VER, PERMISSIONS.CATALOGO_BUSCAR],
+    permissions: [PERMISSIONS.LOT_CREATE, PERMISSIONS.LOT_CANCEL, PERMISSIONS.LOT_VIEW_OWN, PERMISSIONS.CATALOG_SEARCH],
   },
 ];
