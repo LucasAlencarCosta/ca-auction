@@ -1,1 +1,86 @@
-{ "audit": { "title": "Auditoria de lances" } }
+{
+  "audit": {
+    "title": "Auditoria de lances"
+  },
+  "label": "Auditoria pública",
+  "heading": "{{title}} · histórico de lances",
+  "intro": "Qualquer pessoa pode conferir se os lances deste lote foram alterados depois de registrados. Não é preciso entrar.",
+  "refreshFailed": "Não conseguimos atualizar o histórico. Mostrando a última conferência que temos.",
+  "liveNote": "Lote ao vivo · atualiza a cada {{seconds}} s",
+  "notFound": {
+    "title": "Lote não encontrado",
+    "text": "Não existe lote neste endereço, então não há histórico para auditar."
+  },
+  "lot": {
+    "title": "Lote auditado",
+    "backToRoom": "Voltar à sala do lote",
+    "startingBid": "Lance inicial",
+    "increment": "Incremento mínimo",
+    "originalEnd": "Término original",
+    "currentEnd": "Término atual",
+    "extendedNote": "(prorrogado)"
+  },
+  "seal": {
+    "intact": {
+      "title": "Histórico íntegro",
+      "text": "Registros conferidos em ordem: {{entries}}. Nenhuma alteração encontrada. A conferência foi refeita agora."
+    },
+    "tampered": {
+      "title": "Histórico adulterado",
+      "text": "A sequência deixa de ser confiável a partir do registro #{{seq}}. A conferência foi refeita agora.",
+      "textUnknown": "O histórico registrado não confere mais com o que foi verificado. A conferência foi refeita agora."
+    },
+    "verifiedAt": "Verificado em {{at}}"
+  },
+  "table": {
+    "title": "Registros em ordem",
+    "caption": "Histórico auditado do lote, em ordem",
+    "seq": "Nº",
+    "bidderOrEvent": "Licitante / evento",
+    "amount": "Valor",
+    "noAmount": "Sem valor",
+    "time": "Horário",
+    "verification": "Verificação",
+    "verified": "Confere",
+    "untrusted": "Não confiável",
+    "breakPoint": "A quebra começa aqui",
+    "empty": "Nenhum lance foi registrado neste lote ainda."
+  },
+  "event": {
+    "BID": {
+      "unknown": "Licitante desconhecido"
+    },
+    "EXTENSION": {
+      "added": "Prorrogação de +{{minutes}} min",
+      "generic": "Prorrogação do prazo"
+    },
+    "CANCELLED": "Lote cancelado pelo leiloeiro",
+    "CLOSED": {
+      "sold": "Lote encerrado · arrematado por {{bidder}}",
+      "soldAnonymous": "Lote encerrado · arrematado",
+      "unsold": "Lote encerrado · sem vencedor",
+      "generic": "Lote encerrado"
+    }
+  },
+  "result": {
+    "cancelled": "Este lote foi cancelado.",
+    "scheduled": "Este lote ainda não começou. Nenhum lance até agora.",
+    "liveNoBids": "Este lote está ao vivo e ainda não tem lances. Novos registros aparecem aqui automaticamente.",
+    "live": "Este lote está ao vivo. Lance atual: {{amount, money}}. Novos registros aparecem aqui automaticamente.",
+    "sold": "Resultado final: arrematado por {{bidder}} com {{amount, money}}.",
+    "soldAnonymous": "Resultado final: arrematado por {{amount, money}}.",
+    "unsold": "Resultado final: encerrado sem vencedor.",
+    "ended": "Este lote foi encerrado."
+  },
+  "verified": {
+    "title": "O que foi verificado",
+    "values": "Valor, autor e horário de cada lance",
+    "noRemoval": "Nenhum lance removido ou inserido",
+    "order": "Ordem dos lances",
+    "finalState": "Estado final amarrado ao comprovante"
+  },
+  "privacy": {
+    "title": "Privacidade",
+    "text": "Licitantes aparecem por pseudônimo, diferente em cada lote. Nomes, e-mails e ids internos nunca são exibidos."
+  }
+}

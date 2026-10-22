@@ -1,5 +1,5 @@
 import { screen, fireEvent } from '@testing-library/react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { makeAuth, renderWithProviders } from '@/test/utils';
 import { i18n, LOCALE_STORAGE_KEY, setLocale } from '@/shared/i18n';
 
@@ -11,10 +11,6 @@ vi.mock('@/shared/lib/turnstile', () => ({
 
 import { Header } from './Header';
 import { LanguageSwitcher } from './LanguageSwitcher';
-
-afterEach(async () => {
-  await setLocale('en');
-});
 
 describe('LanguageSwitcher', () => {
   it('lists both languages with the active one pressed', () => {

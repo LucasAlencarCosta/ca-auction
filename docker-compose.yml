@@ -1,0 +1,60 @@
+# Whole stack on one command:  cp .env.example .env   (optional, everything has a development default)
+#                              docker compose up --build
+# App (API + web + sockets): http://localhost:3000   PostgreSQL: internal network only (uncomment `ports` to reach it).
+# The defaults below are for LOCAL use. For a public deploy set real secrets (see docs/engineering/deploy.md).
+name: casa-aurea-leiloes
+
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-leiloes}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-leiloes}
+      POSTGRES_DB: ${POSTGRES_DB:-leiloes}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    # ports:
+    #   - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build:
+      context: .
+      args:
+        # Build-time (public) Turnstile site key, baked into the web bundle. Default = Cloudflare test key that always passes.
+        VITE_TURNSTILE_SITE_KEY: ${VITE_TURNSTILE_SITE_KEY:-1x00000000000000000000BB}
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-leiloes}:${POSTGRES_PASSWORD:-leiloes}@db:5432/${POSTGRES_DB:-leiloes}
+      PORT: "3000"
+      JWT_SECRET: ${JWT_SECRET:-dev-jwt-secret-change-me}
+      AUDIT_SECRET: ${AUDIT_SECRET:-dev-audit-secret-change-me}
+      PSEUDONYM_SECRET: ${PSEUDONYM_SECRET:-dev-pseudonym-secret-change-me}
+      # Runtime (private) Turnstile secret. Default = Cloudflare test secret that always validates.
+      TURNSTILE_SECRET_KEY: ${TURNSTILE_SECRET_KEY:-1x0000000000000000000000000000000AA}
+      # The local URL is plain HTTP: Secure cookies would be dropped by the browser. Set 1 behind HTTPS.
+      COOKIE_SECURE: ${COOKIE_SECURE:-0}
+      TEST_MODE: ${TEST_MODE:-0}
+      SETTLEMENT_TICKER: ${SETTLEMENT_TICKER:-1}
+      WEB_DIST: /app/apps/web/dist
+      # Loads the demo scenario (users, lots, bids, receipt) when the database is empty. Harmless on later boots.
+      SEED_ON_BOOT: ${SEED_ON_BOOT:-1}
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      start_period: 40s
+      retries: 5
+
+volumes:
+  pgdata:

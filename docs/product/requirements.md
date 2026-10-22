@@ -145,7 +145,7 @@ Saldo: total, comprometido (soma dos lances com que lidera), disponível = total
 - BR-QA-12 No E2E o Turnstile usa as chaves de teste do Cloudflare (passa, falha, duplicado).
 
 ## 3. Features (F00–F13) — resumo e aceite
-- **F00 Contrato:** packages/shared + docs/CONTRATO.md (feito na base).
+- **F00 Contrato:** packages/shared + docs/engineering/api-contract.md (feito na base).
 - **F01 Contas e acesso (+RBAC):** cadastro, login/logout, sessão, papéis/permissões como dados; AuthGuard global; GET /auth/me traz permissões. Aceite: visitante não acessa carteira/painel; licitante não acessa painel; leiloeiro não dá lance; recarregar mantém login.
 - **F02 Carteira:** saldos total/comprometido/disponível, depósito simulado, extrato; operações atômicas para outras features. Aceite: deposita 500 → 500/0/500; lidera com 200 → 500/200/300; superado → 500/0/500; arremata 200 → total 300.
 - **F03 Catálogo externo:** busca Scryfall normalizada (CatalogItem), cache de consultados, estados (carregando, vazio, fora do ar, limite), "Em leilão". Aceite: com a API fora, busca avisa e oferece itens já consultados; resto do sistema normal.

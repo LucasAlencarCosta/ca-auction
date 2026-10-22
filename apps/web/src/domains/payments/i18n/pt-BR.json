@@ -1,5 +1,53 @@
 {
   "wallet": {
-    "title": "Carteira"
+    "title": "Carteira",
+    "label": "Carteira",
+    "heading": "Seu saldo"
+  },
+  "summary": {
+    "total": "Saldo total",
+    "committed": "Comprometido em lances",
+    "available": "Disponível para lances",
+    "committedHint": "Reservado pelos lotes que você lidera",
+    "availableHint": "Total − comprometido"
+  },
+  "deposit": {
+    "title": "Depositar saldo",
+    "description": "Depósito simulado: o valor entra na hora e nenhum pagamento real é feito.",
+    "amountLabel": "Valor",
+    "placeholder": "0,00",
+    "hint": "Até duas casas decimais. Máximo de {{max, money}} por depósito.",
+    "submit": "Depositar",
+    "quickLabel": "Valores rápidos",
+    "quickAmount": "Definir o valor como {{amount, money}}",
+    "success": "{{amount, money}} adicionados ao seu saldo.",
+    "errors": {
+      "tooLarge": "O máximo por depósito é {{max, money}}."
+    }
+  },
+  "committed": {
+    "title": "Como funciona o comprometido",
+    "leading": "Quando você lidera um lote, o valor do seu lance fica reservado. Ele continua no saldo total, mas não pode ser usado em outros lances.",
+    "outbid": "Se alguém cobrir o seu lance, o valor volta ao disponível na mesma hora.",
+    "full": "Um lance só é aceito se o valor integral couber no seu saldo disponível."
+  },
+  "ledger": {
+    "title": "Extrato",
+    "emptyTitle": "Nenhum movimento ainda.",
+    "emptyText": "Deposite saldo ou dê um lance e cada movimento aparecerá aqui.",
+    "lotFallback": "Lote",
+    "columns": {
+      "date": "Data",
+      "movement": "Movimento",
+      "description": "Descrição",
+      "amount": "Valor"
+    },
+    "detail": {
+      "DEPOSIT": "Depósito simulado",
+      "COMMIT": "lance comprometido",
+      "RELEASE": "você foi superado",
+      "SETTLEMENT_DEBIT": "arremate",
+      "SETTLEMENT_CREDIT": "venda"
+    }
   }
 }

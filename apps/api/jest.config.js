@@ -1,4 +1,4 @@
-/** Jest com SWC (compilador em Rust) como transformador: RN-QLD-03. */
+/** Jest with SWC (Rust compiler) as the transformer: BR-QA-03. */
 module.exports = {
   rootDir: '.',
   testEnvironment: 'node',

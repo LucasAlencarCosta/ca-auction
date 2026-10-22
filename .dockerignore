@@ -1,0 +1,28 @@
+# Version control, editors, OS
+.git
+.gitignore
+.DS_Store
+.idea
+.vscode
+
+# Dependencies and build output are produced inside the image
+**/node_modules
+**/dist
+**/coverage
+
+# Secrets and local configuration (use environment variables instead)
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+
+# Not needed to build or run the app
+docs
+design
+*.log
+playwright-report
+test-results
+e2e/*
+!e2e/package.json
+**/__tests__

@@ -1,0 +1,17 @@
+/* "My bids" rows (design/screens/arremates.html). */
+.my-bid { padding: 16px; margin-bottom: 12px; gap: 20px; }
+.my-bid .stage { width: 84px; height: 84px; padding: 8px; flex: none; }
+.my-bid .info { min-width: 0; }
+.my-bid .info .title-row { flex-wrap: wrap; gap: 8px 10px; }
+.my-bid .info .title-row a { font-weight: 700; }
+.my-bid .info .detail { font-size: 13px; margin-top: 8px; }
+.my-bid .actions { flex-wrap: wrap; justify-content: flex-end; }
+.my-bids-head { padding-top: 36px; }
+.my-bids-section-gap { margin-top: 24px; }
+
+@media (max-width: 760px) {
+  .my-bid { flex-wrap: wrap; align-items: flex-start; gap: 12px 14px; }
+  .my-bid .stage { width: 64px; height: 64px; padding: 6px; }
+  .my-bid .info { flex: 1 1 calc(100% - 90px); }
+  .my-bid .actions { width: 100%; justify-content: flex-start; }
+}

@@ -1,11 +1,7 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { i18n, LOCALE_STORAGE_KEY, setLocale, toSupportedLocale, translateError } from '.';
 
 describe('i18n runtime', () => {
-  afterEach(async () => {
-    await setLocale('en');
-  });
-
   it('maps browser tags to supported locales with an English fallback', () => {
     expect(toSupportedLocale('pt')).toBe('pt-BR');
     expect(toSupportedLocale('pt-PT')).toBe('pt-BR');

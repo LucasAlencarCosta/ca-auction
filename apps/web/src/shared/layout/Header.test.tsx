@@ -1,5 +1,6 @@
-import { screen, waitFor, fireEvent, act } from '@testing-library/react';
+import { cleanup, screen, waitFor, fireEvent, act } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { useLocation } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { PERMISSIONS } from '@leiloes/shared';
 import { makeAuth, makeUser, mockFetch, renderWithProviders } from '@/test/utils';
@@ -14,6 +15,7 @@ vi.mock('@/shared/lib/turnstile', () => ({
 import { Header } from './Header';
 
 afterEach(() => {
+  cleanup();
   vi.unstubAllGlobals();
   notifications.clear();
 });
@@ -100,9 +102,18 @@ describe('Header', () => {
   });
 
   it('search goes to the showcase with the query', async () => {
-    renderWithProviders(<Header />, { auth: makeAuth(null) });
-    await userEvent.type(screen.getByTestId('layout-search'), 'lotus{enter}');
-    // MemoryRouter navigation is not observable here; the field must still hold the text
-    expect(screen.getByTestId('layout-search')).toHaveValue('lotus');
+    function Probe() {
+      const location = useLocation();
+      return <output data-testid="probe">{`${location.pathname}${location.search}`}</output>;
+    }
+    renderWithProviders(
+      <>
+        <Header />
+        <Probe />
+      </>,
+      { auth: makeAuth(null) },
+    );
+    await userEvent.type(screen.getByTestId('layout-search'), 'black lotus{enter}');
+    expect(screen.getByTestId('probe')).toHaveTextContent('/auctions?q=black%20lotus');
   });
 });

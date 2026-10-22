@@ -1,1 +1,86 @@
-{ "audit": { "title": "Bid audit" } }
+{
+  "audit": {
+    "title": "Bid audit"
+  },
+  "label": "Public audit",
+  "heading": "{{title}} · bid history",
+  "intro": "Anyone can check whether this lot's bids were changed after being recorded. No sign-in needed.",
+  "refreshFailed": "We could not refresh the history. Showing the last check we have.",
+  "liveNote": "Live lot · updates every {{seconds}} s",
+  "notFound": {
+    "title": "Lot not found",
+    "text": "There is no lot at this address, so there is no history to audit."
+  },
+  "lot": {
+    "title": "Audited lot",
+    "backToRoom": "Back to the lot room",
+    "startingBid": "Starting bid",
+    "increment": "Minimum increment",
+    "originalEnd": "Original end",
+    "currentEnd": "Current end",
+    "extendedNote": "(extended)"
+  },
+  "seal": {
+    "intact": {
+      "title": "Intact history",
+      "text": "Entries checked in order: {{entries}}. No changes found. The check was redone just now."
+    },
+    "tampered": {
+      "title": "Tampered history",
+      "text": "The sequence stops being trustworthy from entry #{{seq}}. The check was redone just now.",
+      "textUnknown": "The recorded history no longer matches what was checked. The check was redone just now."
+    },
+    "verifiedAt": "Verified on {{at}}"
+  },
+  "table": {
+    "title": "Entries in order",
+    "caption": "Audited history of the lot, in order",
+    "seq": "No.",
+    "bidderOrEvent": "Bidder / event",
+    "amount": "Amount",
+    "noAmount": "No amount",
+    "time": "Time",
+    "verification": "Verification",
+    "verified": "Matches",
+    "untrusted": "Not trustworthy",
+    "breakPoint": "Break starts here",
+    "empty": "No bids were recorded for this lot yet."
+  },
+  "event": {
+    "BID": {
+      "unknown": "Unknown bidder"
+    },
+    "EXTENSION": {
+      "added": "+{{minutes}} min extension",
+      "generic": "Time extension"
+    },
+    "CANCELLED": "Lot cancelled by the auctioneer",
+    "CLOSED": {
+      "sold": "Lot closed · sold to {{bidder}}",
+      "soldAnonymous": "Lot closed · sold",
+      "unsold": "Lot closed · no winner",
+      "generic": "Lot closed"
+    }
+  },
+  "result": {
+    "cancelled": "This lot was cancelled.",
+    "scheduled": "This lot has not started yet. No bids so far.",
+    "liveNoBids": "This lot is still live and has no bids yet. New entries appear here automatically.",
+    "live": "This lot is still live. Current bid: {{amount, money}}. New entries appear here automatically.",
+    "sold": "Final result: sold to {{bidder}} for {{amount, money}}.",
+    "soldAnonymous": "Final result: sold for {{amount, money}}.",
+    "unsold": "Final result: ended with no winner.",
+    "ended": "This lot has ended."
+  },
+  "verified": {
+    "title": "What was verified",
+    "values": "Amount, author and time of each bid",
+    "noRemoval": "No bid removed or inserted",
+    "order": "Order of the bids",
+    "finalState": "Final state tied to the receipt"
+  },
+  "privacy": {
+    "title": "Privacy",
+    "text": "Bidders appear under a pseudonym that is different in each lot. Names, emails and internal ids are never shown."
+  }
+}

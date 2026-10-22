@@ -6,6 +6,7 @@ import { I18nextProvider } from 'react-i18next';
 import { DEFAULT_ROLES, type PublicUser } from '@leiloes/shared';
 import { AuthContext, type AuthContextValue } from '@/domains/auth';
 import { i18n } from '@/shared/i18n';
+import { routerFuture } from '@/shared/lib/routerFuture';
 import { ToastProvider } from '@/shared/ui';
 
 export const makeUser = (role: 'bidder' | 'auctioneer', overrides: Partial<PublicUser> = {}): PublicUser => ({
@@ -44,7 +45,7 @@ export function renderWithProviders(ui: ReactElement, { route = '/', auth, query
     return (
       <QueryClientProvider client={queryClient}>
         <I18nextProvider i18n={i18n}>
-          <MemoryRouter initialEntries={[route]}>{auth ? <AuthContext.Provider value={auth}>{inner}</AuthContext.Provider> : inner}</MemoryRouter>
+          <MemoryRouter initialEntries={[route]} future={routerFuture}>{auth ? <AuthContext.Provider value={auth}>{inner}</AuthContext.Provider> : inner}</MemoryRouter>
         </I18nextProvider>
       </QueryClientProvider>
     );

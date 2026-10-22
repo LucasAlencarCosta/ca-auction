@@ -8,3 +8,6 @@ playwright-report
 test-results
 .DS_Store
 design/shots
+apps/api/test/**/*.js
+apps/api/test/**/*.d.ts
+apps/api/test/**/*.js.map

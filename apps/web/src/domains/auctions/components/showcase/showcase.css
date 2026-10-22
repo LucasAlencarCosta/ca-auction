@@ -1,0 +1,17 @@
+/* Showcase additions on top of design.css (.tabs, .grid-4, .input). */
+.showcase-head { padding-top: 36px; }
+.filter-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 16px; }
+.filter-bar .filter-field { width: 170px; }
+.filter-bar .filter-search { flex: 1 1 260px; width: auto; }
+.filter-bar .input { width: 100%; background: var(--surface); }
+.showcase-meta { display: flex; justify-content: space-between; gap: 12px; margin-top: 24px; }
+.showcase-grid { margin-top: 16px; }
+.showcase-grid[aria-busy='true'] { opacity: .6; transition: opacity .15s; }
+.showcase-tabs { margin-top: 24px; overflow-x: auto; }
+.showcase-error { margin-top: 24px; }
+@media (max-width: 760px) {
+  .filter-bar .filter-field { flex: 1 1 calc(50% - 6px); width: auto; }
+  .filter-bar .filter-search { flex-basis: 100%; }
+  .showcase-tabs { gap: 20px; }
+  .showcase-tabs button { white-space: nowrap; }
+}

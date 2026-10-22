@@ -37,7 +37,7 @@ describe('api client', () => {
 
   it.each(['post', 'put', 'patch', 'delete'] as const)('%s injects a fresh Turnstile token', async (verb) => {
     const { calls } = mockFetch({ [`${verb.toUpperCase()} /api/x`]: { body: { ok: true } } });
-    await http[verb]('/api/x', verb === 'delete' ? undefined : { a: 1 });
+    await (verb === 'delete' ? http.delete('/api/x') : http[verb]('/api/x', { a: 1 }));
     expect(turnstile.getToken).toHaveBeenCalledTimes(1);
     expect(calls[0]!.headers[TURNSTILE_HEADER]).toBe('fresh-token');
   });
@@ -63,7 +63,7 @@ describe('api client', () => {
         body: { code: 'BID_BELOW_MINIMUM', message: 'Your bid is below the minimum accepted.', data: { minNextBidCents: 11000 } },
       },
     });
-    const err = await http.post('/api/lots/1/bids', { amountCents: 1 }).catch((e) => e);
+    const err = (await http.post('/api/lots/1/bids', { amountCents: 1 }).catch((e: unknown) => e)) as ApiClientError;
     expect(err).toBeInstanceOf(ApiClientError);
     expect(err).toMatchObject({ code: 'BID_BELOW_MINIMUM', status: 409, data: { minNextBidCents: 11000 } });
     expect(err.message).toBe('Your bid is below the minimum accepted.');

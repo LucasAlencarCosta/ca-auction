@@ -1,0 +1,16 @@
+/* payments domain: wallet page additions on top of design.css */
+.wallet-layout { display: flex; gap: 16px; align-items: stretch; flex-wrap: wrap; }
+.wallet-layout > .panel.grow { flex: 1 1 360px; }
+.wallet-layout > .wallet-explainer { flex: 0 1 340px; }
+.deposit-row { display: flex; gap: 12px; align-items: flex-start; }
+.deposit-row .field { margin: 0; }
+.deposit-row .btn { margin-top: 22px; }
+.chip.chip-button { border: 0; cursor: pointer; font-family: inherit; }
+.chip.chip-button:hover { background: var(--line); }
+.wallet-explainer p { font-size: 13px; }
+.ledger-date { white-space: nowrap; }
+@media (max-width: 760px) {
+  .wallet-layout > .wallet-explainer { flex-basis: 100%; }
+  .deposit-row { flex-direction: column; align-items: stretch; }
+  .deposit-row .btn { margin-top: 0; }
+}

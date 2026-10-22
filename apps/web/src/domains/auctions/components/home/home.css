@@ -1,0 +1,13 @@
+/* Home additions on top of design.css (.hero, .section, .steps). */
+.hero .hero-subtitle { font-size: 0.8em; font-weight: 500; color: var(--text-2); }
+.hero-actions { flex-wrap: wrap; }
+.hero-welcome { grid-template-columns: 1fr; padding-bottom: 8px; }
+.hero-welcome h1 { max-width: 720px; }
+.hero .stage img { max-height: 92%; }
+.home-section-title { margin: 0; }
+.home-see-all { font-size: 12px; color: var(--text-2); text-decoration: underline; }
+ol.steps { list-style: none; margin: 0; padding: 0; }
+.home-error { margin-top: 24px; }
+@media (max-width: 760px) {
+  .hero-actions .btn { flex: 1; justify-content: center; }
+}

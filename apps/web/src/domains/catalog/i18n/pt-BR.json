@@ -1,1 +1,53 @@
-{ "itemSearch": { "title": "Buscar itens" } }
+{
+  "itemSearch": {
+    "label": "Novo lote",
+    "title": "Escolha o item"
+  },
+  "search": {
+    "placeholder": "Busque pelo nome, ex.: Black Lotus",
+    "label": "Buscar itens",
+    "submit": "Buscar",
+    "idleTitle": "Busque um item para começar",
+    "idleHint": "Digite um nome. A busca roda quando você para de digitar.",
+    "loading": "Buscando…",
+    "emptyTitle": "Nenhum resultado para “{{query}}”",
+    "emptyHint": "Confira a grafia ou tente um nome mais curto.",
+    "summary": "Resultados: {{total}} · Fonte: {{source}}",
+    "unavailableTitle": "A busca de itens está indisponível no momento",
+    "unavailableText": "O restante da plataforma continua normal. Você ainda pode usar itens consultados recentemente.",
+    "recentTitle": "Consultados recentemente",
+    "recentEmpty": "Ainda não há itens consultados recentemente.",
+    "retry": "Tentar novamente",
+    "retryIn": "Tentar novamente em {{seconds}} s"
+  },
+  "itemCard": {
+    "choose": "Escolher este item",
+    "chooseShort": "Escolher",
+    "alreadyInAuction": "Já em leilão",
+    "inAuction": "Em leilão",
+    "fromPreviousSearch": "Da consulta anterior",
+    "untitled": "Item sem título",
+    "viewAtSource": "Ver em {{source}}"
+  },
+  "itemSummary": {
+    "copyNotice": "Fonte: {{source}}. Os dados do item ficam copiados no lote."
+  },
+  "sources": {
+    "scryfall": "Scryfall"
+  },
+  "attributes": {
+    "set": "Coleção",
+    "rarity": "Raridade",
+    "releaseDate": "Lançamento",
+    "type": "Tipo",
+    "artist": "Artista"
+  },
+  "rarity": {
+    "common": "Comum",
+    "uncommon": "Incomum",
+    "rare": "Rara",
+    "mythic": "Mítica",
+    "special": "Especial",
+    "bonus": "Bônus"
+  }
+}

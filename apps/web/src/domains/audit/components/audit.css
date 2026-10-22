@@ -1,0 +1,24 @@
+/* audit domain: additions on top of design.css */
+.audit-lot { display: flex; gap: 20px; align-items: flex-start; }
+.audit-lot .stage { flex: 0 0 132px; height: 132px; padding: 8px; }
+.audit-lot-body { flex: 1; min-width: 0; }
+.audit-lot-top { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
+.audit-lot-title { margin: 0; font-size: 22px; }
+.audit-layout { display: flex; gap: 32px; align-items: flex-start; }
+.audit-layout > .audit-main { flex: 1; min-width: 0; }
+.audit-layout > .audit-side { flex: 0 0 320px; }
+.audit-checks { padding-left: 18px; margin: 12px 0 0; font-size: 13px; color: var(--text-2); }
+.audit-side p { margin: 6px 0 0; font-size: 13px; }
+.audit-result { padding: 14px 16px; margin: 0; border-top: 1px solid var(--line); font-size: 13px; }
+.audit-event { display: inline-flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.audit-time { white-space: nowrap; }
+.audit-break-flag { display: block; margin-top: 2px; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--danger); }
+.audit-live { display: inline-flex; align-items: center; gap: 8px; }
+@media (max-width: 900px) {
+  .audit-layout { flex-direction: column; }
+  .audit-layout > .audit-side { flex-basis: auto; width: 100%; }
+}
+@media (max-width: 760px) {
+  .audit-lot { flex-direction: column; }
+  .audit-lot .stage { width: 100%; flex-basis: auto; height: 180px; }
+}

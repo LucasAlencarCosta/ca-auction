@@ -1,10 +1,431 @@
 {
-  "home": { "title": "Casa Áurea Leilões" },
-  "showcase": { "title": "Leilões" },
-  "room": { "title": "Lote" },
-  "myBids": { "title": "Meus lances" },
-  "receipt": { "title": "Comprovante" },
-  "sellerPanel": { "title": "Painel do leiloeiro" },
-  "newLot": { "title": "Novo lote" },
-  "reviewLot": { "title": "Revisar lote" }
+  "lotCard": {
+    "currentBid": "Lance atual",
+    "startingBid": "Lance inicial",
+    "bidCount": "{{bids}} lance(s)",
+    "noBids": "Sem lances",
+    "placeBid": "Dar lance",
+    "viewLot": "Ver lote",
+    "opens": "Abre {{startsAt, datetime}}",
+    "timeLeft": "Tempo restante",
+    "soldTo": "Arrematado por",
+    "noBidsShort": "Sem lances",
+    "noWinner": "sem vencedor"
+  },
+  "home": {
+    "title": "Casa Áurea Leilões",
+    "featuredLabel": "Lote em destaque",
+    "heroText": "Este lote termina em breve. Lances até agora: {{bids}}.",
+    "heroTextNoBids": "Este lote termina em breve e ainda não tem lances. Seja o primeiro a dar um lance.",
+    "currentBid": "Lance atual",
+    "startingBid": "Lance inicial",
+    "endsIn": "Termina em",
+    "placeBid": "Dar lance",
+    "viewDetails": "Ver detalhes",
+    "welcomeLabel": "Boas-vindas",
+    "welcomeTitle": "Leilões de itens colecionáveis, com histórico de lances auditável por qualquer pessoa",
+    "welcomeText": "Nenhum lote está ao vivo agora. Veja os lotes agendados ou os últimos resultados.",
+    "browse": "Ver leilões",
+    "retry": "Tentar novamente",
+    "sections": {
+      "live": "Ao vivo",
+      "scheduled": "Agendados",
+      "ended": "Encerrados recentes"
+    },
+    "empty": {
+      "liveTitle": "Nenhum lote ao vivo agora",
+      "liveText": "Confira os lotes agendados ou volte em breve.",
+      "scheduledTitle": "Nenhum lote agendado",
+      "scheduledText": "Novos lotes aparecem aqui antes de abrir.",
+      "endedTitle": "Nenhum lote encerrado ainda",
+      "endedText": "Os resultados aparecem aqui assim que os lotes fecham."
+    },
+    "how": {
+      "label": "Como funciona",
+      "signUp": {
+        "title": "Crie sua conta",
+        "text": "Escolha ser licitante ou leiloeiro. Leva menos de um minuto."
+      },
+      "deposit": {
+        "title": "Deposite saldo",
+        "text": "O saldo é simulado: serve para testar os lances sem pagamento real."
+      },
+      "bid": {
+        "title": "Dê lances ao vivo",
+        "text": "Acompanhe o cronômetro e a posição. Lances nos últimos 2 minutos prorrogam o lote."
+      },
+      "receipt": {
+        "title": "Receba o comprovante",
+        "text": "Quem vence recebe um comprovante e qualquer um pode auditar o histórico."
+      }
+    }
+  },
+  "bidderPseudonym": "Licitante {{code}}",
+  "showcase": {
+    "title": "Leilões",
+    "label": "Leilões",
+    "heading": "Tudo o que está em disputa",
+    "tabsLabel": "Situação dos leilões",
+    "tabs": {
+      "live": "Ao vivo",
+      "scheduled": "Agendados",
+      "ended": "Encerrados"
+    },
+    "order": {
+      "live": "Ordenado por fim mais próximo",
+      "scheduled": "Ordenado por início mais próximo",
+      "ended": "Mais recentes primeiro"
+    },
+    "total": "{{total}} lote(s)",
+    "retry": "Tentar novamente",
+    "filters": {
+      "label": "Filtrar lotes",
+      "searchLabel": "Buscar lotes",
+      "searchPlaceholder": "Buscar por nome ou coleção",
+      "minPrice": "Preço mínimo",
+      "maxPrice": "Preço máximo",
+      "endsWithin": "Tempo restante",
+      "endsWithinAny": "Tempo restante: todos",
+      "within": {
+        "m15": "Termina em 15 minutos",
+        "m60": "Termina em 1 hora",
+        "m360": "Termina em 6 horas",
+        "m1440": "Termina em 24 horas"
+      },
+      "clear": "Limpar filtros"
+    },
+    "empty": {
+      "liveTitle": "Nenhum lote ao vivo agora",
+      "liveText": "Confira os lotes agendados ou volte em breve.",
+      "scheduledTitle": "Nenhum lote agendado",
+      "scheduledText": "Novos lotes aparecem aqui antes de abrir.",
+      "endedTitle": "Nenhum lote encerrado ainda",
+      "endedText": "Os resultados aparecem aqui assim que os lotes fecham.",
+      "filteredTitle": "Nenhum lote corresponde aos filtros",
+      "filteredText": "Tente outra busca ou limpe os filtros."
+    }
+  },
+  "room": {
+    "title": "Lote",
+    "seller": "Leiloeiro {{name}}",
+    "source": "Fonte",
+    "sources": {
+      "scryfall": "Scryfall"
+    },
+    "credit": "Dados e imagem do item via {{source}}. Uma cópia fica guardada no lote: continua visível se a fonte sair do ar.",
+    "stale": "Não foi possível atualizar este lote. Mostrando os últimos dados e tentando de novo em instantes.",
+    "copyLink": "Copiar link",
+    "copyFailed": "Não foi possível copiar o link. Copie pela barra de endereço.",
+    "auditLink": "Ver auditoria do lote",
+    "notFound": {
+      "title": "Lote não encontrado"
+    },
+    "error": {
+      "title": "Não foi possível carregar este lote"
+    },
+    "connection": {
+      "connected": "Conectado · tempo real",
+      "connecting": "Conectando…",
+      "reconnecting": "Reconectando…",
+      "polling": "Atualização periódica",
+      "pollingHint": "Visitantes veem atualizações a cada {{seconds}} segundos, não em tempo real. Entre para dar lances em tempo real."
+    },
+    "price": {
+      "current": "Lance atual",
+      "starting": "Lance inicial",
+      "sold": "Valor do arremate",
+      "minNow": "Mínimo agora",
+      "increment": "Incremento",
+      "bids": "Lances"
+    },
+    "timer": {
+      "endsIn": "Termina em",
+      "startsIn": "Começa em",
+      "endedAt": "Encerrado em",
+      "currentEnd": "Fim vigente {{time}}",
+      "opensAt": "Abre {{time}}",
+      "serverClock": "Relógio do servidor",
+      "extendedBadge": "+{{minutes}} min",
+      "extendedTotal": "Prorrogado em {{minutes}} min no total",
+      "capReached": "Limite de prorrogação atingido: o fim não muda mais."
+    },
+    "extension": {
+      "toastTitle": "Lote prorrogado",
+      "toastMessage": "Um lance de última hora prorrogou o lote. Novo fim: {{endsAt, datetime}}."
+    },
+    "status": {
+      "place": "{{rank}}º lugar",
+      "visitor": {
+        "title": "Você está vendo como visitante",
+        "body": "Ao dar um lance pediremos o login e você volta a este lote com o valor preenchido."
+      },
+      "auctioneer": {
+        "title": "Visão do leiloeiro",
+        "body": "Contas de leiloeiro acompanham o lote, mas não podem dar lances."
+      },
+      "NONE": {
+        "body": "O saldo disponível é {{available, money}}.",
+        "bodyNoBalance": "Dê um lance para entrar neste leilão."
+      },
+      "LEADING": {
+        "body": "Seu lance de {{mine, money}} está comprometido no seu saldo. Se alguém cobrir, o valor volta na hora."
+      },
+      "OUTBID": {
+        "body": "Seu maior lance foi {{mine, money}}. O valor já voltou ao seu saldo disponível."
+      },
+      "WON": {
+        "body": "Você venceu este lote por {{final, money}}."
+      },
+      "LOST": {
+        "body": "O lote fechou em {{final, money}} e seu maior lance foi {{mine, money}}. Seu saldo foi liberado."
+      }
+    },
+    "reconnecting": {
+      "title": "Reconectando…",
+      "body": "Os lances ficam desativados até a conexão voltar. Vamos sincronizar o lote sozinhos."
+    },
+    "bid": {
+      "amountLabel": "Seu lance",
+      "submit": "Dar lance",
+      "signInToBid": "Entrar para dar lance",
+      "minButton": "Lance mínimo",
+      "available": "Saldo disponível",
+      "minAccepted": "Mínimo aceito agora",
+      "addBalance": "Adicionar saldo",
+      "placed": "Lance registrado: {{amount, money}}",
+      "blocked": {
+        "LEADING": "Você já está ganhando este lote. Aguarde alguém cobrir para dar outro lance.",
+        "NOT_STARTED": "Este lote ainda não começou. Os lances abrem em {{startsAt, datetime}}.",
+        "ENDED": "Este lote foi encerrado. Os lances estão fechados.",
+        "CANCELLED": "Este lote foi cancelado. Não há o que disputar.",
+        "AUCTIONEER": "Contas de leiloeiro não podem dar lances.",
+        "RECONNECTING": "Lances indisponíveis enquanto reconecta."
+      }
+    },
+    "history": {
+      "title": "Histórico de lances",
+      "seq": "Nº",
+      "bidder": "Licitante",
+      "amount": "Valor",
+      "time": "Horário",
+      "you": "Você",
+      "empty": "Ainda não há lances."
+    },
+    "result": {
+      "label": "Resultado",
+      "wonTitle": "Você venceu este lote!",
+      "wonBody": "Arrematado por {{amount, money}} em {{time}}. O valor foi debitado da sua carteira.",
+      "viewReceipt": "Ver comprovante",
+      "receiptPending": "Preparando seu comprovante…",
+      "soldTitle": "Arrematado por {{bidder}}",
+      "soldBody": "Arrematado por {{amount, money}} em {{time}}.",
+      "lostNote": "Seu saldo foi liberado.",
+      "unsoldTitle": "Encerrado sem vencedor",
+      "unsoldBody": "Este lote não recebeu lances.",
+      "cancelledTitle": "Lote cancelado",
+      "cancelledBody": "O leiloeiro cancelou este lote antes de qualquer lance. Nada foi cobrado."
+    }
+  },
+  "myBids": {
+    "title": "Meus lances",
+    "heading": "Lotes em que você deu lance",
+    "tabsLabel": "Seções de meus lances",
+    "tabs": {
+      "participating": "Participando",
+      "history": "Histórico"
+    },
+    "status": {
+      "NONE": "Sem lances",
+      "LEADING": "Ganhando",
+      "OUTBID": "Superado",
+      "WON": "Vencido",
+      "LOST": "Perdido"
+    },
+    "statusWithRank": "{{status}} · {{rank}}º",
+    "row": {
+      "soldFor": "Arrematado por",
+      "finalAmount": "Valor final",
+      "yourHighest": "Seu maior lance",
+      "currentBid": "Lance atual",
+      "endsIn": "termina em"
+    },
+    "actions": {
+      "goToRoom": "Ir para a sala",
+      "bidAgain": "Dar novo lance",
+      "viewReceipt": "Ver comprovante",
+      "viewAudit": "Ver auditoria"
+    },
+    "empty": {
+      "participating": {
+        "title": "Você não está em nenhum leilão ao vivo",
+        "body": "Os lotes em que você der lance enquanto estão ativos aparecem aqui."
+      },
+      "history": {
+        "title": "Nenhum resultado ainda",
+        "body": "Os lotes que você ganhou ou perdeu aparecem aqui quando fecham."
+      },
+      "browse": "Ver leilões"
+    }
+  },
+  "receipt": {
+    "title": "Comprovante",
+    "label": "Comprovante de arremate",
+    "code": "Código",
+    "finalAmount": "Valor final",
+    "issuedAt": "Data e hora",
+    "seller": "Leiloeiro",
+    "winner": "Arrematante",
+    "bidCount": "Lances no lote",
+    "source": "Origem do item",
+    "sources": {
+      "scryfall": "Scryfall"
+    },
+    "fingerprint": "Impressão digital do histórico de lances",
+    "copyLink": "Copiar link",
+    "linkCopied": "Link do comprovante copiado.",
+    "copyFailed": "Não foi possível copiar o link. Copie pela barra de endereço.",
+    "viewAudit": "Ver auditoria do lote",
+    "viewLot": "Ver lote",
+    "privacy": "Este comprovante é público e não exibe nome, e-mail ou dados pessoais do arrematante.",
+    "notFoundTitle": "Comprovante não encontrado",
+    "notFoundText": "Confira o link ou o código do comprovante e tente novamente.",
+    "backToAuctions": "Voltar aos leilões",
+    "retry": "Tentar novamente"
+  },
+  "sellerPanel": {
+    "title": "Painel do leiloeiro"
+  },
+  "newLot": {
+    "title": "Novo lote",
+    "conditionsTitle": "Condições do lote",
+    "steps": {
+      "label": "Etapas para criar um lote",
+      "search": "Buscar item",
+      "conditions": "Condições do lote",
+      "review": "Revisar e publicar"
+    },
+    "fields": {
+      "startingBid": "Lance inicial",
+      "minIncrement": "Incremento mínimo",
+      "startMode": "Quando começa",
+      "startDate": "Data de início",
+      "startTime": "Hora de início",
+      "endDate": "Data de fim",
+      "endTime": "Hora de fim",
+      "description": "Descrição (opcional)",
+      "descriptionHint": "Até 1.000 caracteres.",
+      "descriptionPlaceholder": "Estado de conservação, procedência…"
+    },
+    "startMode": {
+      "now": "Começar agora",
+      "scheduled": "Agendar",
+      "nowHint": "O lote abre logo depois de publicado.",
+      "scheduledHint": "O lote abre sozinho na data e hora escolhidas."
+    },
+    "duration": "Duração: {{duration}}",
+    "durationUnknown": "O lote precisa durar pelo menos {{minutes}} minutos.",
+    "durationUnits": {
+      "d": "{{n}} d",
+      "h": "{{n}} h",
+      "m": "{{n}} min"
+    },
+    "timezoneNote": "Os horários usam o seu fuso: {{timeZone}} ({{offset}}).",
+    "errors": {
+      "amountInvalid": "Informe um valor válido, com até duas casas decimais.",
+      "startRequired": "Escolha uma data e hora de início válidas.",
+      "startInPast": "O início não pode estar no passado. Escolha um horário futuro ou comece agora.",
+      "endRequired": "Escolha uma data e hora de fim válidas.",
+      "endBeforeStart": "O fim precisa ser depois do início.",
+      "durationTooShort": "O fim precisa ser pelo menos {{minutes}} minutos depois do início.",
+      "endInPast": "O fim não pode estar no passado.",
+      "startRejected": "O horário de início não foi aceito. Escolha um horário futuro.",
+      "endRejected": "O horário de fim não foi aceito. Ele precisa ser depois do início, com pelo menos 5 minutos de duração."
+    },
+    "fixFields": "Corrija os campos destacados para continuar.",
+    "serverRejected": "Alguns valores não foram aceitos. Revise os campos destacados e tente de novo.",
+    "submit": "Revisar e publicar",
+    "review": {
+      "title": "Revise antes de publicar",
+      "item": "Item",
+      "opensAt": "Abre em",
+      "opensRightAway": "Logo após publicar",
+      "endsAt": "Termina em",
+      "duration": "Duração",
+      "durationValue": "{{duration}}, com prorrogação automática nos últimos {{minutes}} min",
+      "warningTitle": "Depois de publicado, o lote não pode ser editado",
+      "warningText": "Para mudar algo, será preciso cancelá-lo (só se ainda não tiver lances) e criar outro.",
+      "publish": "Publicar lote",
+      "back": "Voltar e ajustar",
+      "chooseAnother": "Escolher outro item",
+      "published": "“{{title}}” foi publicado.",
+      "description": "Descrição"
+    },
+    "missing": {
+      "item": {
+        "title": "Nenhum item escolhido ainda",
+        "text": "Busque no catálogo e escolha o item que você quer leiloar.",
+        "action": "Buscar um item"
+      },
+      "conditions": {
+        "title": "Defina primeiro as condições do lote",
+        "text": "Preencha o lance inicial e o horário antes de revisar o lote.",
+        "action": "Definir as condições"
+      }
+    }
+  },
+  "reviewLot": {
+    "title": "Revisar lote"
+  },
+  "seller": {
+    "title": "Seus lotes",
+    "newLot": "+ Novo lote",
+    "stats": {
+      "received": "Total recebido",
+      "live": "Ao vivo",
+      "scheduled": "Agendados",
+      "ended": "Encerrados"
+    },
+    "tabsLabel": "Filtrar lotes por estado",
+    "tabs": {
+      "all": "Todos",
+      "live": "Ao vivo",
+      "scheduled": "Agendados",
+      "ended": "Encerrados",
+      "cancelled": "Cancelados"
+    },
+    "tableCaption": "Seus lotes",
+    "columns": {
+      "lot": "Lote",
+      "state": "Estado",
+      "currentBid": "Lance atual",
+      "bids": "Lances",
+      "end": "Fim",
+      "result": "Resultado",
+      "actions": "Ações"
+    },
+    "startingSuffix": "(inicial)",
+    "result": {
+      "soldFor": "por",
+      "opensAt": "Abre {{when}}"
+    },
+    "audit": "Auditoria",
+    "cancel": "Cancelar",
+    "cancelDisabledBids": "Já recebeu lances",
+    "cancelDisabledOther": "Não pode mais ser cancelado",
+    "cancelDialog": {
+      "title": "Cancelar {{title}}?",
+      "text": "O lote ainda não recebeu lances. Ele sai da vitrine e continua acessível pelo link, marcado como cancelado.",
+      "irreversible": "Depois de cancelado, o lote não volta. Para vender o item, será preciso criar outro lote.",
+      "confirm": "Cancelar lote",
+      "keep": "Manter lote"
+    },
+    "cancelled": "“{{title}}” foi cancelado.",
+    "cancelFailed": "Não foi possível cancelar “{{title}}”.",
+    "empty": {
+      "title": "Você ainda não tem lotes",
+      "text": "Escolha um item do catálogo e publique seu primeiro lote em poucos passos.",
+      "action": "Criar o primeiro lote"
+    },
+    "emptyTab": "Nenhum lote neste estado."
+  }
 }

@@ -1,5 +1,53 @@
 {
   "wallet": {
-    "title": "Wallet"
+    "title": "Wallet",
+    "label": "Wallet",
+    "heading": "Your balance"
+  },
+  "summary": {
+    "total": "Total balance",
+    "committed": "Committed in bids",
+    "available": "Available for bids",
+    "committedHint": "Reserved by the lots you are leading",
+    "availableHint": "Total − committed"
+  },
+  "deposit": {
+    "title": "Deposit funds",
+    "description": "Simulated deposit: the amount is credited instantly and no real payment is made.",
+    "amountLabel": "Amount",
+    "placeholder": "0.00",
+    "hint": "Up to two decimal places. Maximum {{max, money}} per deposit.",
+    "submit": "Deposit",
+    "quickLabel": "Quick amounts",
+    "quickAmount": "Set the amount to {{amount, money}}",
+    "success": "{{amount, money}} added to your balance.",
+    "errors": {
+      "tooLarge": "The maximum per deposit is {{max, money}}."
+    }
+  },
+  "committed": {
+    "title": "How \"committed\" works",
+    "leading": "When you lead a lot, the value of your bid is reserved. It stays in your total balance but cannot be used for other bids.",
+    "outbid": "If someone outbids you, the value returns to your available balance right away.",
+    "full": "A bid is only accepted if its full value fits in your available balance."
+  },
+  "ledger": {
+    "title": "Statement",
+    "emptyTitle": "No movements yet.",
+    "emptyText": "Deposit funds or place a bid and every movement will show up here.",
+    "lotFallback": "Lot",
+    "columns": {
+      "date": "Date",
+      "movement": "Movement",
+      "description": "Description",
+      "amount": "Amount"
+    },
+    "detail": {
+      "DEPOSIT": "Simulated deposit",
+      "COMMIT": "bid committed",
+      "RELEASE": "you were outbid",
+      "SETTLEMENT_DEBIT": "purchase",
+      "SETTLEMENT_CREDIT": "sale"
+    }
   }
 }

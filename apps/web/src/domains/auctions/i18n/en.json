@@ -1,10 +1,431 @@
 {
-  "home": { "title": "Casa Áurea Auctions" },
-  "showcase": { "title": "Auctions" },
-  "room": { "title": "Lot" },
-  "myBids": { "title": "My bids" },
-  "receipt": { "title": "Receipt" },
-  "sellerPanel": { "title": "Seller panel" },
-  "newLot": { "title": "New lot" },
-  "reviewLot": { "title": "Review lot" }
+  "lotCard": {
+    "currentBid": "Current bid",
+    "startingBid": "Starting bid",
+    "bidCount": "{{bids}} bid(s)",
+    "noBids": "No bids yet",
+    "placeBid": "Place bid",
+    "viewLot": "View lot",
+    "opens": "Opens {{startsAt, datetime}}",
+    "timeLeft": "Time left",
+    "soldTo": "Sold to",
+    "noBidsShort": "No bids",
+    "noWinner": "no winner"
+  },
+  "home": {
+    "title": "Casa Áurea Auctions",
+    "featuredLabel": "Featured lot",
+    "heroText": "This lot ends soon. Bids so far: {{bids}}.",
+    "heroTextNoBids": "This lot ends soon and has no bids yet. Be the first to bid.",
+    "currentBid": "Current bid",
+    "startingBid": "Starting bid",
+    "endsIn": "Ends in",
+    "placeBid": "Place bid",
+    "viewDetails": "View details",
+    "welcomeLabel": "Welcome",
+    "welcomeTitle": "Collectible auctions with a bid history anyone can audit",
+    "welcomeText": "No lot is live right now. Browse the scheduled lots or check the latest results.",
+    "browse": "Browse auctions",
+    "retry": "Try again",
+    "sections": {
+      "live": "Live",
+      "scheduled": "Scheduled",
+      "ended": "Recently ended"
+    },
+    "empty": {
+      "liveTitle": "No lots live right now",
+      "liveText": "Check the scheduled lots or come back soon.",
+      "scheduledTitle": "No scheduled lots",
+      "scheduledText": "New lots will show up here before they open.",
+      "endedTitle": "No ended lots yet",
+      "endedText": "Results appear here as soon as lots close."
+    },
+    "how": {
+      "label": "How it works",
+      "signUp": {
+        "title": "Create your account",
+        "text": "Choose to be a bidder or an auctioneer. It takes less than a minute."
+      },
+      "deposit": {
+        "title": "Deposit balance",
+        "text": "The balance is simulated: it lets you test bidding without real payments."
+      },
+      "bid": {
+        "title": "Bid live",
+        "text": "Follow the timer and your position. Bids in the last 2 minutes extend the lot."
+      },
+      "receipt": {
+        "title": "Get your receipt",
+        "text": "The winner gets a receipt and anyone can audit the bid history."
+      }
+    }
+  },
+  "bidderPseudonym": "Bidder {{code}}",
+  "showcase": {
+    "title": "Auctions",
+    "label": "Auctions",
+    "heading": "Everything up for bid",
+    "tabsLabel": "Auction status",
+    "tabs": {
+      "live": "Live",
+      "scheduled": "Scheduled",
+      "ended": "Ended"
+    },
+    "order": {
+      "live": "Sorted by nearest end",
+      "scheduled": "Sorted by nearest start",
+      "ended": "Most recent first"
+    },
+    "total": "{{total}} lot(s)",
+    "retry": "Try again",
+    "filters": {
+      "label": "Filter lots",
+      "searchLabel": "Search lots",
+      "searchPlaceholder": "Search by name or collection",
+      "minPrice": "Minimum price",
+      "maxPrice": "Maximum price",
+      "endsWithin": "Time left",
+      "endsWithinAny": "Time left: any",
+      "within": {
+        "m15": "Ends in 15 minutes",
+        "m60": "Ends in 1 hour",
+        "m360": "Ends in 6 hours",
+        "m1440": "Ends in 24 hours"
+      },
+      "clear": "Clear filters"
+    },
+    "empty": {
+      "liveTitle": "No lots live right now",
+      "liveText": "Check the scheduled lots or come back soon.",
+      "scheduledTitle": "No scheduled lots",
+      "scheduledText": "New lots will show up here before they open.",
+      "endedTitle": "No ended lots yet",
+      "endedText": "Results appear here as soon as lots close.",
+      "filteredTitle": "No lots match your filters",
+      "filteredText": "Try a different search or clear the filters."
+    }
+  },
+  "room": {
+    "title": "Lot",
+    "seller": "Auctioneer {{name}}",
+    "source": "Source",
+    "sources": {
+      "scryfall": "Scryfall"
+    },
+    "credit": "Item data and image from {{source}}. A copy is kept with the lot: it stays visible even if the source goes offline.",
+    "stale": "We could not refresh this lot. Showing the last data and trying again shortly.",
+    "copyLink": "Copy link",
+    "copyFailed": "Could not copy the link. Copy it from the address bar.",
+    "auditLink": "View lot audit",
+    "notFound": {
+      "title": "Lot not found"
+    },
+    "error": {
+      "title": "We could not load this lot"
+    },
+    "connection": {
+      "connected": "Connected · real time",
+      "connecting": "Connecting…",
+      "reconnecting": "Reconnecting…",
+      "polling": "Periodic updates",
+      "pollingHint": "Visitors see updates every {{seconds}} seconds, not in real time. Sign in for real-time bidding."
+    },
+    "price": {
+      "current": "Current bid",
+      "starting": "Starting bid",
+      "sold": "Winning amount",
+      "minNow": "Minimum now",
+      "increment": "Increment",
+      "bids": "Bids"
+    },
+    "timer": {
+      "endsIn": "Ends in",
+      "startsIn": "Starts in",
+      "endedAt": "Ended at",
+      "currentEnd": "Current end {{time}}",
+      "opensAt": "Opens {{time}}",
+      "serverClock": "Server clock",
+      "extendedBadge": "+{{minutes}} min",
+      "extendedTotal": "Extended by {{minutes}} min in total",
+      "capReached": "Extension limit reached: the end will not move anymore."
+    },
+    "extension": {
+      "toastTitle": "Lot extended",
+      "toastMessage": "A last-minute bid extended the lot. New end: {{endsAt, datetime}}."
+    },
+    "status": {
+      "place": "Rank #{{rank}}",
+      "visitor": {
+        "title": "You are viewing as a visitor",
+        "body": "When you bid we will ask you to sign in and bring you back to this lot with the amount filled in."
+      },
+      "auctioneer": {
+        "title": "Auctioneer view",
+        "body": "Auctioneer accounts follow the lot but cannot place bids."
+      },
+      "NONE": {
+        "body": "Your available balance is {{available, money}}.",
+        "bodyNoBalance": "Place a bid to join this auction."
+      },
+      "LEADING": {
+        "body": "Your bid of {{mine, money}} is committed to your balance. If someone outbids you, the amount is released immediately."
+      },
+      "OUTBID": {
+        "body": "Your highest bid was {{mine, money}}. The amount is already back in your available balance."
+      },
+      "WON": {
+        "body": "You won this lot with {{final, money}}."
+      },
+      "LOST": {
+        "body": "The lot closed at {{final, money}} and your highest bid was {{mine, money}}. Your balance was released."
+      }
+    },
+    "reconnecting": {
+      "title": "Reconnecting…",
+      "body": "Bidding is disabled until the connection is back. We will sync the lot automatically."
+    },
+    "bid": {
+      "amountLabel": "Your bid",
+      "submit": "Place bid",
+      "signInToBid": "Sign in to bid",
+      "minButton": "Minimum bid",
+      "available": "Available balance",
+      "minAccepted": "Minimum accepted now",
+      "addBalance": "Add balance",
+      "placed": "Bid placed: {{amount, money}}",
+      "blocked": {
+        "LEADING": "You are already winning this lot. Wait for someone to outbid you before bidding again.",
+        "NOT_STARTED": "This lot has not started yet. Bids open on {{startsAt, datetime}}.",
+        "ENDED": "This lot has ended. Bids are closed.",
+        "CANCELLED": "This lot was cancelled. There is nothing to bid on.",
+        "AUCTIONEER": "Auctioneer accounts cannot place bids.",
+        "RECONNECTING": "Bids are unavailable while reconnecting."
+      }
+    },
+    "history": {
+      "title": "Bid history",
+      "seq": "No.",
+      "bidder": "Bidder",
+      "amount": "Amount",
+      "time": "Time",
+      "you": "You",
+      "empty": "No bids yet."
+    },
+    "result": {
+      "label": "Result",
+      "wonTitle": "You won this lot!",
+      "wonBody": "Sold for {{amount, money}} on {{time}}. The amount was debited from your wallet.",
+      "viewReceipt": "View receipt",
+      "receiptPending": "Preparing your receipt…",
+      "soldTitle": "Sold to {{bidder}}",
+      "soldBody": "Sold for {{amount, money}} on {{time}}.",
+      "lostNote": "Your balance was released.",
+      "unsoldTitle": "Ended without a winner",
+      "unsoldBody": "This lot received no bids.",
+      "cancelledTitle": "Lot cancelled",
+      "cancelledBody": "The auctioneer cancelled this lot before any bids. Nothing was charged."
+    }
+  },
+  "myBids": {
+    "title": "My bids",
+    "heading": "Lots you bid on",
+    "tabsLabel": "My bids sections",
+    "tabs": {
+      "participating": "Participating",
+      "history": "History"
+    },
+    "status": {
+      "NONE": "No bids",
+      "LEADING": "Winning",
+      "OUTBID": "Outbid",
+      "WON": "Won",
+      "LOST": "Lost"
+    },
+    "statusWithRank": "{{status}} · #{{rank}}",
+    "row": {
+      "soldFor": "Sold for",
+      "finalAmount": "Final amount",
+      "yourHighest": "Your highest bid",
+      "currentBid": "Current bid",
+      "endsIn": "ends in"
+    },
+    "actions": {
+      "goToRoom": "Go to the room",
+      "bidAgain": "Bid again",
+      "viewReceipt": "View receipt",
+      "viewAudit": "View audit"
+    },
+    "empty": {
+      "participating": {
+        "title": "You are not in any live auction",
+        "body": "Lots you bid on while they are running appear here."
+      },
+      "history": {
+        "title": "No results yet",
+        "body": "Lots you won or lost show up here once they close."
+      },
+      "browse": "Browse auctions"
+    }
+  },
+  "receipt": {
+    "title": "Receipt",
+    "label": "Purchase receipt",
+    "code": "Code",
+    "finalAmount": "Final amount",
+    "issuedAt": "Date and time",
+    "seller": "Auctioneer",
+    "winner": "Winning bidder",
+    "bidCount": "Bids on the lot",
+    "source": "Item source",
+    "sources": {
+      "scryfall": "Scryfall"
+    },
+    "fingerprint": "Bid history fingerprint",
+    "copyLink": "Copy link",
+    "linkCopied": "Receipt link copied.",
+    "copyFailed": "Could not copy the link. Copy it from the address bar.",
+    "viewAudit": "View lot audit",
+    "viewLot": "View lot",
+    "privacy": "This receipt is public and does not show the winner's name, email or personal data.",
+    "notFoundTitle": "Receipt not found",
+    "notFoundText": "Check the link or the receipt code and try again.",
+    "backToAuctions": "Back to the auctions",
+    "retry": "Try again"
+  },
+  "sellerPanel": {
+    "title": "Seller panel"
+  },
+  "newLot": {
+    "title": "New lot",
+    "conditionsTitle": "Lot conditions",
+    "steps": {
+      "label": "Steps to create a lot",
+      "search": "Find item",
+      "conditions": "Lot conditions",
+      "review": "Review and publish"
+    },
+    "fields": {
+      "startingBid": "Starting bid",
+      "minIncrement": "Minimum increment",
+      "startMode": "When it starts",
+      "startDate": "Start date",
+      "startTime": "Start time",
+      "endDate": "End date",
+      "endTime": "End time",
+      "description": "Description (optional)",
+      "descriptionHint": "Up to 1,000 characters.",
+      "descriptionPlaceholder": "Condition, provenance…"
+    },
+    "startMode": {
+      "now": "Start now",
+      "scheduled": "Schedule",
+      "nowHint": "The lot opens right after you publish it.",
+      "scheduledHint": "The lot opens by itself at the chosen date and time."
+    },
+    "duration": "Duration: {{duration}}",
+    "durationUnknown": "The lot must last at least {{minutes}} minutes.",
+    "durationUnits": {
+      "d": "{{n}} d",
+      "h": "{{n}} h",
+      "m": "{{n}} min"
+    },
+    "timezoneNote": "Times use your time zone: {{timeZone}} ({{offset}}).",
+    "errors": {
+      "amountInvalid": "Enter a valid amount, with up to two decimal places.",
+      "startRequired": "Choose a valid start date and time.",
+      "startInPast": "The start cannot be in the past. Choose a later time or start now.",
+      "endRequired": "Choose a valid end date and time.",
+      "endBeforeStart": "The end must be after the start.",
+      "durationTooShort": "The end must be at least {{minutes}} minutes after the start.",
+      "endInPast": "The end cannot be in the past.",
+      "startRejected": "The start time was not accepted. Choose a later time.",
+      "endRejected": "The end time was not accepted. It must be after the start and at least 5 minutes later."
+    },
+    "fixFields": "Fix the highlighted fields to continue.",
+    "serverRejected": "Some values were not accepted. Review the highlighted fields and try again.",
+    "submit": "Review and publish",
+    "review": {
+      "title": "Review before publishing",
+      "item": "Item",
+      "opensAt": "Opens at",
+      "opensRightAway": "Right after publishing",
+      "endsAt": "Ends at",
+      "duration": "Duration",
+      "durationValue": "{{duration}}, with automatic extension in the last {{minutes}} min",
+      "warningTitle": "Once published, the lot cannot be edited",
+      "warningText": "To change anything you will need to cancel it (only if it has no bids yet) and create another one.",
+      "publish": "Publish lot",
+      "back": "Back and adjust",
+      "chooseAnother": "Choose another item",
+      "published": "“{{title}}” was published.",
+      "description": "Description"
+    },
+    "missing": {
+      "item": {
+        "title": "No item chosen yet",
+        "text": "Search the catalog and choose the item you want to auction.",
+        "action": "Find an item"
+      },
+      "conditions": {
+        "title": "Set the lot conditions first",
+        "text": "Fill in the starting bid and the schedule before reviewing the lot.",
+        "action": "Set the conditions"
+      }
+    }
+  },
+  "reviewLot": {
+    "title": "Review lot"
+  },
+  "seller": {
+    "title": "Your lots",
+    "newLot": "+ New lot",
+    "stats": {
+      "received": "Total received",
+      "live": "Live",
+      "scheduled": "Scheduled",
+      "ended": "Ended"
+    },
+    "tabsLabel": "Filter lots by state",
+    "tabs": {
+      "all": "All",
+      "live": "Live",
+      "scheduled": "Scheduled",
+      "ended": "Ended",
+      "cancelled": "Cancelled"
+    },
+    "tableCaption": "Your lots",
+    "columns": {
+      "lot": "Lot",
+      "state": "State",
+      "currentBid": "Current bid",
+      "bids": "Bids",
+      "end": "Ends",
+      "result": "Result",
+      "actions": "Actions"
+    },
+    "startingSuffix": "(starting)",
+    "result": {
+      "soldFor": "for",
+      "opensAt": "Opens {{when}}"
+    },
+    "audit": "Audit",
+    "cancel": "Cancel",
+    "cancelDisabledBids": "Already received bids",
+    "cancelDisabledOther": "Can no longer be cancelled",
+    "cancelDialog": {
+      "title": "Cancel {{title}}?",
+      "text": "The lot has not received bids yet. It leaves the showcase and stays reachable by its link, marked as cancelled.",
+      "irreversible": "Once cancelled, the lot does not come back. To sell the item you will need to create another lot.",
+      "confirm": "Cancel lot",
+      "keep": "Keep lot"
+    },
+    "cancelled": "“{{title}}” was cancelled.",
+    "cancelFailed": "Could not cancel “{{title}}”.",
+    "empty": {
+      "title": "You have no lots yet",
+      "text": "Pick an item from the catalog and publish your first lot in a few steps.",
+      "action": "Create your first lot"
+    },
+    "emptyTab": "No lots in this state."
+  }
 }

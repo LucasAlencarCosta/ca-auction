@@ -1,0 +1,45 @@
+/* Room-specific additions on top of the design system (design.css `.room`, `.price-box`, `.timer`, `.bidform`, `.conn`). */
+.attrs .attr-value { font-style: normal; text-align: right; color: var(--text); }
+.attrs a.attr-value { text-decoration: underline; text-underline-offset: 2px; }
+.room-head { flex-wrap: wrap; }
+.room-head .chip { text-transform: uppercase; letter-spacing: .04em; }
+.room-seller { margin-top: 2px; }
+.timer { gap: 16px; flex-wrap: wrap; }
+.timer .digits.long { font-size: 26px; }
+.timer .timer-side { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; text-align: right; }
+.timer .timer-side .ext { margin-left: 0; }
+.bidform .input { min-width: 0; }
+.bidform .input.disabled input { color: #9a937f; cursor: not-allowed; }
+.bidform-wrap .actions-line { flex-wrap: wrap; }
+.bid-error a { text-decoration: underline; margin-left: 6px; }
+.result-panel .row { flex-wrap: wrap; }
+.result-panel p { margin: 0 0 16px; }
+.conn.connecting { color: var(--muted); }
+.room-history td.num { white-space: nowrap; }
+.room-history .bidder { white-space: nowrap; }
+.room-skeleton { display: grid; gap: 16px; }
+
+@media (max-width: 760px) {
+  /* mobile order (design/screens/m-sala.html): title, image, price, timer, status, bid bar, then attributes and credits */
+  .room { display: flex; flex-direction: column; gap: 20px; }
+  .room-gallery, .room-info, .room-slot { display: contents; }
+  .room-intro { order: 1; }
+  .room-gallery > .stage { order: 2; }
+  .room-info > :not(.room-intro) { order: 3; margin-top: 0; }
+  .room-slot > * { order: 3; }
+  .room-gallery > .attrs { order: 4; margin-top: 0; }
+  .room-gallery > .credit { order: 5; margin-top: 0; }
+  .timer .digits { font-size: 32px; }
+  .bidform-wrap {
+    position: sticky;
+    bottom: 0;
+    z-index: 20;
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    padding: 12px 16px;
+    margin: 0 -16px;
+    box-shadow: 0 -8px 20px rgba(30, 26, 18, .12);
+  }
+  .bidform .input { height: 44px; }
+  .bidform .btn { height: 44px; }
+}

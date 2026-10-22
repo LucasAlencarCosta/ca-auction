@@ -1,0 +1,15 @@
+/* LotCard / LotGrid additions on top of design.css (.lot, .thumb, .badge, .meta, .grid-4). */
+.lot-grid { list-style: none; margin: 0; padding: 0; }
+.lot-grid > li { min-width: 0; }
+.lot .thumb .thumb-link { position: absolute; inset: 0; display: block; }
+.lot .thumb .thumb-link .stage { position: absolute; inset: 0; padding: 0; background: transparent; height: 100%; }
+.lot .thumb .stage.fallback { display: grid; place-items: center; padding: 12px; }
+.lot .name { display: block; color: inherit; text-decoration: none; }
+.lot .name:hover { text-decoration: underline; }
+.lot .meta > div { min-width: 0; }
+.lot .badge time { display: inline-block; }
+.lot-skeleton-thumb { aspect-ratio: 1 / 1.08; }
+@media (max-width: 760px) {
+  .lot .meta { flex-wrap: wrap; align-items: flex-start; }
+  .lot .meta .btn { width: 100%; }
+}
