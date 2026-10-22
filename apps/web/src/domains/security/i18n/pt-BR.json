@@ -1,0 +1,8 @@
+{
+  "failed": {
+    "title": "Não conseguimos confirmar que você é humano",
+    "text": "A verificação invisível não foi concluída. Isso pode acontecer com bloqueadores de conteúdo ou conexões instáveis. Nada foi enviado.",
+    "back": "Voltar aos leilões",
+    "reasonCode": "Código do motivo: {{code}}"
+  }
+}

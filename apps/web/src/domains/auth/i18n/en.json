@@ -1,0 +1,31 @@
+{
+  "antiBot": "Invisible anti-bot verification (Cloudflare Turnstile)",
+  "fields": {
+    "email": "Email",
+    "password": "Password",
+    "displayName": "Display name"
+  },
+  "roles": {
+    "bidder": { "title": "I want to bid", "subtitle": "Bidder" },
+    "auctioneer": { "title": "I want to sell", "subtitle": "Auctioneer" }
+  },
+  "signIn": {
+    "label": "Sign in",
+    "title": "Access your account",
+    "submit": "Sign in",
+    "noAccount": "Don't have an account yet?",
+    "createAccount": "Create account",
+    "caption": "Welcome back to the auction."
+  },
+  "signUp": {
+    "label": "Create account",
+    "title": "Start taking part",
+    "roleLabel": "Account type",
+    "passwordHint": "At least {{min}} characters",
+    "submit": "Create account",
+    "haveAccount": "Already have an account?",
+    "signIn": "Sign in",
+    "rolesError": "We could not load the account types.",
+    "caption": "Place your first bid in minutes."
+  }
+}

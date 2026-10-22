@@ -1,0 +1,10 @@
+{
+  "home": { "title": "Casa Áurea Auctions" },
+  "showcase": { "title": "Auctions" },
+  "room": { "title": "Lot" },
+  "myBids": { "title": "My bids" },
+  "receipt": { "title": "Receipt" },
+  "sellerPanel": { "title": "Seller panel" },
+  "newLot": { "title": "New lot" },
+  "reviewLot": { "title": "Review lot" }
+}

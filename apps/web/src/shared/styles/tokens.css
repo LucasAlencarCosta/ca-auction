@@ -1,0 +1,68 @@
+/* Design tokens. Light is the default; [data-theme='dark'] is the optional dark mode (BR O5). */
+:root {
+  --ink: #1e1a12;
+  --ink-2: #2c2719;
+  --ink-3: #3a3422;
+  --gold: #b8943d;
+  --gold-2: #c9a24a;
+  --gold-soft: #e3cb85;
+  --sand: #d9cba1;
+  --cream: #f7f4ec;
+  --beige: #efe7d2;
+  --line: #e4dac0;
+  --text: #1e1a12;
+  --text-2: #4a4435;
+  --muted: #746d5b;
+  --red: #d6454b;
+  --green: #3e7b4f;
+  --green-bg: #e6f0e4;
+  --amber: #a86f12;
+  --amber-bg: #fbefd6;
+  --danger: #b3362d;
+  --danger-bg: #fbe6e3;
+  --ok-text: #274f33;
+  --warn-text: #6e480a;
+  --bad-text: #7a2019;
+
+  /* semantic surfaces */
+  --bg: #f7f4ec;
+  --surface: #ffffff;
+  --surface-2: #f1ede1;
+  --strong: #1e1a12; /* emphasis text/borders on surfaces */
+  --input-border: #cfc4a5;
+
+  --serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --radius: 2px;
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --ink: #0e0c08;
+  --ink-2: #1a1710;
+  --ink-3: #2c2719;
+  --gold: #d1ad55;
+  --gold-soft: #4a3f1e;
+  --sand: #5a4d26;
+  --beige: #2a2619;
+  --line: #3a3422;
+  --text: #f1ecdc;
+  --text-2: #d3cbb4;
+  --muted: #a39c86;
+  --green: #6fbf84;
+  --green-bg: #1d2e22;
+  --amber: #e0a43f;
+  --amber-bg: #3a2c12;
+  --danger: #ef7b72;
+  --danger-bg: #3d1d1a;
+  --ok-text: #b8e2c2;
+  --warn-text: #f2d49a;
+  --bad-text: #f5b9b3;
+
+  --bg: #16130c;
+  --surface: #1f1b12;
+  --surface-2: #2a2619;
+  --strong: #f1ecdc;
+  --input-border: #4d4529;
+  color-scheme: dark;
+}

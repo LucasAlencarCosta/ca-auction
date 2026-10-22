@@ -1,0 +1,193 @@
+{
+  "app": {
+    "name": "Casa Áurea Leilões",
+    "shortName": "Leilões",
+    "logoMark": "CA",
+    "tagline": "Leilões online de itens colecionáveis, com histórico de lances auditável por qualquer pessoa."
+  },
+  "nav": {
+    "home": "Início",
+    "auctions": "Leilões",
+    "wallet": "Carteira",
+    "myBids": "Meus lances",
+    "sellerPanel": "Painel do leiloeiro",
+    "newLot": "Novo lote",
+    "signIn": "Entrar",
+    "signUp": "Criar conta",
+    "signOut": "Sair",
+    "account": "Conta",
+    "searchPlaceholder": "Buscar itens",
+    "searchSubmit": "Buscar"
+  },
+  "buttons": {
+    "save": "Salvar",
+    "cancel": "Cancelar",
+    "confirm": "Confirmar",
+    "back": "Voltar",
+    "next": "Próximo",
+    "previous": "Anterior",
+    "retry": "Tentar de novo",
+    "close": "Fechar",
+    "submit": "Enviar",
+    "search": "Buscar",
+    "clear": "Limpar",
+    "apply": "Aplicar",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "seeAll": "Ver todos",
+    "backToAuctions": "Voltar aos leilões",
+    "backToHome": "Voltar ao início",
+    "loading": "Carregando…"
+  },
+  "errors": {
+    "BID_LOT_NOT_STARTED": "Este lote ainda não começou. Ele abre em {{startsAt, datetime}}.",
+    "BID_LOT_ENDED": "Este lote já foi encerrado.",
+    "BID_LOT_CANCELLED": "Este lote foi cancelado.",
+    "BID_ALREADY_LEADING": "Você já está ganhando este lote com {{currentBidCents, money}}.",
+    "BID_BELOW_MINIMUM": "Seu lance está abaixo do mínimo. O próximo lance deve ser de pelo menos {{minNextBidCents, money}}.",
+    "BID_INSUFFICIENT_BALANCE": "Saldo disponível insuficiente. Você tem {{availableCents, money}} disponíveis e precisa de mais {{missingCents, money}}.",
+    "BID_AUCTIONEER_NOT_ALLOWED": "Contas de leiloeiro não podem dar lances.",
+    "BID_INVALID_AMOUNT": "Informe um valor válido com até duas casas decimais.",
+    "AUTH_REQUIRED": "Entre na sua conta para continuar.",
+    "FORBIDDEN": "Seu perfil não pode realizar esta ação.",
+    "LOT_NOT_FOUND": "Lote não encontrado.",
+    "EMAIL_ALREADY_REGISTERED": "Já existe uma conta com este e-mail.",
+    "INVALID_CREDENTIALS": "E-mail ou senha incorretos.",
+    "VALIDATION_FAILED": "Corrija os campos indicados.",
+    "DEPOSIT_INVALID_AMOUNT": "Informe um valor de depósito maior que zero, com até duas casas decimais.",
+    "LOT_ITEM_ALREADY_AUCTIONED": "Este item já está em outro lote ativo.",
+    "LOT_CANCEL_HAS_BIDS": "Este lote já recebeu {{bidCount}} lance(s) e não pode ser cancelado.",
+    "LOT_CANCEL_ENDED": "Este lote já foi encerrado.",
+    "LOT_NOT_OWNED": "Você só pode gerenciar os seus próprios lotes.",
+    "SEARCH_UNAVAILABLE": "A busca de itens está indisponível no momento. Você ainda pode usar os itens consultados recentemente.",
+    "SEARCH_RATE_LIMITED": "Muitas buscas em pouco tempo. Tente de novo em {{retryAfterSec}} segundos.",
+    "ITEM_UNAVAILABLE": "Este item não está mais disponível na fonte.",
+    "RECEIPT_NOT_FOUND": "Comprovante não encontrado.",
+    "TURNSTILE_FAILED": "Não conseguimos confirmar que você é humano. Tente de novo.",
+    "INTERNAL_ERROR": "Algo deu errado. Tente novamente em instantes.",
+    "NETWORK_UNAVAILABLE": "Sem conexão com o servidor. Verifique sua internet e tente de novo."
+  },
+  "validation": {
+    "required": "Este campo é obrigatório.",
+    "email": "Informe um e-mail válido.",
+    "tooShort": "Use pelo menos {{min}} caracteres.",
+    "tooLong": "Use no máximo {{max}} caracteres.",
+    "positive": "Informe um valor maior que zero.",
+    "invalid": "Este valor não é válido."
+  },
+  "lotState": {
+    "SCHEDULED": "Agendado",
+    "LIVE": "Ao vivo",
+    "ENDED": "Encerrado",
+    "CANCELLED": "Cancelado"
+  },
+  "lotOutcome": {
+    "SOLD": "Arrematado",
+    "UNSOLD": "Sem vencedor"
+  },
+  "viewerStatus": {
+    "NONE": "Sem lances",
+    "LEADING": "Você está ganhando",
+    "OUTBID": "Você foi superado",
+    "WON": "Você arrematou",
+    "LOST": "Você não arrematou"
+  },
+  "auditStatus": {
+    "INTACT": "Íntegro",
+    "TAMPERED": "Adulterado"
+  },
+  "auditEventType": {
+    "BID": "Lance",
+    "EXTENSION": "Prorrogação",
+    "CANCELLED": "Cancelamento",
+    "CLOSED": "Encerramento"
+  },
+  "walletEntryType": {
+    "DEPOSIT": "Depósito",
+    "COMMIT": "Lance comprometido",
+    "RELEASE": "Lance liberado",
+    "SETTLEMENT_DEBIT": "Compra liquidada",
+    "SETTLEMENT_CREDIT": "Venda recebida"
+  },
+  "wallet": {
+    "available": "Disponível",
+    "total": "Total",
+    "committed": "Comprometido"
+  },
+  "formats": {
+    "dayUnit": "d",
+    "countdownEnded": "Encerrado",
+    "countdownStartsIn": "Começa em",
+    "countdownEndsIn": "Termina em",
+    "timeZoneNote": "Os horários são exibidos no seu fuso horário local."
+  },
+  "connection": {
+    "connected": "Ao vivo",
+    "connecting": "Conectando…",
+    "reconnecting": "Reconectando…"
+  },
+  "languages": {
+    "en": "English",
+    "pt-BR": "Português (Brasil)",
+    "short": {
+      "en": "EN",
+      "pt-BR": "PT"
+    }
+  },
+  "theme": {
+    "toggle": "Alternar modo escuro",
+    "light": "Claro",
+    "dark": "Escuro"
+  },
+  "notifications": {
+    "title": "Notificações",
+    "bell": "Notificações",
+    "empty": "Nenhuma notificação por enquanto.",
+    "outbid": "Você foi superado em \"{{title}}\". Lance atual: {{amount, money}}.",
+    "outbidToast": "Você foi superado em \"{{title}}\"",
+    "markRead": "Marcar tudo como lido"
+  },
+  "a11y": {
+    "skipToContent": "Pular para o conteúdo",
+    "mainNavigation": "Navegação principal",
+    "languageSwitcher": "Idioma",
+    "userMenu": "Menu da conta",
+    "loading": "Carregando",
+    "close": "Fechar",
+    "dismiss": "Dispensar",
+    "toastRegion": "Notificações",
+    "pagination": "Paginação",
+    "page": "Página {{page}}",
+    "itemImage": "Imagem de {{title}}"
+  },
+  "image": {
+    "unavailable": "Imagem indisponível"
+  },
+  "table": {
+    "empty": "Nada para mostrar aqui."
+  },
+  "pagination": {
+    "previous": "Página anterior",
+    "next": "Próxima página",
+    "summary": "Página {{page}} de {{pages}}"
+  },
+  "footer": {
+    "description": "Leilões online de itens colecionáveis, com histórico de lances auditável por qualquer pessoa.",
+    "auctionsTitle": "Leilões",
+    "live": "Ao vivo",
+    "scheduled": "Agendados",
+    "ended": "Encerrados",
+    "accountTitle": "Conta",
+    "copyright": "© {{year}} Casa Áurea Leilões. Saldo simulado, sem pagamentos reais.",
+    "credits": "Itens e imagens: Scryfall"
+  },
+  "notFound": {
+    "title": "Página não encontrada",
+    "text": "A página que você procura não existe ou foi movida.",
+    "code": "Erro 404"
+  },
+  "errorBoundary": {
+    "title": "Algo deu errado",
+    "text": "Um erro inesperado interrompeu esta página. Você pode tentar de novo ou voltar ao início."
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "antiBot": "Verificação anti-bot invisível (Cloudflare Turnstile)",
+  "fields": {
+    "email": "E-mail",
+    "password": "Senha",
+    "displayName": "Nome de exibição"
+  },
+  "roles": {
+    "bidder": { "title": "Quero dar lances", "subtitle": "Licitante" },
+    "auctioneer": { "title": "Quero vender", "subtitle": "Leiloeiro" }
+  },
+  "signIn": {
+    "label": "Entrar",
+    "title": "Acesse sua conta",
+    "submit": "Entrar",
+    "noAccount": "Ainda não tem conta?",
+    "createAccount": "Criar conta",
+    "caption": "Bem-vindo de volta ao leilão."
+  },
+  "signUp": {
+    "label": "Criar conta",
+    "title": "Comece a participar",
+    "roleLabel": "Tipo de conta",
+    "passwordHint": "Pelo menos {{min}} caracteres",
+    "submit": "Criar conta",
+    "haveAccount": "Já tem conta?",
+    "signIn": "Entrar",
+    "rolesError": "Não foi possível carregar os tipos de conta.",
+    "caption": "Dê o primeiro lance em minutos."
+  }
+}

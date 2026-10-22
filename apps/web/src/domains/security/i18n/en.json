@@ -1,0 +1,8 @@
+{
+  "failed": {
+    "title": "We could not confirm you are human",
+    "text": "The invisible verification did not complete. This can happen with content blockers or unstable connections. Nothing was sent.",
+    "back": "Back to the auctions",
+    "reasonCode": "Reason code: {{code}}"
+  }
+}

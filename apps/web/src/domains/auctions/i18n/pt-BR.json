@@ -1,0 +1,10 @@
+{
+  "home": { "title": "Casa Áurea Leilões" },
+  "showcase": { "title": "Leilões" },
+  "room": { "title": "Lote" },
+  "myBids": { "title": "Meus lances" },
+  "receipt": { "title": "Comprovante" },
+  "sellerPanel": { "title": "Painel do leiloeiro" },
+  "newLot": { "title": "Novo lote" },
+  "reviewLot": { "title": "Revisar lote" }
+}

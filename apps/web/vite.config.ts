@@ -5,6 +5,7 @@ import react from '@vitejs/plugin-react';
 const src = fileURLToPath(new URL('./src', import.meta.url));
 const shared = fileURLToPath(new URL('../../packages/shared/src/index.ts', import.meta.url));
 const apiTarget = process.env.VITE_API_TARGET ?? 'http://localhost:3001';
+const port = Number(process.env.WEB_PORT ?? 5173);
 
 export default defineConfig({
   plugins: [react()],
@@ -15,12 +16,13 @@ export default defineConfig({
     ],
   },
   server: {
-    port: 5173,
+    port,
     proxy: {
       '/api': { target: apiTarget, changeOrigin: true },
       '/socket.io': { target: apiTarget, changeOrigin: true, ws: true },
     },
   },
+  preview: { port },
   test: {
     environment: 'jsdom',
     globals: true,

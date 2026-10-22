@@ -1,0 +1,236 @@
+[
+  {
+    "id": "bd8fa327-dd41-4737-8f19-2cf5eb1f7cdd",
+    "name": "Black Lotus",
+    "set_name": "Vintage Masters",
+    "released_at": "2014-06-16",
+    "rarity": "bonus",
+    "type_line": "Artifact",
+    "artist": "Chris Rahn",
+    "scryfall_uri": "https://scryfall.com/card/vma/4/black-lotus?utm_source=api",
+    "image_uris": {
+      "normal": "https://cards.scryfall.io/normal/front/b/d/bd8fa327-dd41-4737-8f19-2cf5eb1f7cdd.jpg?1783939332"
+    }
+  },
+  {
+    "id": "2398892d-28e9-4009-81ec-0d544af79d2b",
+    "name": "Ancestral Recall",
+    "set_name": "Vintage Masters",
+    "released_at": "2014-06-16",
+    "rarity": "bonus",
+    "type_line": "Instant",
+    "artist": "Ryan Pancoast",
+    "scryfall_uri": "https://scryfall.com/card/vma/1/ancestral-recall?utm_source=api",
+    "image_uris": {
+      "normal": "https://cards.scryfall.io/normal/front/2/3/2398892d-28e9-4009-81ec-0d544af79d2b.jpg?1783939333"
+    }
+  },
+  {
+    "id": "70901356-3266-4bd9-aacc-f06c27271de5",
+    "name": "Time Walk",
+    "set_name": "Vintage Masters",
+    "released_at": "2014-06-16",
+    "rarity": "bonus",
+    "type_line": "Sorcery",
+    "artist": "Chris Rahn",
+    "scryfall_uri": "https://scryfall.com/card/vma/2/time-walk?utm_source=api",
+    "image_uris": {
+      "normal": "https://cards.scryfall.io/normal/front/7/0/70901356-3266-4bd9-aacc-f06c27271de5.jpg?1783939332"
+    }
+  },
+  {
+    "id": "ea1feac0-d3a7-45eb-9719-1cdaf51ea0b6",
+    "name": "Mox Sapphire",
+    "set_name": "Vintage Masters",
+    "released_at": "2014-06-16",
+    "rarity": "bonus",
+    "type_line": "Artifact",
+    "artist": "Volkan Baǵa",
+    "scryfall_uri": "https://scryfall.com/card/vma/9/mox-sapphire?utm_source=api",
+    "image_uris": {
+      "normal": "https://cards.scryfall.io/normal/front/e/a/ea1feac0-d3a7-45eb-9719-1cdaf51ea0b6.jpg?1783939328"
+    }
+  },
+  {
+    "id": "5f6927e1-c580-483a-8e2a-6e2deb74800e",
+    "name": "Mox Jet",
+    "set_name": "Vintage Masters",
+    "released_at": "2014-06-16",
+    "rarity": "bonus",
+    "type_line": "Artifact",
+    "artist": "Volkan Baǵa",
+    "scryfall_uri": "https://scryfall.com/card/vma/6/mox-jet?utm_source=api",
+    "image_uris": {
+      "normal": "https://cards.scryfall.io/normal/front/5/f/5f6927e1-c580-483a-8e2a-6e2deb74800e.jpg?1783939331"
+    }
+  },
+  {
+    "id": "7673784e-db4b-43a1-8d55-1bb9fc1e284f",
+    "name": "Lightning Bolt",
+    "set_name": "Marvel Super Heroes Commander",
+    "released_at": "2026-06-26",
+    "rarity": "uncommon",
+    "type_line": "Instant",
+    "artist": "Milivoj Ćeran",
+    "scryfall_uri": "https://scryfall.com/card/msc/806/lightning-bolt?utm_source=api",
+    "image_uris": {
+      "normal": "https://cards.scryfall.io/normal/front/7/6/7673784e-db4b-43a1-8d55-1bb9fc1e284f.jpg?1783903008"
+    }
+  },
+  {
+    "id": "4f616706-ec97-4923-bb1e-11a69fbaa1f8",
+    "name": "Counterspell",
+    "set_name": "Duskmourn: House of Horror Commander",
+    "released_at": "2024-09-27",
+    "rarity": "uncommon",
+    "type_line": "Instant",
+    "artist": "Zack Stella",
+    "scryfall_uri": "https://scryfall.com/card/dsc/114/counterspell?utm_source=api",
+    "image_uris": {
+      "normal": "https://cards.scryfall.io/normal/front/4/f/4f616706-ec97-4923-bb1e-11a69fbaa1f8.jpg?1783909630"
+    }
+  },
+  {
+    "id": "b8c5e74c-96e7-4a1f-93b7-14d776fe4b2d",
+    "name": "Serra Angel",
+    "set_name": "Foundations",
+    "released_at": "2026-04-24",
+    "rarity": "uncommon",
+    "type_line": "Creature — Angel",
+    "artist": "Greg Staples",
+    "scryfall_uri": "https://scryfall.com/card/fdn/740/serra-angel?utm_source=api",
+    "image_uris": {
+      "normal": "https://cards.scryfall.io/normal/front/b/8/b8c5e74c-96e7-4a1f-93b7-14d776fe4b2d.jpg?1787563091"
+    }
+  },
+  {
+    "id": "702c4781-670b-49ae-b511-90ed119841b0",
+    "name": "Shivan Dragon",
+    "set_name": "Foundations",
+    "released_at": "2026-04-24",
+    "rarity": "uncommon",
+    "type_line": "Creature — Dragon",
+    "artist": "Donato Giancola",
+    "scryfall_uri": "https://scryfall.com/card/fdn/763/shivan-dragon?utm_source=api",
+    "image_uris": {
+      "normal": "https://cards.scryfall.io/normal/front/7/0/702c4781-670b-49ae-b511-90ed119841b0.jpg?1787562519"
+    }
+  },
+  {
+    "id": "8ee443cc-e17a-493b-9c93-1f9e141a30e4",
+    "name": "Sol Ring",
+    "set_name": "Reality Fracture Commander",
+    "released_at": "2026-10-02",
+    "rarity": "uncommon",
+    "type_line": "Artifact",
+    "artist": "Titus Lunter",
+    "scryfall_uri": "https://scryfall.com/card/frc/21/sol-ring?utm_source=api",
+    "image_uris": {
+      "normal": "https://cards.scryfall.io/normal/front/8/e/8ee443cc-e17a-493b-9c93-1f9e141a30e4.jpg?1789644446"
+    }
+  },
+  {
+    "id": "537d2b05-3f52-45d6-8fe3-26282085d0c6",
+    "name": "Wrath of God",
+    "set_name": "Commander Masters",
+    "released_at": "2023-08-04",
+    "rarity": "rare",
+    "type_line": "Sorcery",
+    "artist": "Willian Murai",
+    "scryfall_uri": "https://scryfall.com/card/cmm/70/wrath-of-god?utm_source=api",
+    "image_uris": {
+      "normal": "https://cards.scryfall.io/normal/front/5/3/537d2b05-3f52-45d6-8fe3-26282085d0c6.jpg?1783915706"
+    }
+  },
+  {
+    "id": "c8817585-0d32-4d56-9142-0d29512e86a9",
+    "name": "Jace, the Mind Sculptor",
+    "set_name": "Double Masters",
+    "released_at": "2020-08-07",
+    "rarity": "mythic",
+    "type_line": "Legendary Planeswalker — Jace",
+    "artist": "Jason Chan",
+    "scryfall_uri": "https://scryfall.com/card/2xm/56/jace-the-mind-sculptor?utm_source=api",
+    "image_uris": {
+      "normal": "https://cards.scryfall.io/normal/front/c/8/c8817585-0d32-4d56-9142-0d29512e86a9.jpg?1783930196"
+    }
+  },
+  {
+    "id": "8be5ee47-8f8a-4e3c-b1a1-9ca0e1fdec7f",
+    "name": "Tarmogoyf",
+    "set_name": "Reality Fracture",
+    "released_at": "2026-10-02",
+    "rarity": "mythic",
+    "type_line": "Creature — Lhurgoyf",
+    "artist": "Lucas Graciano",
+    "scryfall_uri": "https://scryfall.com/card/fra/116/tarmogoyf?utm_source=api",
+    "image_uris": {
+      "normal": "https://cards.scryfall.io/normal/front/8/b/8be5ee47-8f8a-4e3c-b1a1-9ca0e1fdec7f.jpg?1789127270"
+    }
+  },
+  {
+    "id": "22b36ad5-bf4d-436a-9c3c-fa4acd0052fe",
+    "name": "Snapcaster Mage",
+    "set_name": "Innistrad Remastered",
+    "released_at": "2025-01-24",
+    "rarity": "mythic",
+    "type_line": "Creature — Human Wizard",
+    "artist": "Volkan Baǵa",
+    "scryfall_uri": "https://scryfall.com/card/inr/478/snapcaster-mage?utm_source=api",
+    "image_uris": {
+      "normal": "https://cards.scryfall.io/normal/front/2/2/22b36ad5-bf4d-436a-9c3c-fa4acd0052fe.jpg?1783907976"
+    }
+  },
+  {
+    "id": "492c2f9a-51e7-4e0f-9899-23bf43ea988b",
+    "name": "Birds of Paradise",
+    "set_name": "Marvel Super Heroes Commander",
+    "released_at": "2026-06-26",
+    "rarity": "rare",
+    "type_line": "Creature — Bird",
+    "artist": "Kevin Sidharta",
+    "scryfall_uri": "https://scryfall.com/card/msc/170/birds-of-paradise?utm_source=api",
+    "image_uris": {
+      "normal": "https://cards.scryfall.io/normal/front/4/9/492c2f9a-51e7-4e0f-9899-23bf43ea988b.jpg?1783903230"
+    }
+  },
+  {
+    "id": "6a0b230b-d391-4998-a3f7-7b158a0ec2cd",
+    "name": "Llanowar Elves",
+    "set_name": "Foundations",
+    "released_at": "2024-11-15",
+    "rarity": "common",
+    "type_line": "Creature — Elf Druid",
+    "artist": "Kev Walker",
+    "scryfall_uri": "https://scryfall.com/card/fdn/227/llanowar-elves?utm_source=api",
+    "image_uris": {
+      "normal": "https://cards.scryfall.io/normal/front/6/a/6a0b230b-d391-4998-a3f7-7b158a0ec2cd.jpg?1783909057"
+    }
+  },
+  {
+    "id": "f7e12477-d59f-442b-a678-1be746d0b7be",
+    "name": "Swords to Plowshares",
+    "set_name": "Reality Fracture Commander",
+    "released_at": "2026-10-02",
+    "rarity": "uncommon",
+    "type_line": "Instant",
+    "artist": "Jesper Ejsing",
+    "scryfall_uri": "https://scryfall.com/card/frc/37/swords-to-plowshares?utm_source=api",
+    "image_uris": {
+      "normal": "https://cards.scryfall.io/normal/front/f/7/f7e12477-d59f-442b-a678-1be746d0b7be.jpg?1789599810"
+    }
+  },
+  {
+    "id": "a24b4cb6-cebb-428b-8654-74347a6a8d63",
+    "name": "Demonic Tutor",
+    "set_name": "Commander Masters",
+    "released_at": "2023-08-04",
+    "rarity": "mythic",
+    "type_line": "Sorcery",
+    "artist": "Zack Stella",
+    "scryfall_uri": "https://scryfall.com/card/cmm/150/demonic-tutor?utm_source=api",
+    "image_uris": {
+      "normal": "https://cards.scryfall.io/normal/front/a/2/a24b4cb6-cebb-428b-8654-74347a6a8d63.jpg?1783915679"
+    }
+  }
+]
