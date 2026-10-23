@@ -17,7 +17,9 @@
     "signOut": "Sair",
     "account": "Conta",
     "searchPlaceholder": "Buscar itens",
-    "searchSubmit": "Buscar"
+    "searchSubmit": "Buscar",
+    "menu": "Menu",
+    "closeMenu": "Fechar menu"
   },
   "buttons": {
     "save": "Salvar",
@@ -137,7 +139,9 @@
   "theme": {
     "toggle": "Alternar modo escuro",
     "light": "Claro",
-    "dark": "Escuro"
+    "dark": "Escuro",
+    "switchToLight": "Mudar para o modo claro",
+    "switchToDark": "Mudar para o modo escuro"
   },
   "notifications": {
     "title": "Notificações",
@@ -145,7 +149,8 @@
     "empty": "Nenhuma notificação por enquanto.",
     "outbid": "Você foi superado em \"{{title}}\". Lance atual: {{amount, money}}.",
     "outbidToast": "Você foi superado em \"{{title}}\"",
-    "markRead": "Marcar tudo como lido"
+    "markRead": "Marcar tudo como lido",
+    "unread": "não lidas"
   },
   "a11y": {
     "skipToContent": "Pular para o conteúdo",
@@ -158,7 +163,9 @@
     "toastRegion": "Notificações",
     "pagination": "Paginação",
     "page": "Página {{page}}",
-    "itemImage": "Imagem de {{title}}"
+    "itemImage": "Imagem de {{title}}",
+    "countdownLastMinute": "Falta menos de um minuto.",
+    "countdownEnded": "O leilão terminou."
   },
   "image": {
     "unavailable": "Imagem indisponível"
@@ -189,5 +196,25 @@
   "errorBoundary": {
     "title": "Algo deu errado",
     "text": "Um erro inesperado interrompeu esta página. Você pode tentar de novo ou voltar ao início."
+  },
+  "pageTitle": {
+    "home": "Leilões de colecionáveis",
+    "auctions": "Leilões",
+    "lot": "Sala do leilão",
+    "audit": "Auditoria de lances",
+    "receipt": "Comprovante",
+    "signIn": "Entrar",
+    "signUp": "Criar conta",
+    "verificationFailed": "Falha na verificação",
+    "wallet": "Carteira",
+    "myBids": "Meus lances",
+    "sellerPanel": "Painel do leiloeiro",
+    "sellerItems": "Escolher um item",
+    "newLot": "Novo lote",
+    "reviewLot": "Revisar lote"
+  },
+  "pageDescription": {
+    "home": "Leilões online de itens colecionáveis. Dê lances ao vivo e confira o histórico de lances de qualquer lote.",
+    "auctions": "Veja os leilões ao vivo, agendados e encerrados de itens colecionáveis."
   }
 }

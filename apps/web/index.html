@@ -3,12 +3,40 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Online auctions of collectible items, with a bid history anyone can audit." />
     <title>Casa Áurea Auctions</title>
+    <!--
+      Runs before first paint (no flash): theme = localStorage('theme') -> OS preference (prefers-color-scheme) -> light,
+      and <html lang> = localStorage('locale') when present. Keep in sync with src/shared/lib/theme.ts.
+    -->
+    <script>
+      (function () {
+        var root = document.documentElement;
+        try {
+          var theme = localStorage.getItem('theme');
+          if (theme !== 'dark' && theme !== 'light') {
+            theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          }
+          root.setAttribute('data-theme', theme);
+          var locale = localStorage.getItem('locale');
+          if (locale === 'en' || locale === 'pt-BR') root.lang = locale;
+        } catch (e) {
+          /* storage blocked: the app falls back to light / en */
+        }
+      })();
+    </script>
+    <style>
+      /* first-paint colors until the stylesheet arrives (dev server injects CSS from JS) */
+      html { background: #f7f4ec; }
+      html[data-theme='dark'] { background: #16130c; color-scheme: dark; }
+    </style>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
   </head>
   <body>
+    <noscript>This site needs JavaScript to run.</noscript>
     <div id="root"></div>
     <script type="module" src="/src/app/main.tsx"></script>
   </body>

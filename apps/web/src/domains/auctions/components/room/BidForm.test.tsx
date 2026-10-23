@@ -31,18 +31,31 @@ function Probe() {
   return <div data-testid="probe">{loc.pathname + loc.search}</div>;
 }
 
-function renderForm(room: LotRoom, opts: { user?: ReturnType<typeof makeUser> | null; connection?: 'connected' | 'reconnecting' | 'polling'; initialAmountCents?: number } = {}) {
+function renderForm(
+  room: LotRoom,
+  opts: { user?: ReturnType<typeof makeUser> | null; connection?: 'connected' | 'reconnecting' | 'polling'; initialAmountCents?: number } = {},
+) {
   const user = opts.user === undefined ? bidder : opts.user;
   return renderWithProviders(
     <Routes>
-      <Route path="/lots/:id" element={<BidForm room={room} connection={opts.connection ?? (user ? 'connected' : 'polling')} initialAmountCents={opts.initialAmountCents} />} />
+      <Route
+        path="/lots/:id"
+        element={<BidForm room={room} connection={opts.connection ?? (user ? 'connected' : 'polling')} initialAmountCents={opts.initialAmountCents} />}
+      />
       <Route path="*" element={<Probe />} />
     </Routes>,
-    { route: '/lots/lot-1', auth: makeAuth(user), queryClient: new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: Infinity }, mutations: { retry: false } } }) },
+    {
+      route: '/lots/lot-1',
+      auth: makeAuth(user),
+      queryClient: new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: Infinity }, mutations: { retry: false } } }),
+    },
   );
 }
 
-const apiError = (code: keyof typeof ERRORS, data?: Record<string, unknown>) => ({ status: ERRORS[code].status, body: { code, message: ERRORS[code].message, data } });
+const apiError = (code: keyof typeof ERRORS, data?: Record<string, unknown>) => ({
+  status: ERRORS[code].status,
+  body: { code, message: ERRORS[code].message, data },
+});
 
 beforeEach(() => {
   syncServerClock(new Date().toISOString());
@@ -89,7 +102,10 @@ describe('BidForm (bidder)', () => {
   });
 
   it('uses a different idempotency key for each attempt', async () => {
-    const { calls } = mockFetch({ 'GET /api/wallet': { body: wallet }, [bidUrl]: apiError('BID_BELOW_MINIMUM', { minNextBidCents: 485_000, currentBidCents: 480_000 }) });
+    const { calls } = mockFetch({
+      'GET /api/wallet': { body: wallet },
+      [bidUrl]: apiError('BID_BELOW_MINIMUM', { minNextBidCents: 485_000, currentBidCents: 480_000 }),
+    });
     renderForm(makeRoom());
     await userEvent.click(screen.getByTestId('auctions-bid-submit'));
     await screen.findByTestId('auctions-bid-error');
@@ -175,11 +191,19 @@ describe('BidForm (bidder)', () => {
     const room = makeRoom();
     const view = renderForm(room);
     const next = makeRoom({ minNextBidCents: 500_000 });
-    view.rerender(<Routes><Route path="/lots/:id" element={<BidForm room={next} connection="connected" />} /></Routes>);
+    view.rerender(
+      <Routes>
+        <Route path="/lots/:id" element={<BidForm room={next} connection="connected" />} />
+      </Routes>,
+    );
     await waitFor(() => expect(screen.getByTestId('auctions-bid-input')).toHaveValue('5000.00'));
     await userEvent.clear(screen.getByTestId('auctions-bid-input'));
     await userEvent.type(screen.getByTestId('auctions-bid-input'), '5200');
-    view.rerender(<Routes><Route path="/lots/:id" element={<BidForm room={makeRoom({ minNextBidCents: 510_000 })} connection="connected" />} /></Routes>);
+    view.rerender(
+      <Routes>
+        <Route path="/lots/:id" element={<BidForm room={makeRoom({ minNextBidCents: 510_000 })} connection="connected" />} />
+      </Routes>,
+    );
     expect(screen.getByTestId('auctions-bid-input')).toHaveValue('5200');
   });
 });

@@ -17,7 +17,9 @@
     "signOut": "Sign out",
     "account": "Account",
     "searchPlaceholder": "Search items",
-    "searchSubmit": "Search"
+    "searchSubmit": "Search",
+    "menu": "Menu",
+    "closeMenu": "Close menu"
   },
   "buttons": {
     "save": "Save",
@@ -137,7 +139,9 @@
   "theme": {
     "toggle": "Toggle dark mode",
     "light": "Light",
-    "dark": "Dark"
+    "dark": "Dark",
+    "switchToLight": "Switch to light mode",
+    "switchToDark": "Switch to dark mode"
   },
   "notifications": {
     "title": "Notifications",
@@ -145,7 +149,8 @@
     "empty": "No notifications yet.",
     "outbid": "You were outbid on \"{{title}}\". Current bid: {{amount, money}}.",
     "outbidToast": "You were outbid on \"{{title}}\"",
-    "markRead": "Mark all as read"
+    "markRead": "Mark all as read",
+    "unread": "unread"
   },
   "a11y": {
     "skipToContent": "Skip to content",
@@ -158,7 +163,9 @@
     "toastRegion": "Notifications",
     "pagination": "Pagination",
     "page": "Page {{page}}",
-    "itemImage": "Image of {{title}}"
+    "itemImage": "Image of {{title}}",
+    "countdownLastMinute": "Less than one minute left.",
+    "countdownEnded": "The auction has ended."
   },
   "image": {
     "unavailable": "Image unavailable"
@@ -189,5 +196,25 @@
   "errorBoundary": {
     "title": "Something went wrong",
     "text": "An unexpected error interrupted this page. You can try again or go back to the home page."
+  },
+  "pageTitle": {
+    "home": "Collectible auctions",
+    "auctions": "Auctions",
+    "lot": "Auction room",
+    "audit": "Bid audit",
+    "receipt": "Receipt",
+    "signIn": "Sign in",
+    "signUp": "Create account",
+    "verificationFailed": "Verification failed",
+    "wallet": "Wallet",
+    "myBids": "My bids",
+    "sellerPanel": "Seller panel",
+    "sellerItems": "Choose an item",
+    "newLot": "New lot",
+    "reviewLot": "Review lot"
+  },
+  "pageDescription": {
+    "home": "Online auctions of collectible items. Bid live and check the bid history of any lot.",
+    "auctions": "Browse live, scheduled and ended auctions of collectible items."
   }
 }

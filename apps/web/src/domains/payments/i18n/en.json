@@ -44,10 +44,10 @@
     },
     "detail": {
       "DEPOSIT": "Simulated deposit",
-      "COMMIT": "bid committed",
+      "COMMIT": "leading bid",
       "RELEASE": "you were outbid",
-      "SETTLEMENT_DEBIT": "purchase",
-      "SETTLEMENT_CREDIT": "sale"
+      "SETTLEMENT_DEBIT": "lot won",
+      "SETTLEMENT_CREDIT": "lot sold"
     }
   }
 }

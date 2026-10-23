@@ -76,7 +76,14 @@ describe('AuctionTimer', () => {
 describe('ViewerStatusBanner', () => {
   const banner = (status: ViewerStatus, rank: number | null, my: number | null, extra = {}) =>
     renderWithProviders(
-      <ViewerStatusBanner mode="bidder" viewer={viewerOf(status, rank, my)} currentBidCents={480_000} finalCents={480_000} availableCents={120_000} {...extra} />,
+      <ViewerStatusBanner
+        mode="bidder"
+        viewer={viewerOf(status, rank, my)}
+        currentBidCents={480_000}
+        finalCents={480_000}
+        availableCents={120_000}
+        {...extra}
+      />,
     );
 
   it.each<[ViewerStatus, number | null, string, string]>([
@@ -160,7 +167,16 @@ describe('BidHistory', () => {
 
 describe('LotGallery', () => {
   it('shows attributes with a fallback to the key, the source link and the credits note', () => {
-    renderWithProviders(<LotGallery room={makeRoom({ attributes: [{ key: 'unknownAttr', value: 'X' }, { key: 'releaseDate', value: '2014-06-16' }] })} />);
+    renderWithProviders(
+      <LotGallery
+        room={makeRoom({
+          attributes: [
+            { key: 'unknownAttr', value: 'X' },
+            { key: 'releaseDate', value: '2014-06-16' },
+          ],
+        })}
+      />,
+    );
     expect(screen.getByTestId('auctions-room-attribute-unknownAttr')).toHaveTextContent('unknownAttrX');
     expect(screen.getByTestId('auctions-room-attribute-releaseDate')).toHaveTextContent('Jun 16, 2014');
     const link = screen.getByTestId('auctions-room-source-link');
@@ -208,7 +224,9 @@ describe('ResultPanel', () => {
 
   it('the winner sees "You won" with the receipt link and can copy it (US-SET-11)', async () => {
     const user = userEvent.setup();
-    renderWithProviders(<ResultPanel room={makeRoom({ ...sold, viewer: viewerOf('WON', 1, 505_000), receiptCode: 'ABC123' })} />, { auth: makeAuth(makeUser('bidder')) });
+    renderWithProviders(<ResultPanel room={makeRoom({ ...sold, viewer: viewerOf('WON', 1, 505_000), receiptCode: 'ABC123' })} />, {
+      auth: makeAuth(makeUser('bidder')),
+    });
     expect(screen.getByTestId('auctions-result-panel')).toHaveAttribute('data-outcome', 'SOLD');
     expect(screen.getByRole('heading', { name: 'You won this lot!' })).toBeInTheDocument();
     expect(screen.getByTestId('auctions-result-amount')).toHaveAttribute('data-cents', '505000');

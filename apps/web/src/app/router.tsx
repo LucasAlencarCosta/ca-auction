@@ -1,9 +1,9 @@
 import { lazy, Suspense, type ComponentType, type ReactElement } from 'react';
-import { Route, Routes } from 'react-router-dom';
+import { Route, Routes, useLocation } from 'react-router-dom';
 import { PERMISSIONS } from '@leiloes/shared';
 import { RequirePermission } from '@/domains/auth';
-import { ErrorBoundary, ForbiddenPage } from '@/shared/layout';
-import { Spinner } from '@/shared/ui';
+import { ErrorBoundary, ForbiddenPage, PageShell } from '@/shared/layout';
+import { Skeleton, Spinner } from '@/shared/ui';
 
 // Pages are lazy. To add a page: create it in domains/<domain>/pages, add one lazy() line and one <Route> below.
 const HomePage = lazy(() => import('@/domains/auctions/pages/HomePage'));
@@ -22,11 +22,20 @@ const ItemSearchPage = lazy(() => import('@/domains/catalog/pages/ItemSearchPage
 const VerificationFailedPage = lazy(() => import('@/domains/security/pages/VerificationFailedPage'));
 const NotFoundPage = lazy(() => import('@/shared/layout/NotFoundPage'));
 
+/** Shown while a lazy page chunk loads. It reuses the real chrome (header/footer) so the page does not jump when it arrives. */
 function PageFallback() {
   return (
-    <div className="wrap mt48" style={{ textAlign: 'center' }} data-testid="page-loading">
-      <Spinner size="lg" />
-    </div>
+    <PageShell>
+      <div className="wrap page-fallback mt48" aria-busy="true" data-testid="page-loading">
+        <div style={{ textAlign: 'center' }}>
+          <Spinner size="lg" />
+        </div>
+        <div className="mt32" aria-hidden="true">
+          <Skeleton height={36} width="40%" />
+          <Skeleton className="mt16" height={160} />
+        </div>
+      </div>
+    </PageShell>
   );
 }
 
@@ -40,8 +49,10 @@ function guarded(permission: string, Page: ComponentType): ReactElement {
 }
 
 export function AppRoutes() {
+  // a render error must not survive navigation: remount the boundary per path
+  const { pathname } = useLocation();
   return (
-    <ErrorBoundary>
+    <ErrorBoundary key={pathname}>
       <Suspense fallback={<PageFallback />}>
         <Routes>
           {/* public */}

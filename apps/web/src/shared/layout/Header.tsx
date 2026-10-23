@@ -1,65 +1,81 @@
-import { useState, type FormEvent } from 'react';
-import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { PERMISSIONS } from '@leiloes/shared';
 import { useAuth } from '@/domains/auth';
+import { useMediaQuery } from '../lib/useMediaQuery';
 import { ButtonLink } from '../ui';
 import { BalanceChip } from './BalanceChip';
+import { HeaderSearch } from './HeaderSearch';
 import { LanguageSwitcher } from './LanguageSwitcher';
+import { NavDrawer } from './NavDrawer';
+import { useNavEntries } from './navigation';
 import { NotificationBell } from './NotificationBell';
 import { ThemeToggle } from './ThemeToggle';
 import { UserMenu } from './UserMenu';
 
-interface NavEntry {
-  to: string;
-  label: string;
-  testId: string;
-  end?: boolean;
-}
+/** Below this width the header switches to the compact layout (hamburger + drawer). Keep in sync with app.css. */
+export const HEADER_COMPACT_QUERY = '(max-width: 860px)';
 
-/** Role-aware header: what is shown depends on the session and on PERMISSIONS (never on role names, BR-RBAC-06). */
+/**
+ * Role-aware header. Desktop: logo, search, language, theme, account area + a sub-navigation bar.
+ * Compact (<= 860px): logo, balance chip, bell and a hamburger that opens a drawer with everything else.
+ */
 export function Header() {
   const { t } = useTranslation();
   const { user, loading, can } = useAuth();
-  const navigate = useNavigate();
-  const [query, setQuery] = useState('');
+  const nav = useNavEntries();
+  const compact = useMediaQuery(HEADER_COMPACT_QUERY);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const drawerId = useId();
+  const location = useLocation();
+  const closeDrawer = useCallback(() => setDrawerOpen(false), []);
+  useEffect(() => closeDrawer(), [location.pathname, closeDrawer]);
+  const open = compact && drawerOpen;
 
-  const nav: NavEntry[] = [
-    { to: '/', label: t('nav.home'), testId: 'layout-nav-home', end: true },
-    { to: '/auctions', label: t('nav.auctions'), testId: 'layout-nav-auctions' },
-  ];
-  if (can(PERMISSIONS.BIDS_VIEW_OWN)) nav.push({ to: '/my-bids', label: t('nav.myBids'), testId: 'layout-nav-my-bids' });
-  if (can(PERMISSIONS.WALLET_VIEW)) nav.push({ to: '/wallet', label: t('nav.wallet'), testId: 'layout-nav-wallet' });
-  if (can(PERMISSIONS.LOT_VIEW_OWN)) nav.push({ to: '/seller', label: t('nav.sellerPanel'), testId: 'layout-nav-seller', end: true });
-  if (can(PERMISSIONS.LOT_CREATE)) nav.push({ to: '/seller/lots/new', label: t('nav.newLot'), testId: 'layout-nav-new-lot' });
+  const logo = (
+    <Link className="logo" to="/" data-testid="layout-logo">
+      <b>{t('app.logoMark')}</b> {t('app.shortName')}
+    </Link>
+  );
 
-  function onSearch(e: FormEvent) {
-    e.preventDefault();
-    const q = query.trim();
-    navigate(q ? `/auctions?q=${encodeURIComponent(q)}` : '/auctions');
+  if (compact) {
+    return (
+      <header className="topbar" data-testid="layout-header">
+        <div className="wrap bar">
+          {logo}
+          <div className="actions">
+            {!loading && user && can(PERMISSIONS.WALLET_VIEW) && <BalanceChip />}
+            {!loading && user && <NotificationBell />}
+            <button
+              ref={menuButton}
+              type="button"
+              className="icon-btn menu-toggle"
+              aria-label={t('nav.menu')}
+              aria-expanded={open}
+              aria-haspopup="dialog"
+              aria-controls={open ? drawerId : undefined}
+              onClick={() => setDrawerOpen(true)}
+              data-testid="layout-menu-toggle"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                <path d="M4 7h16M4 12h16M4 17h16" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        {open && <NavDrawer id={drawerId} nav={nav} onClose={closeDrawer} />}
+      </header>
+    );
   }
 
   return (
     <>
       <header className="topbar" data-testid="layout-header">
         <div className="wrap bar">
-          <Link className="logo" to="/" data-testid="layout-logo">
-            <b>{t('app.logoMark')}</b> {t('app.shortName')}
-          </Link>
-          <form className="search" role="search" onSubmit={onSearch}>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-              <circle cx="11" cy="11" r="7" />
-              <path d="M20 20l-3.5-3.5" />
-            </svg>
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder={t('nav.searchPlaceholder')}
-              aria-label={t('nav.searchPlaceholder')}
-              data-testid="layout-search"
-            />
-          </form>
+          {logo}
+          <HeaderSearch />
           <div className="actions">
             <LanguageSwitcher />
             <ThemeToggle />
@@ -88,7 +104,7 @@ export function Header() {
           </div>
         </div>
       </header>
-      <nav className="subnav" aria-label={t('a11y.mainNavigation')} data-testid="layout-nav">
+      <nav className="subnav desktop-only" aria-label={t('a11y.mainNavigation')} data-testid="layout-nav">
         <div className="wrap">
           {nav.map((entry) => (
             <NavLink key={entry.to} to={entry.to} end={entry.end} className={({ isActive }) => (isActive ? 'active' : '')} data-testid={entry.testId}>

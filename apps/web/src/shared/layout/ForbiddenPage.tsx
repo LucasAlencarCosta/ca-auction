@@ -6,7 +6,7 @@ import { PageShell } from './PageShell';
 export function ForbiddenPage() {
   const { t } = useTranslation();
   return (
-    <PageShell>
+    <PageShell title={t('errors.FORBIDDEN')}>
       <div className="wrap mt48" data-testid="page-forbidden">
         <Banner
           tone="bad"

@@ -28,7 +28,8 @@ function setup(initial: LotRoom | { status: number; body: unknown }, opts: { use
   const user = opts.user === undefined ? bidder : opts.user;
   const { calls } = mockFetch({
     'GET /api/wallet': { body: wallet },
-    'GET /api/lots/lot-1': () => (current && typeof current === 'object' && 'status' in current && 'body' in current ? (current as { status: number; body: unknown }) : { body: current }),
+    'GET /api/lots/lot-1': () =>
+      current && typeof current === 'object' && 'status' in current && 'body' in current ? (current as { status: number; body: unknown }) : { body: current },
   });
   const view = renderWithProviders(
     <Routes>
@@ -76,7 +77,15 @@ describe('RoomPage: states', () => {
     setup(makeRoom({ viewer: viewerOf('NONE', null, null) }));
     expect(screen.getByTestId('auctions-room-skeleton')).toBeInTheDocument();
     expect(await screen.findByTestId('auctions-room-title')).toHaveTextContent('Black Lotus');
-    for (const id of ['auctions-room-gallery', 'auctions-price-box', 'auctions-room-timer', 'auctions-viewer-status', 'auctions-bid-form', 'auctions-bid-history', 'auctions-audit-link']) {
+    for (const id of [
+      'auctions-room-gallery',
+      'auctions-price-box',
+      'auctions-room-timer',
+      'auctions-viewer-status',
+      'auctions-bid-form',
+      'auctions-bid-history',
+      'auctions-audit-link',
+    ]) {
       expect(screen.getByTestId(id)).toBeInTheDocument();
     }
     expect(screen.getByTestId('auctions-room-state')).toHaveTextContent('Live');
@@ -99,7 +108,9 @@ describe('RoomPage: states', () => {
   });
 
   it('shows the result of an ended lot instead of the form', async () => {
-    setup(makeRoom({ state: 'ENDED', outcome: 'SOLD', finalCents: 505_000, winnerPseudonym: '9C2D', viewer: viewerOf('WON', 1, 505_000), receiptCode: 'ABC123' }));
+    setup(
+      makeRoom({ state: 'ENDED', outcome: 'SOLD', finalCents: 505_000, winnerPseudonym: '9C2D', viewer: viewerOf('WON', 1, 505_000), receiptCode: 'ABC123' }),
+    );
     expect(await screen.findByTestId('auctions-result-panel')).toHaveAttribute('data-outcome', 'SOLD');
     expect(screen.getByTestId('auctions-result-receipt-link')).toHaveAttribute('href', '/receipts/ABC123');
     expect(screen.queryByTestId('auctions-bid-form')).toBeNull();
@@ -132,7 +143,9 @@ describe('RoomPage: states', () => {
 
 describe('RoomPage: realtime for signed-in users (BR-PERF-03)', () => {
   it('joins the lot room and applies snapshot, bids, outbid status and ignores out-of-order events', async () => {
-    setup(makeRoom({ leaderPseudonym: '9C2D', viewer: viewerOf('LEADING', 1, 480_000), history: [makeBid(23, '9C2D', 480_000), makeBid(22, '7F3A', 470_000)] }));
+    setup(
+      makeRoom({ leaderPseudonym: '9C2D', viewer: viewerOf('LEADING', 1, 480_000), history: [makeBid(23, '9C2D', 480_000), makeBid(22, '7F3A', 470_000)] }),
+    );
     await screen.findByTestId('auctions-room-title');
     expect(fakeSocket.lotId).toBe('lot-1');
     expect(screen.getByTestId('auctions-viewer-status')).toHaveAttribute('data-status', 'LEADING');
@@ -156,7 +169,15 @@ describe('RoomPage: realtime for signed-in users (BR-PERF-03)', () => {
     setup(makeRoom());
     await screen.findByTestId('auctions-room-title');
     await emit(() =>
-      fakeSocket.handlers.onSnapshot!(makeRoom({ bidCount: 30, currentBidCents: 600_000, minNextBidCents: 605_000, history: [makeBid(30, 'AAAA', 600_000)], viewer: viewerOf('OUTBID', 3, 480_000) })),
+      fakeSocket.handlers.onSnapshot!(
+        makeRoom({
+          bidCount: 30,
+          currentBidCents: 600_000,
+          minNextBidCents: 605_000,
+          history: [makeBid(30, 'AAAA', 600_000)],
+          viewer: viewerOf('OUTBID', 3, 480_000),
+        }),
+      ),
     );
     expect(screen.getByTestId('auctions-price-count')).toHaveTextContent('30');
     expect(screen.getByTestId('auctions-viewer-status')).toHaveAttribute('data-rank', '3');
@@ -166,7 +187,15 @@ describe('RoomPage: realtime for signed-in users (BR-PERF-03)', () => {
     setup(makeRoom({ extendedMs: 480_000 }));
     await screen.findByTestId('auctions-room-title');
     expect(screen.queryByTestId('auctions-room-extension-badge')).toBeNull();
-    await emit(() => fakeSocket.handlers.onExtended!({ lotId: 'lot-1', endsAt: isoIn(8 * 60_000), extendedMs: 600_000, addedMs: 120_000, serverNow: new Date().toISOString() }));
+    await emit(() =>
+      fakeSocket.handlers.onExtended!({
+        lotId: 'lot-1',
+        endsAt: isoIn(8 * 60_000),
+        extendedMs: 600_000,
+        addedMs: 120_000,
+        serverNow: new Date().toISOString(),
+      }),
+    );
     expect(screen.getByTestId('auctions-room-extension-badge')).toHaveTextContent('+2 min');
     expect(await screen.findByText('Lot extended')).toBeInTheDocument();
     expect(screen.getByTestId('auctions-room-cap-note')).toBeInTheDocument();
@@ -191,15 +220,27 @@ describe('RoomPage: realtime for signed-in users (BR-PERF-03)', () => {
     const live = makeRoom({ leaderPseudonym: '9C2D', viewer: viewerOf('LEADING', 1, 480_000) });
     const { serve } = setup(live);
     await screen.findByTestId('auctions-room-title');
-    serve({ ...live, state: 'ENDED', outcome: 'SOLD', finalCents: 480_000, winnerPseudonym: '9C2D', viewer: viewerOf('WON', 1, 480_000), receiptCode: 'XYZ789' });
-    await emit(() => fakeSocket.handlers.onClosed!({ lotId: 'lot-1', outcome: 'SOLD', finalCents: 480_000, winnerPseudonym: '9C2D', serverNow: new Date().toISOString() }));
+    serve({
+      ...live,
+      state: 'ENDED',
+      outcome: 'SOLD',
+      finalCents: 480_000,
+      winnerPseudonym: '9C2D',
+      viewer: viewerOf('WON', 1, 480_000),
+      receiptCode: 'XYZ789',
+    });
+    await emit(() =>
+      fakeSocket.handlers.onClosed!({ lotId: 'lot-1', outcome: 'SOLD', finalCents: 480_000, winnerPseudonym: '9C2D', serverNow: new Date().toISOString() }),
+    );
     expect(screen.getByTestId('auctions-result-panel')).toHaveAttribute('data-outcome', 'SOLD');
     expect(screen.queryByTestId('auctions-bid-form')).toBeNull();
     expect(await screen.findByTestId('auctions-result-receipt-link')).toHaveAttribute('href', '/receipts/XYZ789');
   });
 
   it('lot:cancelled and lot:opened change the room without reloading', async () => {
-    const { unmount } = setup(makeRoom({ state: 'SCHEDULED', startsAt: isoIn(60_000), currentBidCents: null, bidCount: 0, history: [], minNextBidCents: 10_000 }));
+    const { unmount } = setup(
+      makeRoom({ state: 'SCHEDULED', startsAt: isoIn(60_000), currentBidCents: null, bidCount: 0, history: [], minNextBidCents: 10_000 }),
+    );
     await screen.findByTestId('auctions-room-title');
     expect(screen.getByTestId('auctions-bid-blocked')).toHaveAttribute('data-reason', 'NOT_STARTED');
     await emit(() => fakeSocket.handlers.onOpened!({ lotId: 'lot-1' }));

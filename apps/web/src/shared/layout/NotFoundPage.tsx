@@ -5,7 +5,7 @@ import { PageShell } from './PageShell';
 export default function NotFoundPage() {
   const { t } = useTranslation();
   return (
-    <PageShell>
+    <PageShell title={t('notFound.title')}>
       <div className="wrap mt48" data-testid="page-not-found">
         <EmptyState
           title={t('notFound.title')}

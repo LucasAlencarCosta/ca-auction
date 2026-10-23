@@ -1,10 +1,14 @@
-/* Design tokens. Light is the default; [data-theme='dark'] is the optional dark mode (BR O5). */
+/*
+ * Design tokens. Light is the default; [data-theme='dark'] is the optional dark mode (BR O5, UC25).
+ * Every text/background pair below was checked for WCAG AA (4.5:1 text, 3:1 UI components).
+ */
 :root {
   --ink: #1e1a12;
   --ink-2: #2c2719;
   --ink-3: #3a3422;
-  --gold: #b8943d;
-  --gold-2: #c9a24a;
+  --gold: #b8943d; /* decorative: borders, dots, icons. NEVER as text on light surfaces: use --gold-text */
+  --gold-2: #c9a24a; /* gold on the dark chrome (topbar, footer, timer) and as a button fill */
+  --gold-text: #7d5f14; /* gold used AS TEXT on light surfaces (5.4:1 on --bg) */
   --gold-soft: #e3cb85;
   --sand: #d9cba1;
   --cream: #f7f4ec;
@@ -12,11 +16,11 @@
   --line: #e4dac0;
   --text: #1e1a12;
   --text-2: #4a4435;
-  --muted: #746d5b;
-  --red: #d6454b;
-  --green: #3e7b4f;
+  --muted: #655f4d; /* >= 5:1 on --bg, --surface and --beige */
+  --red: #c53a40; /* white text on it: 5.2:1 */
+  --green: #2f6a40;
   --green-bg: #e6f0e4;
-  --amber: #a86f12;
+  --amber: #8a560a;
   --amber-bg: #fbefd6;
   --danger: #b3362d;
   --danger-bg: #fbe6e3;
@@ -29,7 +33,12 @@
   --surface: #ffffff;
   --surface-2: #f1ede1;
   --strong: #1e1a12; /* emphasis text/borders on surfaces */
-  --input-border: #cfc4a5;
+  --input-border: #8f8566; /* 3:1 against the surface (WCAG 1.4.11) */
+  --placeholder: #6b6553;
+  --on-accent: #ffffff; /* glyphs on solid --green / --danger fills */
+  --focus: #6b4f0e; /* focus ring on light surfaces */
+  --focus-on-ink: #e3cb85; /* focus ring on dark chrome (topbar, footer, timer, drawer) */
+  --scrim: rgba(30, 26, 18, 0.55);
 
   --serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
   --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -42,6 +51,7 @@
   --ink-2: #1a1710;
   --ink-3: #2c2719;
   --gold: #d1ad55;
+  --gold-text: #d1ad55;
   --gold-soft: #4a3f1e;
   --sand: #5a4d26;
   --beige: #2a2619;
@@ -63,6 +73,10 @@
   --surface: #1f1b12;
   --surface-2: #2a2619;
   --strong: #f1ecdc;
-  --input-border: #4d4529;
+  --input-border: #8a8062;
+  --placeholder: #a39c86;
+  --on-accent: #0e0c08;
+  --focus: #e3cb85;
+  --scrim: rgba(0, 0, 0, 0.7);
   color-scheme: dark;
 }

@@ -1,11 +1,11 @@
-import { useState, type FormEvent } from 'react';
+import { useMemo, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { RULES } from '@leiloes/shared';
 import { ApiClientError } from '@/shared/lib/api';
-import { translateError } from '@/shared/i18n';
+import { translateError, useLocale } from '@/shared/i18n';
 import { apiFieldErrors } from '@/shared/lib/validation';
 import { Banner, Button, FormField, Money, MoneyInput, useToast, type FieldError } from '@/shared/ui';
-import { validateDepositAmount } from '../api/depositValidation';
+import { parseDepositText, validateDepositAmount } from '../api/depositValidation';
 import { useDeposit } from '../api/useDeposit';
 import './wallet.css';
 
@@ -17,8 +17,9 @@ export function DepositForm() {
   const { t } = useTranslation('payments');
   const toast = useToast();
   const deposit = useDeposit();
-  const [cents, setCents] = useState<number | null>(null);
+  const locale = useLocale();
   const [raw, setRaw] = useState('');
+  const cents = useMemo(() => parseDepositText(raw, locale), [raw, locale]);
   const [submitted, setSubmitted] = useState(false);
   const [serverError, setServerError] = useState<FieldError | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
@@ -27,8 +28,7 @@ export function DepositForm() {
   // client errors show after the first submit attempt and then follow the typing
   const error = (submitted ? validateDepositAmount(raw, cents) : null) ?? serverError;
 
-  function edit(nextCents: number | null, nextRaw: string) {
-    setCents(nextCents);
+  function edit(nextRaw: string) {
     setRaw(nextRaw);
     setServerError(null);
     setFormError(null);
@@ -36,6 +36,7 @@ export function DepositForm() {
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
+    if (deposit.isPending) return; // Enter pressed again while the request is in flight
     setSubmitted(true);
     setServerError(null);
     setFormError(null);
@@ -43,7 +44,7 @@ export function DepositForm() {
     try {
       await deposit.mutateAsync(cents);
       toast.success(t('deposit.success', { amount: cents }));
-      edit(null, '');
+      edit('');
       setSubmitted(false);
       setFieldKey((k) => k + 1);
     } catch (err) {
@@ -72,12 +73,8 @@ export function DepositForm() {
             <MoneyInput
               key={fieldKey}
               valueCents={cents}
-              onChangeCents={(next) => setCents(next)}
-              onInput={(e) => {
-                setRaw(e.currentTarget.value);
-                setServerError(null);
-                setFormError(null);
-              }}
+              onChangeCents={() => undefined /* the text itself is the source of truth: see parseDepositText */}
+              onInput={(e) => edit(e.currentTarget.value)}
               placeholder={t('deposit.placeholder')}
               data-testid="payments-deposit-input"
             />
@@ -93,7 +90,7 @@ export function DepositForm() {
               type="button"
               className="chip chip-button"
               aria-label={t('deposit.quickAmount', { amount: value })}
-              onClick={() => edit(value, (value / 100).toFixed(2))}
+              onClick={() => edit((value / 100).toFixed(2))}
               data-testid={`payments-deposit-quick-${value}`}
             >
               + <Money cents={value} />

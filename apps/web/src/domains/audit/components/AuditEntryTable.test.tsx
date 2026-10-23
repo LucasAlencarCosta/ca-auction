@@ -10,7 +10,11 @@ describe('AuditEntryTable (BR-AUD-01, BR-AUD-05, BR-AUD-07)', () => {
   it('is a table with a caption and column headers; rows follow the chain order even if the input is shuffled', () => {
     renderWithProviders(<AuditEntryTable entries={[...makeAuditEntries()].reverse()} />);
     const table = screen.getByRole('table', { name: 'Audited history of the lot, in order' });
-    expect(within(table).getAllByRole('columnheader').map((h) => h.textContent)).toEqual(['No.', 'Bidder / event', 'Amount', 'Time', 'Verification']);
+    expect(
+      within(table)
+        .getAllByRole('columnheader')
+        .map((h) => h.textContent),
+    ).toEqual(['No.', 'Bidder / event', 'Amount', 'Time', 'Verification']);
     const seqs = screen.getAllByTestId('audit-entry-seq').map((el) => el.textContent);
     expect(seqs).toEqual(['#1', '#2', '#3', '#4', '#5', '#6', '#7', '#8']);
   });

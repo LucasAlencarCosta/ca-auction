@@ -44,10 +44,10 @@
     },
     "detail": {
       "DEPOSIT": "Depósito simulado",
-      "COMMIT": "lance comprometido",
+      "COMMIT": "lance líder",
       "RELEASE": "você foi superado",
-      "SETTLEMENT_DEBIT": "arremate",
-      "SETTLEMENT_CREDIT": "venda"
+      "SETTLEMENT_DEBIT": "lote arrematado",
+      "SETTLEMENT_CREDIT": "lote vendido"
     }
   }
 }

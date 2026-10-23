@@ -13,10 +13,19 @@ describe('LedgerTable (BR-WALLET-07)', () => {
     const shuffled = [...makeEntries()].reverse();
     renderWithProviders(<LedgerTable entries={makeEntriesPage(shuffled)} onPageChange={vi.fn()} />);
     const table = screen.getByRole('table', { name: 'Statement' });
-    expect(within(table).getAllByRole('columnheader').map((h) => h.textContent)).toEqual(['Date', 'Movement', 'Description', 'Amount']);
+    expect(
+      within(table)
+        .getAllByRole('columnheader')
+        .map((h) => h.textContent),
+    ).toEqual(['Date', 'Movement', 'Description', 'Amount']);
 
     const rows = screen.getAllByTestId('payments-ledger-row');
-    expect(rows.map((r) => within(r).getByTestId('payments-ledger-type').getAttribute('data-type'))).toEqual(['COMMIT', 'RELEASE', 'SETTLEMENT_DEBIT', 'DEPOSIT']);
+    expect(rows.map((r) => within(r).getByTestId('payments-ledger-type').getAttribute('data-type'))).toEqual([
+      'COMMIT',
+      'RELEASE',
+      'SETTLEMENT_DEBIT',
+      'DEPOSIT',
+    ]);
     expect(within(rows[0]!).getByTestId('payments-ledger-type')).toHaveTextContent('Bid committed');
     expect(within(rows[1]!).getByTestId('payments-ledger-type')).toHaveTextContent('Bid released');
     expect(within(rows[2]!).getByTestId('payments-ledger-type')).toHaveTextContent('Purchase settled');
@@ -51,7 +60,9 @@ describe('LedgerTable (BR-WALLET-07)', () => {
   it('shows the lot fallback when only the id is known', () => {
     renderWithProviders(
       <LedgerTable
-        entries={makeEntriesPage([{ id: 'x', type: 'SETTLEMENT_CREDIT', amountCents: 100, lotId: 'lot-9', lotTitle: null, createdAt: '2026-10-22T10:00:00.000Z' }])}
+        entries={makeEntriesPage([
+          { id: 'x', type: 'SETTLEMENT_CREDIT', amountCents: 100, lotId: 'lot-9', lotTitle: null, createdAt: '2026-10-22T10:00:00.000Z' },
+        ])}
         onPageChange={vi.fn()}
       />,
     );

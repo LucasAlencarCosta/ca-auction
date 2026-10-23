@@ -1,9 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import type { AuditRow } from '@leiloes/shared';
-import { Chip, type ChipTone } from '@/shared/ui';
 import { minutesFromMs } from './auditFormat';
-
-const TONE: Record<AuditRow['type'], ChipTone> = { BID: 'default', EXTENSION: 'warn', CANCELLED: 'bad', CLOSED: 'dark' };
 
 export interface AuditEventLabelProps {
   row: Pick<AuditRow, 'type' | 'pseudonym' | 'meta'>;
@@ -11,8 +8,7 @@ export interface AuditEventLabelProps {
 
 /**
  * What happened in one audit entry, built from its `type` and `meta` (the API only speaks English).
- * A bid shows its bidder pseudonym (BR-PRIV-02); extensions, cancellation and closing (BR-AUD-07) show a chip with
- * the event type and a sentence ("+2 min extension", "Lot closed: sold to Bidder 7F3A").
+ * A bid shows its bidder pseudonym (BR-PRIV-02); extensions, cancellation and closing (BR-AUD-07) show a sentence ("+2 min extension", "Lot closed: sold to Bidder 7F3A").
  */
 export function AuditEventLabel({ row }: AuditEventLabelProps) {
   const { t } = useTranslation('audit');
@@ -40,8 +36,8 @@ export function AuditEventLabel({ row }: AuditEventLabelProps) {
   }
 
   return (
-    <span className="audit-event" data-testid="audit-event-label" data-type={row.type}>
-      <Chip tone={TONE[row.type]}>{t(`common:auditEventType.${row.type}`)}</Chip> <span>{text}</span>
+    <span className={`audit-event audit-event--${row.type}`} data-testid="audit-event-label" data-type={row.type}>
+      {text}
     </span>
   );
 }

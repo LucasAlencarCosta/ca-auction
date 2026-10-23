@@ -9,6 +9,15 @@
     "list": "playwright test --list",
     "typecheck": "tsc --noEmit"
   },
-  "dependencies": { "@leiloes/shared": "*" },
-  "devDependencies": { "@playwright/test": "^1.49.0", "@types/node": "^22.9.0", "@types/pg": "^8.11.10", "pg": "^8.13.1", "typescript": "^5.6.3" }
+  "dependencies": {
+    "@leiloes/shared": "*"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.0",
+    "@playwright/test": "^1.49.0",
+    "@types/node": "^22.9.0",
+    "@types/pg": "^8.11.10",
+    "pg": "^8.13.1",
+    "typescript": "^5.6.3"
+  }
 }

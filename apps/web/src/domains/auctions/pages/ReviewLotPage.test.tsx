@@ -98,7 +98,10 @@ describe('ReviewLotPage', () => {
   });
 
   it('UC07: a start that passed while reviewing sends the user back to the form with the field error', async () => {
-    mockFetch({ ...TIME, 'POST /api/lots': apiError(400, 'VALIDATION_FAILED', { fields: [{ field: 'startsAt', message: 'The start cannot be in the past.' }] }) });
+    mockFetch({
+      ...TIME,
+      'POST /api/lots': apiError(400, 'VALIDATION_FAILED', { fields: [{ field: 'startsAt', message: 'The start cannot be in the past.' }] }),
+    });
     const past = localInputs(-HOUR);
     seedDraft({ conditions: makeConditions({ startDate: past.date, startTime: past.time, endDate: localInputs(HOUR).date, endTime: localInputs(HOUR).time }) });
     renderFlow();
@@ -111,7 +114,15 @@ describe('ReviewLotPage', () => {
   });
 
   it('maps other server field errors onto their fields', async () => {
-    mockFetch({ ...TIME, 'POST /api/lots': apiError(400, 'VALIDATION_FAILED', { fields: [{ field: 'endsAt', message: 'x' }, { field: 'minIncrementCents', message: 'x' }] }) });
+    mockFetch({
+      ...TIME,
+      'POST /api/lots': apiError(400, 'VALIDATION_FAILED', {
+        fields: [
+          { field: 'endsAt', message: 'x' },
+          { field: 'minIncrementCents', message: 'x' },
+        ],
+      }),
+    });
     seedDraft({ conditions: makeConditions() });
     renderFlow();
     await userEvent.click(screen.getByTestId('auctions-review-publish'));

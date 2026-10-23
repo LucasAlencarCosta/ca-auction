@@ -35,7 +35,7 @@ export function AuditLotHeader({ lot }: AuditLotHeaderProps) {
           </div>
         </div>
         <KeyValueList
-          className="mt16"
+          className="audit-lot-conditions"
           data-testid="audit-lot-conditions"
           items={[
             { label: t('lot.startingBid'), value: <Money cents={lot.startingBidCents} />, 'data-testid': 'audit-lot-starting-bid' },

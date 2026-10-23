@@ -39,7 +39,10 @@ const renderHome = () => renderWithProviders(<HomePage />, { auth: makeAuth(null
 
 describe('HomePage', () => {
   it('shows skeletons while loading', () => {
-    vi.stubGlobal('fetch', vi.fn(() => new Promise(() => undefined)));
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(() => new Promise(() => undefined)),
+    );
     renderHome();
     expect(screen.getByTestId('auctions-home-hero-skeleton')).toBeInTheDocument();
     expect(screen.getByTestId('auctions-home-skeleton-live')).toBeInTheDocument();

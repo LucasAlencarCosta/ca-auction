@@ -44,7 +44,15 @@ const titles = () => screen.queryAllByTestId('auctions-lot-card-title').map((n) 
 describe('ShowcasePage', () => {
   it('lists the live tab in the order returned by the API, with counts in the tab labels (US-LOT-14)', async () => {
     const stub = stubApi({
-      lots: () => makeShowcase([makeLot({ title: 'Five minutes', endsAt: inMinutes(5) }), makeLot({ title: 'Ten minutes', endsAt: inMinutes(10) }), makeLot({ title: 'Twenty minutes', endsAt: inMinutes(20) })], counts),
+      lots: () =>
+        makeShowcase(
+          [
+            makeLot({ title: 'Five minutes', endsAt: inMinutes(5) }),
+            makeLot({ title: 'Ten minutes', endsAt: inMinutes(10) }),
+            makeLot({ title: 'Twenty minutes', endsAt: inMinutes(20) }),
+          ],
+          counts,
+        ),
     });
     renderShowcase();
     await waitFor(() => expect(titles()).toEqual(['Five minutes', 'Ten minutes', 'Twenty minutes']));

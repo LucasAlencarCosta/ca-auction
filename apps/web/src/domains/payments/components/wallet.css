@@ -10,7 +10,10 @@
 .wallet-explainer p { font-size: 13px; }
 .ledger-date { white-space: nowrap; }
 @media (max-width: 760px) {
+  .ledger table.t th, .ledger table.t td { padding: 10px 8px; }
+  .ledger-date { white-space: normal; }
   .wallet-layout > .wallet-explainer { flex-basis: 100%; }
   .deposit-row { flex-direction: column; align-items: stretch; }
   .deposit-row .btn { margin-top: 0; }
 }
+.ledger [data-testid='payments-ledger-amount'] { white-space: nowrap; }

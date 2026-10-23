@@ -17,13 +17,13 @@ export function Footer() {
             <p style={{ maxWidth: 260, marginTop: 12 }}>{t('footer.description')}</p>
           </div>
           <div>
-            <h4>{t('footer.auctionsTitle')}</h4>
+            <div className="foot-title" role="heading" aria-level={2}>{t('footer.auctionsTitle')}</div>
             <Link to="/auctions?area=live">{t('footer.live')}</Link>
             <Link to="/auctions?area=scheduled">{t('footer.scheduled')}</Link>
             <Link to="/auctions?area=ended">{t('footer.ended')}</Link>
           </div>
           <div>
-            <h4>{t('footer.accountTitle')}</h4>
+            <div className="foot-title" role="heading" aria-level={2}>{t('footer.accountTitle')}</div>
             {!user && <Link to="/sign-up">{t('nav.signUp')}</Link>}
             {!user && <Link to="/sign-in">{t('nav.signIn')}</Link>}
             {can(PERMISSIONS.WALLET_VIEW) && <Link to="/wallet">{t('nav.wallet')}</Link>}

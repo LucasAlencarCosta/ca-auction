@@ -1,6 +1,7 @@
-import { useEffect, useId, useRef, type ReactNode } from 'react';
+import { useId, useRef, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
+import { useDialogBehavior } from '../lib/useDialogBehavior';
 import { Button, type ButtonVariant } from './Button';
 
 export interface ModalProps {
@@ -15,37 +16,11 @@ export interface ModalProps {
   'data-testid'?: string;
 }
 
-const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
-
 export function Modal({ open, onClose, title, children, actions, dismissible = true, 'data-testid': testId }: ModalProps) {
   const titleId = useId();
   const dialogRef = useRef<HTMLDivElement>(null);
-  const previouslyFocused = useRef<Element | null>(null);
-
-  useEffect(() => {
-    if (!open) return;
-    previouslyFocused.current = document.activeElement;
-    const dialog = dialogRef.current;
-    (dialog?.querySelector<HTMLElement>('[data-autofocus]') ?? dialog?.querySelector<HTMLElement>(FOCUSABLE) ?? dialog)?.focus();
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && dismissible) {
-        e.stopPropagation();
-        onClose();
-      } else if (e.key === 'Tab' && dialog) {
-        const nodes = [...dialog.querySelectorAll<HTMLElement>(FOCUSABLE)];
-        if (nodes.length === 0) return e.preventDefault();
-        const first = nodes[0]!;
-        const last = nodes[nodes.length - 1]!;
-        if (e.shiftKey && document.activeElement === first) (e.preventDefault(), last.focus());
-        else if (!e.shiftKey && document.activeElement === last) (e.preventDefault(), first.focus());
-      }
-    };
-    document.addEventListener('keydown', onKey);
-    return () => {
-      document.removeEventListener('keydown', onKey);
-      if (previouslyFocused.current instanceof HTMLElement) previouslyFocused.current.focus();
-    };
-  }, [open, dismissible, onClose]);
+  // Escape only closes when dismissible; focus trap, scroll lock and focus restore always apply (WCAG 2.1.2, 2.4.3)
+  useDialogBehavior(dialogRef, { active: open, onEscape: dismissible ? onClose : undefined });
 
   if (!open) return null;
   return createPortal(

@@ -66,7 +66,7 @@ export function LedgerTable({ entries, loading, onPageChange }: LedgerTableProps
   ];
 
   return (
-    <div data-testid="payments-ledger-section">
+    <div className="ledger" data-testid="payments-ledger-section">
       <div className="panel" style={{ padding: 0 }}>
         <DataTable
           columns={columns}

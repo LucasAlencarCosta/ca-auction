@@ -28,30 +28,11 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
   const [items, setItems] = useState<ToastItem[]>([]);
   const nextId = useRef(1);
-  const timers = useRef(new Map<number, ReturnType<typeof setTimeout>>());
 
-  const dismiss = useCallback((id: number) => {
-    setItems((list) => list.filter((i) => i.id !== id));
-    const timer = timers.current.get(id);
-    if (timer) clearTimeout(timer);
-    timers.current.delete(id);
-  }, []);
-
-  const show = useCallback(
-    (toast: ToastOptions) => {
-      const id = nextId.current++;
-      setItems((list) => [...list, { ...toast, id }]);
-      timers.current.set(
-        id,
-        setTimeout(() => dismiss(id), toast.durationMs ?? DEFAULT_DURATION_MS),
-      );
-    },
-    [dismiss],
-  );
-
-  useEffect(() => {
-    const map = timers.current;
-    return () => map.forEach((timer) => clearTimeout(timer));
+  const dismiss = useCallback((id: number) => setItems((list) => list.filter((i) => i.id !== id)), []);
+  const show = useCallback((toast: ToastOptions) => {
+    const id = nextId.current++;
+    setItems((list) => [...list, { ...toast, id }]);
   }, []);
 
   const api = useMemo<ToastApi>(
@@ -66,20 +47,44 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <ToastContext.Provider value={api}>
       {children}
-      <div className="toast-region" role="region" aria-label={t('a11y.toastRegion')} data-testid="toast-region">
+      {/* The region is always mounted so assistive tech registers the live region BEFORE toasts are added (polite; errors are alerts). */}
+      <div className="toast-region" role="region" aria-label={t('a11y.toastRegion')} aria-live="polite" aria-relevant="additions" data-testid="toast-region">
         {items.map((item) => (
-          <div key={item.id} className={`toast ${item.tone ?? 'info'}`} role="status" data-testid="toast" data-tone={item.tone ?? 'info'}>
-            <div>
-              {item.title && <b>{item.title} </b>}
-              {item.message}
-            </div>
-            <button type="button" className="close" aria-label={t('a11y.dismiss')} onClick={() => dismiss(item.id)}>
-              ×
-            </button>
-          </div>
+          <ToastView key={item.id} item={item} onDismiss={dismiss} dismissLabel={t('a11y.dismiss')} />
         ))}
       </div>
     </ToastContext.Provider>
+  );
+}
+
+/** One toast. Auto-dismiss pauses while hovered or focused (WCAG 2.2.1 timing adjustable). */
+function ToastView({ item, onDismiss, dismissLabel }: { item: ToastItem; onDismiss: (id: number) => void; dismissLabel: string }) {
+  const [paused, setPaused] = useState(false);
+  useEffect(() => {
+    if (paused) return;
+    const timer = setTimeout(() => onDismiss(item.id), item.durationMs ?? DEFAULT_DURATION_MS);
+    return () => clearTimeout(timer);
+  }, [paused, item.id, item.durationMs, onDismiss]);
+  const tone = item.tone ?? 'info';
+  return (
+    <div
+      className={`toast ${tone}`}
+      role={tone === 'bad' ? 'alert' : 'status'}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+      data-testid="toast"
+      data-tone={tone}
+    >
+      <div>
+        {item.title && <b>{item.title} </b>}
+        {item.message}
+      </div>
+      <button type="button" className="close" aria-label={dismissLabel} onClick={() => onDismiss(item.id)}>
+        <span aria-hidden="true">×</span>
+      </button>
+    </div>
   );
 }
 

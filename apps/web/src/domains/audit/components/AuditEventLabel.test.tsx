@@ -15,7 +15,7 @@ describe('AuditEventLabel (BR-AUD-07, BR-PRIV-02)', () => {
 
   it('EXTENSION: "+2 min extension" from meta.addedMs', () => {
     render({ type: 'EXTENSION', pseudonym: null, meta: { addedMs: 120_000 } });
-    expect(screen.getByTestId('audit-event-label')).toHaveTextContent('Extension');
+    expect(screen.getByTestId('audit-event-label')).toHaveAttribute('data-type', 'EXTENSION');
     expect(screen.getByTestId('audit-event-label')).toHaveTextContent('+2 min extension');
   });
 
@@ -26,7 +26,7 @@ describe('AuditEventLabel (BR-AUD-07, BR-PRIV-02)', () => {
 
   it('CANCELLED', () => {
     render({ type: 'CANCELLED', pseudonym: null, meta: null });
-    expect(screen.getByTestId('audit-event-label')).toHaveTextContent('Cancelled');
+    expect(screen.getByTestId('audit-event-label')).toHaveAttribute('data-type', 'CANCELLED');
     expect(screen.getByTestId('audit-event-label')).toHaveTextContent('Lot cancelled by the auctioneer');
   });
 

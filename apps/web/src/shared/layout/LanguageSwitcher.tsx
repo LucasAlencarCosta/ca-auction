@@ -14,12 +14,13 @@ export function LanguageSwitcher() {
           key={locale}
           type="button"
           aria-pressed={locale === current}
+          aria-label={t(`languages.${locale}`)}
           title={t(`languages.${locale}`)}
           lang={locale}
           onClick={() => void setLocale(locale)}
           data-testid={`language-switcher-${locale}`}
         >
-          {t(`languages.short.${locale}`)}
+          <span aria-hidden="true">{t(`languages.short.${locale}`)}</span>
         </button>
       ))}
     </div>

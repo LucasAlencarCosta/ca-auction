@@ -50,9 +50,43 @@ const participating = [
   item({ id: 'lot-2', title: 'Mox Sapphire', viewerStatus: 'OUTBID', rank: 2, myHighestCents: 215_000, currentBidCents: 225_000 }),
 ];
 const history = [
-  item({ id: 'lot-3', title: 'Sol Ring', state: 'ENDED', outcome: 'SOLD', finalCents: 9_500, currentBidCents: 9_500, viewerStatus: 'WON', rank: 1, myHighestCents: 9_500, receiptCode: 'ABC123', endsAt: isoIn(-3_600_000) }),
-  item({ id: 'lot-4', title: 'Tarmogoyf', state: 'ENDED', outcome: 'SOLD', finalCents: 8_000, currentBidCents: 8_000, viewerStatus: 'LOST', rank: 2, myHighestCents: 7_000, endsAt: isoIn(-7_200_000) }),
-  item({ id: 'lot-5', title: 'Force of Will', state: 'ENDED', outcome: 'SOLD', finalCents: 5_000, currentBidCents: 5_000, viewerStatus: 'LOST', rank: 3, myHighestCents: 4_000, endsAt: isoIn(-8_000_000) }),
+  item({
+    id: 'lot-3',
+    title: 'Sol Ring',
+    state: 'ENDED',
+    outcome: 'SOLD',
+    finalCents: 9_500,
+    currentBidCents: 9_500,
+    viewerStatus: 'WON',
+    rank: 1,
+    myHighestCents: 9_500,
+    receiptCode: 'ABC123',
+    endsAt: isoIn(-3_600_000),
+  }),
+  item({
+    id: 'lot-4',
+    title: 'Tarmogoyf',
+    state: 'ENDED',
+    outcome: 'SOLD',
+    finalCents: 8_000,
+    currentBidCents: 8_000,
+    viewerStatus: 'LOST',
+    rank: 2,
+    myHighestCents: 7_000,
+    endsAt: isoIn(-7_200_000),
+  }),
+  item({
+    id: 'lot-5',
+    title: 'Force of Will',
+    state: 'ENDED',
+    outcome: 'SOLD',
+    finalCents: 5_000,
+    currentBidCents: 5_000,
+    viewerStatus: 'LOST',
+    rank: 3,
+    myHighestCents: 4_000,
+    endsAt: isoIn(-8_000_000),
+  }),
 ];
 
 interface Bodies {

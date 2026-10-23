@@ -33,7 +33,10 @@ describe('validateConditions (BR-LOT-02/03)', () => {
     const start = parseLocalDateTime(makeConditions().startDate, makeConditions().startTime)!;
     const end = new Date(start + RULES.MIN_LOT_DURATION_MS - 60_000);
     const pad = (n: number) => String(n).padStart(2, '0');
-    const c = makeConditions({ endDate: `${end.getFullYear()}-${pad(end.getMonth() + 1)}-${pad(end.getDate())}`, endTime: `${pad(end.getHours())}:${pad(end.getMinutes())}` });
+    const c = makeConditions({
+      endDate: `${end.getFullYear()}-${pad(end.getMonth() + 1)}-${pad(end.getDate())}`,
+      endTime: `${pad(end.getHours())}:${pad(end.getMinutes())}`,
+    });
     expect(validateConditions(c, now).endsAt).toEqual({ key: 'auctions:newLot.errors.durationTooShort', values: { minutes: 5 } });
   });
 
@@ -93,7 +96,16 @@ describe('mapServerFieldErrors (VALIDATION_FAILED data.fields)', () => {
   });
 
   it('falls back to a generic per-field message when the client sees no problem', () => {
-    const errors = mapServerFieldErrors({ fields: [{ field: 'endsAt', message: 'x' }, { field: 'startingBidCents', message: 'x' }] }, makeConditions(), now);
+    const errors = mapServerFieldErrors(
+      {
+        fields: [
+          { field: 'endsAt', message: 'x' },
+          { field: 'startingBidCents', message: 'x' },
+        ],
+      },
+      makeConditions(),
+      now,
+    );
     expect(errors).toEqual({ endsAt: 'auctions:newLot.errors.endRejected', startingBidCents: 'validation.positive' });
   });
 
