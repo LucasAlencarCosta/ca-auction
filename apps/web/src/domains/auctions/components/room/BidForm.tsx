@@ -40,15 +40,12 @@ export function BidForm({ room, connection, initialAmountCents = null }: BidForm
   const serverNowMs = useServerNow(1000);
 
   const [valueCents, setValueCents] = useState<number | null>(initialAmountCents ?? room.minNextBidCents);
-  console.log('PROBE render', { valueCents });
-  useEffect(() => { console.log('PROBE mount'); return () => console.log('PROBE unmount'); }, []);
   const [dirty, setDirty] = useState(initialAmountCents != null);
   const [refusal, setRefusal] = useState<Refusal | null>(null);
   const attempting = useRef(false); // guards double clicks before React re-renders the disabled button
 
   // untouched input follows the minimum as new bids arrive
   useEffect(() => {
-    console.log('PROBE effect', { dirty, min: room.minNextBidCents });
     if (!dirty) setValueCents(room.minNextBidCents);
   }, [dirty, room.minNextBidCents]);
 

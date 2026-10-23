@@ -1,6 +1,0 @@
-{
-  "extends": "../tsconfig.base.json",
-  "compilerOptions": { "noEmit": true, "declaration": false, "sourceMap": false, "types": ["node"], "lib": ["ES2022", "DOM"] },
-  "include": ["**/*.ts"],
-  "exclude": ["node_modules", "playwright-report", "test-results"]
-}

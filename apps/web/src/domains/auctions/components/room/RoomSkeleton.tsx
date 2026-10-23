@@ -6,7 +6,7 @@ import './room.css';
 export function RoomSkeleton() {
   const { t } = useTranslation();
   return (
-    <div className="room mt24" aria-busy="true" aria-label={t('a11y.loading')} data-testid="auctions-room-skeleton">
+    <div className="room mt24" role="status" aria-busy="true" aria-label={t('a11y.loading')} data-testid="auctions-room-skeleton">
       <Skeleton height={420} />
       <div className="room-skeleton">
         <Skeleton height={20} width={120} />

@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { RULES, registerSchema } from '@leiloes/shared';
 import { Banner, Button, FormField, Input, Skeleton, type FieldError } from '@/shared/ui';
 import { ApiClientError } from '@/shared/lib/api';
-import { translateError } from '@/shared/i18n';
+import { translateError, type TranslatableError } from '@/shared/i18n';
 import { apiFieldErrors, zodFieldErrors, type FieldErrors } from '@/shared/lib/validation';
 import { useAuth } from '../api/auth';
 import { useRoles } from '../api/useRoles';
@@ -24,7 +24,8 @@ export function SignUpForm({ next }: SignUpFormProps) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
-  const [formError, setFormError] = useState<string | null>(null);
+  // kept as an error (not a translated string) so it follows the language when it changes
+  const [formError, setFormError] = useState<TranslatableError | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
   // preselect the first role once loaded
@@ -48,7 +49,7 @@ export function SignUpForm({ next }: SignUpFormProps) {
       const apiErr = err instanceof ApiClientError ? err : undefined;
       if (apiErr?.code === 'EMAIL_ALREADY_REGISTERED') setFieldErrors({ email: 'errors.EMAIL_ALREADY_REGISTERED' });
       else if (apiErr?.code === 'VALIDATION_FAILED') setFieldErrors(apiFieldErrors(apiErr.data));
-      else setFormError(translateError(t, apiErr ?? { code: 'INTERNAL_ERROR' }));
+      else setFormError(apiErr ?? { code: 'INTERNAL_ERROR' });
     } finally {
       setSubmitting(false);
     }
@@ -62,7 +63,7 @@ export function SignUpForm({ next }: SignUpFormProps) {
       <h2 className="mt8 mb24">{t('signUp.title')}</h2>
       {formError && (
         <Banner tone="bad" className="mb16" data-testid="auth-error">
-          {formError}
+          {translateError(t, formError)}
         </Banner>
       )}
       {roles.isPending && <Skeleton height={56} className="mb24" data-testid="auth-role-loading" />}

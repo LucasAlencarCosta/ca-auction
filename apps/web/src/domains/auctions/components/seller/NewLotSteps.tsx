@@ -15,7 +15,7 @@ const bubble = (active: boolean) =>
     fontWeight: 700,
     flex: 'none',
     background: active ? 'var(--ink)' : 'var(--sand)',
-    color: active ? 'var(--gold-2)' : 'var(--muted)',
+    color: active ? 'var(--ink)' : 'var(--muted)',
   }) as const;
 
 /** 3-step indicator of the new-lot flow: search -> conditions -> review (design screens 17-20). */

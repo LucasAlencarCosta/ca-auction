@@ -1,10 +1,10 @@
 import { API } from '@leiloes/shared';
 import { errorCode } from '../../support/api';
-import { expect, test } from '../../support/fixtures';
+import { test } from '../../support/fixtures';
 import { TID } from '../../support/selectors';
 import { createUser, endLot, getLot, getWallet, placeBid, tryBid, uniqueId } from '../../support/scenarios';
 import {
-  amountText, bidBlocked, bidError, bidInput, bidSubmit, cancelUntouchedLots, expectCents, expectPrice, gotoRoom, gotoRoomLive,
+  expect, amountText, bidBlocked, bidError, bidInput, bidSubmit, cancelUntouchedLots, expectCents, expectPrice, gotoRoom, gotoRoomLive,
   headerAvailable, historyRows, makeLot, moneyText, priceMin, submitBid, toasts, typeBid, viewerStatus,
 } from '../room/ui';
 
@@ -277,29 +277,29 @@ test.describe('UC12 place a bid: duplicates and races', () => {
   test('two bidders submit the same amount at once: exactly one is accepted, the other sees the new minimum and keeps the amount (BR-BID-08)', async ({ auctioneer, bidderA, bidderB, db }) => {
     const opener = await createUser({ role: 'bidder', balanceCents: 100_000 });
     const lot = await makeLot(auctioneer.user);
-    await placeBid(opener, lot.id, 11_000);
+    await placeBid(opener, lot.id, 11_000); // minimum is now 120.00, so 125.00 is a typed (not prefilled) amount
     await Promise.all([bidderA, bidderB].map((b) => gotoRoomLive(b.page, lot.id)));
     await Promise.all([bidderA, bidderB].map((b) => expectPrice(b.page, 11_000)));
-    for (const b of [bidderA, bidderB]) await typeBid(b.page, 12_000);
+    for (const b of [bidderA, bidderB]) await typeBid(b.page, 12_500);
 
     await Promise.all([bidSubmit(bidderA.page).click(), bidSubmit(bidderB.page).click()]);
 
-    // exactly one more bid in the database, at 120.00, and whoever got it leads
+    // exactly one more bid in the database, at 125.00, and whoever got it leads
     await expect.poll(async () => (await db.bids(lot.id)).length).toBe(2);
     const bids = await db.bids(lot.id);
-    expect(bids.map((b) => b.amountCents)).toEqual([11_000, 12_000]);
+    expect(bids.map((b) => b.amountCents)).toEqual([11_000, 12_500]);
     const winner = bids[1].bidderId === bidderA.user.id ? bidderA : bidderB;
     const loser = winner === bidderA ? bidderB : bidderA;
     expect([bidderA.user.id, bidderB.user.id]).toContain(bids[1].bidderId);
 
     await expect(viewerStatus(winner.page)).toHaveAttribute('data-status', 'LEADING');
     await expect(bidError(loser.page)).toHaveAttribute('data-code', 'BID_BELOW_MINIMUM');
-    await expect(bidError(loser.page)).toContainText(moneyText(13_000));
-    await expect(bidInput(loser.page)).toHaveValue('120.00');
+    await expect(bidError(loser.page)).toContainText(moneyText(13_500));
+    await expect(bidInput(loser.page)).toHaveValue('125.00');
     await expect(viewerStatus(loser.page)).toHaveAttribute('data-status', 'NONE');
-    await expectPrice(loser.page, 12_000);
+    await expectPrice(loser.page, 12_500);
     expect(await db.wallet(loser.user.id)).toMatchObject({ committedCents: 0 });
-    expect(await db.wallet(winner.user.id)).toMatchObject({ committedCents: 12_000 });
+    expect(await db.wallet(winner.user.id)).toMatchObject({ committedCents: 12_500 });
     expect(await db.wallet(opener.id)).toMatchObject({ committedCents: 0 }); // released when outbid
   });
 

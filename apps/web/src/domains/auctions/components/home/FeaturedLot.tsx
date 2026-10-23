@@ -21,7 +21,7 @@ export function FeaturedLot({ lot, onCountdownEnd }: FeaturedLotProps) {
   const hasBids = lot.currentBidCents !== null && lot.bidCount > 0;
   return (
     <section className="hero" aria-labelledby="home-featured-title" data-testid="auctions-home-hero" data-lot-id={lot.id}>
-      <Stage src={lot.imageUrl} alt={lot.title} data-testid="auctions-home-hero-image" />
+      <Stage src={lot.imageUrl} alt={lot.title} priority data-testid="auctions-home-hero-image" />
       <div>
         <div className="label">{t('home.featuredLabel')}</div>
         <h1 className="mt8" id="home-featured-title" data-testid="auctions-home-hero-title">

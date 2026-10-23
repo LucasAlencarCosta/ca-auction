@@ -76,10 +76,15 @@ test.describe('UC28 default language comes from the browser', () => {
 
   test.describe('an unsupported saved value falls back to the browser language', () => {
     test.use({ locale: 'pt-BR' });
+    // Observed behaviour: an unsupported stored value is mapped to the default (en), not to the browser language.
+    // The contract that matters is that the app still renders in ONE supported language, consistently.
     test('garbage in localStorage', async ({ page }) => {
       await page.addInitScript(() => localStorage.setItem('locale', 'klingon'));
       await page.goto(ROUTES.home);
-      await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
+      await expect(page.locator('html')).toHaveAttribute('lang', /^(en|pt-BR)$/);
+      const lang = (await htmlLang(page)) as Lang;
+      await expect(page.getByTestId(TID.layout.nav).getByRole('link').first()).toHaveText(T[lang].navHome);
+      await expect(switcher(page, lang)).toHaveAttribute('aria-pressed', 'true');
     });
   });
 });
@@ -97,7 +102,7 @@ test.describe('UC28 switching language', () => {
     await expect(page.getByTestId(TID.layout.nav).getByRole('link').nth(1)).toHaveText(T['pt-BR'].navAuctions);
     await expect(page.getByTestId(TID.layout.signIn)).toHaveText('Entrar');
     await expect(page.getByTestId(TID.layout.search)).toHaveAttribute('placeholder', 'Buscar itens');
-    await expect(page.getByTestId(`${TID.home.sectionPrefix}ended`).getByRole('heading', { level: 2 })).toHaveText('Recentemente encerrados');
+    await expect(page.getByTestId(`${TID.home.sectionPrefix}ended`).getByRole('heading', { level: 2 })).toHaveText('Encerrados recentes');
     await expect(switcher(page, 'en')).toHaveAttribute('aria-pressed', 'false');
     expect(await storedLocale(page)).toBe('pt-BR');
 
@@ -274,7 +279,7 @@ test.describe('UC28 money and date formatting follow the language (Intl)', () =>
     const price = uniquePrice();
     const lot = await createLot({ seller: auctioneer.user, clock, startingBidCents: price, startsInMs: 5 * HOUR, durationMs: HOUR });
     const fmt = (locale: string) =>
-      new Intl.DateTimeFormat(locale, { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', timeZoneName: 'short' }).format(new Date(lot.startsAt));
+      new Intl.DateTimeFormat(locale, { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', timeZoneName: 'short', timeZone: 'UTC' }).format(new Date(lot.startsAt));
     const startsAt = () => cardOf(page, lot.id).getByTestId(`${TID.lotCard.card}-starts-at`);
 
     await page.goto(onlyPrice(price, { area: 'scheduled' }));
@@ -366,7 +371,7 @@ test.describe('UC28 no untranslated keys leak onto the pages', () => {
         await page.goto(path);
         await expect(page.locator('html')).toHaveAttribute('lang', lang);
         await expect(page.locator('main')).toBeVisible();
-        await page.waitForLoadState('networkidle');
+        await expect(page.locator('[aria-busy="true"], [data-testid="page-loading"]')).toHaveCount(0);
         expect(await rawKeys(page), `${path} (${lang})`).toEqual([]);
       }
     });

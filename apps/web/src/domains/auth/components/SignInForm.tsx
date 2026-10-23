@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { loginSchema } from '@leiloes/shared';
 import { Banner, Button, FormField, Input, type FieldError } from '@/shared/ui';
 import { ApiClientError } from '@/shared/lib/api';
-import { translateError } from '@/shared/i18n';
+import { translateError, type TranslatableError } from '@/shared/i18n';
 import { apiFieldErrors, zodFieldErrors, type FieldErrors } from '@/shared/lib/validation';
 import { useAuth } from '../api/auth';
 
@@ -19,7 +19,8 @@ export function SignInForm({ next }: SignInFormProps) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
-  const [formError, setFormError] = useState<string | null>(null);
+  // kept as an error (not a translated string) so it follows the language when it changes
+  const [formError, setFormError] = useState<TranslatableError | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
   async function onSubmit(e: FormEvent) {
@@ -38,7 +39,7 @@ export function SignInForm({ next }: SignInFormProps) {
     } catch (err) {
       const apiErr = err instanceof ApiClientError ? err : undefined;
       if (apiErr?.code === 'VALIDATION_FAILED') setFieldErrors(apiFieldErrors(apiErr.data));
-      setFormError(translateError(t, apiErr ?? { code: 'INTERNAL_ERROR' }));
+      setFormError(apiErr ?? { code: 'INTERNAL_ERROR' });
     } finally {
       setSubmitting(false);
     }
@@ -52,7 +53,7 @@ export function SignInForm({ next }: SignInFormProps) {
       <h2 className="mt8 mb24">{t('signIn.title')}</h2>
       {formError && (
         <Banner tone="bad" className="mb16" data-testid="auth-error">
-          {formError}
+          {translateError(t, formError)}
         </Banner>
       )}
       <FormField label={t('fields.email')} error={err('email')}>

@@ -16,7 +16,7 @@ export function LotGallery({ room }: LotGalleryProps) {
   const sourceName = t(`room.sources.${room.source}`, { defaultValue: room.source.charAt(0).toUpperCase() + room.source.slice(1) });
   return (
     <div className="room-gallery" data-testid="auctions-room-gallery">
-      <Stage src={room.imageUrl} alt={room.title} data-testid="auctions-room-image" />
+      <Stage src={room.imageUrl} alt={room.title} priority data-testid="auctions-room-image" />
       <div className="attrs" data-testid="auctions-room-attributes">
         {room.attributes.map((a) => (
           <div key={a.key} data-testid={`auctions-room-attribute-${a.key}`}>

@@ -1,10 +1,10 @@
 import { API } from '@leiloes/shared';
 import { errorCode } from '../../support/api';
 import { expect, test } from '../../support/fixtures';
-import { endLot, getWallet, placeBid, tryBid, uniqueId } from '../../support/scenarios';
+import { getWallet, placeBid, tryBid, uniqueId } from '../../support/scenarios';
 import { ROUTES, TID } from '../../support/selectors';
 import {
-  centsOf, expectLedger, expectNoReload, expectWallet, gotoRoomLive, gotoWallet, ledgerRows, makeLot, makeShortLot, markNoReload, viewerStatus,
+  centsOf, expectLedger, endLotWithBrowsers, expectNoReload, expectWallet, gotoRoomLive, gotoWallet, ledgerRows, makeLot, makeShortLot, markNoReload, viewerStatus,
 } from '../settlement/ui';
 
 /**
@@ -60,7 +60,7 @@ test.describe('UC05 balances and ledger', () => {
     // only R$ 50.00 left: a R$ 100 bid is refused for balance, with the missing amount
     const refused = await tryBid(bidderA.user, lot3.id, centsOf(100));
     expect(errorCode(refused)).toBe('BID_INSUFFICIENT_BALANCE');
-    expect(refused.body.data).toMatchObject({ availableCents: centsOf(50), missingCents: centsOf(50) });
+    expect((refused.body as any).data).toMatchObject({ availableCents: centsOf(50), missingCents: centsOf(50) });
 
     await gotoWallet(bidderA.page);
     await expectWallet(bidderA.page, { total: centsOf(500), committed: centsOf(450), available: centsOf(50) });
@@ -144,7 +144,7 @@ test.describe('UC05 settlement in the wallet (clock)', () => {
     await auctioneer.page.goto(ROUTES.seller);
     await expect(auctioneer.page.getByTestId(TID.seller.statReceived).locator('[data-cents]')).toHaveAttribute('data-cents', '0');
 
-    await endLot(clock, lot, bidderA.user);
+    await endLotWithBrowsers(clock, lot, bidderA.user, bidderA, auctioneer);
 
     // the winner's wallet page updates by itself: committed leaves, total drops, a debit row appears on top
     await expectWallet(page, { total: centsOf(300), committed: 0, available: centsOf(300) });
@@ -171,7 +171,7 @@ test.describe('UC05 settlement in the wallet (clock)', () => {
     const lot = await makeShortLot(auctioneer.user, clock, { startingBidCents: centsOf(200), minIncrementCents: centsOf(10) });
     await placeBid(bidderA.user, lot.id, centsOf(200));
     await placeBid(bidderB.user, lot.id, centsOf(250));
-    await endLot(clock, lot, bidderA.user);
+    await endLotWithBrowsers(clock, lot, bidderA.user, bidderA, bidderB);
 
     await gotoWallet(bidderA.page);
     await expectWallet(bidderA.page, { total: centsOf(500), committed: 0, available: centsOf(500) });

@@ -14,13 +14,14 @@ export function LanguageSwitcher() {
           key={locale}
           type="button"
           aria-pressed={locale === current}
-          aria-label={t(`languages.${locale}`)}
           title={t(`languages.${locale}`)}
           lang={locale}
           onClick={() => void setLocale(locale)}
           data-testid={`language-switcher-${locale}`}
         >
-          <span aria-hidden="true">{t(`languages.short.${locale}`)}</span>
+          {t(`languages.short.${locale}`)}
+          {/* WCAG 2.5.3: the accessible name starts with the visible text ("EN English") */}
+          <span className="sr-only"> {t(`languages.${locale}`)}</span>
         </button>
       ))}
     </div>

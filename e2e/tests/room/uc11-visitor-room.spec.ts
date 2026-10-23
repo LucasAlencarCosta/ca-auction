@@ -1,9 +1,9 @@
 import { API } from '@leiloes/shared';
-import { expect, test } from '../../support/fixtures';
+import { test } from '../../support/fixtures';
 import { ROUTES, TID } from '../../support/selectors';
 import { endLot, placeBid } from '../../support/scenarios';
 import {
-  amountText, bidError, bidInput, bidSubmit, cancelUntouchedLots, connection, expectPrice, gotoRoom, historyRows, makeLot, moneyText,
+  expect, amountText, bidError, bidInput, bidSubmit, cancelUntouchedLots, connection, expectPrice, gotoRoom, historyRows, makeLot, moneyText,
   priceMin, viewerStatus, expectCents,
 } from './ui';
 

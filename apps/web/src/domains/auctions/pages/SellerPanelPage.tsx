@@ -19,7 +19,7 @@ export default function SellerPanelPage() {
   const panel = useSellerPanel(tab, page);
   const cancel = useCancelLot();
   const [target, setTarget] = useState<SellerLotRow | null>(null);
-  const [cancelError, setCancelError] = useState<{ title: string; message: string } | null>(null);
+  const [cancelError, setCancelError] = useState<{ title: string; error: { code?: string; data?: Record<string, unknown> } } | null>(null);
 
   const data = panel.data;
   const counts = data?.counts;
@@ -41,7 +41,7 @@ export default function SellerPanelPage() {
       onError: (err) => {
         // e.g. LOT_CANCEL_HAS_BIDS when a bid beat the cancellation (BR-LOT-11); the panel is refreshed by the mutation
         setTarget(null);
-        setCancelError({ title: lot.title, message: translateError(t, err as { code?: string; data?: Record<string, unknown> }) });
+        setCancelError({ title: lot.title, error: err as { code?: string; data?: Record<string, unknown> } });
       },
     });
   }
@@ -86,7 +86,7 @@ export default function SellerPanelPage() {
             }
             data-testid="auctions-seller-cancel-error"
           >
-            {cancelError.message}
+            {translateError(t, cancelError.error)}
           </Banner>
         )}
 

@@ -19,7 +19,10 @@ These documents are written in English and describe the system **as implemented*
 | [bidding-and-settlement.md](bidding-and-settlement.md) | Bid decision order, locking, idempotency, anti-sniping extension with its cap, settlement atomicity, ticker, receipt |
 | [testing.md](testing.md) | Test pyramid, Jest + SWC setup, E2E fixtures and gates, coverage map, how to run and add tests |
 | [deploy.md](deploy.md) | Container image, environment variables, Turnstile widget setup, step-by-step deploy, seeding (maintained with the delivery work) |
-| [i18n.md](i18n.md) | Internationalization (placeholder: the front-end part is pending) |
+| [web-architecture.md](web-architecture.md) | Front-end: folder layout mirroring the API domains, providers, routing and permission guards, data fetching and polling, realtime and server clock, Turnstile on the web, theme, accessibility, performance |
+| [ui-kit.md](ui-kit.md) | Every component of `shared/ui` and `shared/layout` (props, variants, examples, test ids) and the domain component catalog |
+| [i18n.md](i18n.md) | Internationalization: i18next setup, namespaces and key counts, detection and persistence, error-code translation, `Intl` formatting, the parity test, how to add a key or a language |
+| [frontend-testing.md](frontend-testing.md) | Vitest setup and helpers, how E2E targets elements with test ids, test-id groups, running tests |
 | [adr/](adr/README.md) | Architecture Decision Records ADR-001..012 |
 
 Suggested reading order for a newcomer: architecture, domains, bidding-and-settlement, audit-integrity, then the rest by need. For an evaluator: README of the repository, then audit-integrity (tamper recipes), security-turnstile (keys and setup), testing (how to run).

@@ -30,7 +30,7 @@ export function LotGrid({ lots, onCountdownEnd, className, 'aria-label': ariaLab
 export function LotGridSkeleton({ count = 4, 'data-testid': testId = 'auctions-lot-grid-skeleton' }: { count?: number; 'data-testid'?: string }) {
   const { t } = useTranslation();
   return (
-    <div className="grid-4 lot-grid" aria-busy="true" aria-label={t('a11y.loading')} data-testid={testId}>
+    <div className="grid-4 lot-grid" role="status" aria-busy="true" aria-label={t('a11y.loading')} data-testid={testId}>
       {Array.from({ length: count }, (_, i) => (
         <div key={i}>
           <Skeleton className="lot-skeleton-thumb" height="auto" />

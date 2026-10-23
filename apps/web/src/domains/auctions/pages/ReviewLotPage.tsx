@@ -24,7 +24,7 @@ export default function ReviewLotPage() {
   const { draft, clear } = useNewLotDraft();
   const nowMs = useServerNow(15_000);
   const create = useCreateLot();
-  const [error, setError] = useState<{ code: string; message: string } | null>(null);
+  const [error, setError] = useState<{ code: string; data?: Record<string, unknown> } | null>(null);
 
   if (!draft.item) return <MissingDraft missing="item" rootTestId="page-review-lot" />;
   if (!draft.conditions) return <MissingDraft missing="conditions" rootTestId="page-review-lot" />;
@@ -51,8 +51,8 @@ export default function ReviewLotPage() {
           // e.g. the scheduled start passed while the user was reviewing (UC07): back to the form with per-field errors
           return backToConditions(mapServerFieldErrors(apiError.data, conditions, serverNow()));
         }
-        const code = apiError?.code ?? 'INTERNAL_ERROR';
-        setError({ code, message: translateError(t, apiError ?? { code }) });
+        // keep code + data (not the translated text) so the message follows a language switch
+        setError({ code: apiError?.code ?? 'INTERNAL_ERROR', data: apiError?.data });
       },
     });
   }
@@ -77,7 +77,7 @@ export default function ReviewLotPage() {
           <div style={{ flex: '0 1 340px', width: '100%' }}>
             {error && (
               <Banner tone="bad" className="mb16" data-testid="auctions-review-error" data-code={error.code}>
-                {error.message}
+                {translateError(t, error)}
               </Banner>
             )}
             <Banner tone="warn" title={t('newLot.review.warningTitle')} data-testid="auctions-review-warning">

@@ -7,7 +7,7 @@ test.describe('smoke', () => {
     await page.goto('/');
     await expect(page.getByText(/Casa Áurea/i).first()).toBeVisible();
     // the widget is invisible: give it time to run, then check nothing visible came from Cloudflare
-    await page.waitForLoadState('networkidle');
+    await page.waitForTimeout(2000); // polling keeps the network busy, so 'networkidle' never settles
     await expect(page.locator(TURNSTILE_VISIBLE_IFRAME)).toHaveCount(0);
     await expect(page.locator('.cf-turnstile:visible')).toHaveCount(0);
   });

@@ -218,7 +218,7 @@ test.describe('UC07 create a lot: field validation in the form (BR-LOT-02, BR-LO
 
   test('more than two decimal places and negative amounts are not valid money', async ({ auctioneer }) => {
     const { page } = auctioneer;
-    await page.getByTestId(TID.newLot.startingBid).fill('10.999');
+    await page.getByTestId(TID.newLot.startingBid).fill('10.1234');
     await page.getByTestId(TID.newLot.minIncrement).fill('-5');
     await page.getByTestId(TID.newLot.submit).click();
     await expect(page.getByTestId(TID.newLot.startingBidError)).toHaveText('Enter a valid amount, with up to two decimal places.');
@@ -353,7 +353,7 @@ test.describe('UC07 create a lot: the start passes while the form is open', () =
     await expect(page).toHaveURL(ROUTES.newLot);
     await expect(page.getByTestId(TID.newLot.startsAtError)).toBeVisible();
     await expect(page.getByTestId(TID.newLot.banner)).toHaveText('Some values were not accepted. Review the highlighted fields and try again.');
-    expect(await db.count('lots', '"sourceItemId" = $1', [card.id])).toBe(0);
+    expect(await db.count('lots', '"sourceItemId" = $1 AND "cancelledAt" IS NULL AND "closedAt" IS NULL', [card.id])).toBe(0);
     await expect(page.getByTestId(TID.newLot.item)).toContainText(card.name); // the item is still chosen
 
     const later = (await clock.now()).getTime();
@@ -362,20 +362,21 @@ test.describe('UC07 create a lot: the start passes while the form is open', () =
     await publish(page);
     const lot = await newestLot(auctioneer.user);
     expect(lot.state).toBe('SCHEDULED');
-    expect(await db.count('lots', '"sourceItemId" = $1', [card.id])).toBe(1);
+    expect(await db.count('lots', '"sourceItemId" = $1 AND "cancelledAt" IS NULL AND "closedAt" IS NULL', [card.id])).toBe(1);
   });
 
-  test('a start that passes while the user is still on the conditions is caught when they continue (the form follows the server clock)', async ({ clock, auctioneer, db }) => {
+  test('a start that passes while the user is back on the conditions is caught when they continue (the form follows the server clock)', async ({ clock, auctioneer, db }) => {
     await requireScryfall(auctioneer.user.api);
     const { page } = auctioneer;
-    await chooseCard(page, await freeCard(db));
     const now = (await clock.now()).getTime();
-    await fillConditions(page, { startingBidCents: uniquePrice(), minIncrementCents: 1_000, mode: 'SCHEDULED', startsAt: now + 10 * MINUTE, endsAt: now + 70 * MINUTE });
+    await reachReview(page, await freeCard(db), { startingBidCents: uniquePrice(), minIncrementCents: 1_000, mode: 'SCHEDULED', startsAt: now + 10 * MINUTE, endsAt: now + 70 * MINUTE });
+    await page.getByTestId(TID.review.back).click();
+    await expect(page).toHaveURL(ROUTES.newLot);
     await advanceKeepingPass(clock, 15 * MINUTE, [auctioneer.context]);
-    await page.reload(); // re-syncs the server clock on the page
+    await page.reload(); // re-syncs the server clock on the page; the draft keeps the typed values
     await expect(page.getByTestId(TID.newLot.form)).toBeVisible();
     await page.getByTestId(TID.newLot.submit).click();
-    await expect(page.getByTestId(TID.newLot.startsAtError)).toBeVisible();
+    await expect(page.getByTestId(TID.newLot.startsAtError)).toHaveText('The start cannot be in the past. Choose a later time or start now.');
     await expect(page).toHaveURL(ROUTES.newLot);
   });
 });
@@ -403,6 +404,7 @@ test.describe('UC07 create a lot: the item is taken (BR-LOT-10)', () => {
 
     await page.getByTestId(TID.review.chooseAnother).click();
     await expect(page).toHaveURL(ROUTES.sellerItems);
+    await page.reload(); // search results are reused for a minute on the page; reload to see the fresh "In auction" flag
     const taken = page.locator(`[data-testid="${TID.catalog.itemCard}"][data-source-id="${card.id}"]`);
     await page.getByTestId(TID.catalog.searchInput).fill(`!"${card.name}" set:vma`);
     await expect(taken.getByTestId(TID.catalog.itemInAuction)).toBeVisible();
@@ -420,7 +422,7 @@ test.describe('UC07 create a lot: the item is taken (BR-LOT-10)', () => {
 
     await page.getByTestId(TID.review.publish).click();
     await expect(reviewError(page)).toHaveAttribute('data-code', 'LOT_ITEM_ALREADY_AUCTIONED');
-    expect(await db.count('lots', '"sourceItemId" = $1', [card.id])).toBe(1);
+    expect(await db.count('lots', '"sourceItemId" = $1 AND "cancelledAt" IS NULL AND "closedAt" IS NULL', [card.id])).toBe(1);
   });
 
   test('two simultaneous publishes of the same item: exactly one wins (UI)', async ({ auctioneer, newActor, db }) => {
@@ -496,10 +498,10 @@ test.describe('UC07 create a lot: the item disappears at the source (BR-EXT-03)'
     await expect(reviewError(page)).toHaveAttribute('data-code', 'ITEM_UNAVAILABLE');
     await expect(reviewError(page)).toHaveText('This item is no longer available at the source.');
     await expect(page.getByTestId(TID.review.publish)).toHaveCount(0);
-    expect(await db.count('lots', '"sourceItemId" = $1', [card.id])).toBe(0);
+    expect(await db.count('lots', '"sourceItemId" = $1 AND "cancelledAt" IS NULL AND "closedAt" IS NULL', [card.id])).toBe(0);
 
     await page.getByTestId(`${TID.layout.languageButtonPrefix}pt-BR`).click();
-    await expect(reviewError(page)).toContainText('Este item não está mais disponível na origem');
+    await expect(reviewError(page)).toContainText('Este item não está mais disponível na fonte');
     await page.getByTestId(TID.review.chooseAnother).click();
     await expect(page).toHaveURL(ROUTES.sellerItems);
   });

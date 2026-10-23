@@ -63,3 +63,11 @@ Test utilities in `src/test/utils.tsx`: `renderWithProviders(ui, {route, auth})`
 - Stub pages only render a translated title: replace the body, keep the `data-testid`.
 - `RealtimeBridge` (mounted once in `App`) already applies `wallet:updated` to the wallet cache and turns `lot:outbid` into a bell notification + toast; room pages only need `useLotSocket(lotId, handlers)` and, for visitors, polling with `RULES.VISITOR_POLL_MS`.
 - Dark mode is `data-theme="dark"` on `<html>` (toggle in the header); style with the CSS variables in `tokens.css` (`--surface`, `--strong`, `--text-2`...) instead of hard-coded colors.
+
+## Responsive, theme and accessibility (shared layer)
+- Header: desktop as in the design; at <= 860px (`HEADER_COMPACT_QUERY`) it becomes logo + compact balance chip + bell + hamburger, and a modal drawer (`NavDrawer`) holds search, permission-based navigation, account actions, language and theme. Only one variant is rendered at a time, so test ids are never duplicated (`layout-menu-toggle`, `layout-drawer`, `layout-drawer-close`).
+- Theme: `useTheme()` (`shared/lib/theme.ts`): manual choice in `localStorage('theme')`, else `prefers-color-scheme`, else light; `index.html` applies it before first paint. Use tokens only (`--gold-text` for gold as text, `--muted`, `--surface`...); all pairs in `tokens.css` are WCAG AA.
+- Dialogs: `useDialogBehavior(ref, {active, onEscape})` (focus trap, Escape, scroll lock, focus restore) is shared by `Modal` and the drawer. `Tabs` has roving tabindex + arrow keys.
+- Titles: `<PageShell title={t('...')} description={t('...')}>` (or `usePageTitle`) sets `<title>`/meta description; pages that do not pass one get the route default from `app/RouteEffects.tsx` (`common:pageTitle.*`). `RouteEffects` also restores scroll (top on new page, saved position on Back) and focuses `<main>` after in-app navigation.
+- `Stage` lazy-loads images; pass `priority` for above-the-fold ones. `Countdown` announces only "last minute" and "ended" (polite).
+- Accessibility check: `cd e2e && npx playwright test tests/a11y` (axe, serious/critical, en + pt-BR, light + dark, 390px drawer).

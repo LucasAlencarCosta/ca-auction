@@ -1,9 +1,14 @@
-import type { Locator, Page } from '@playwright/test';
-import { API, type LotRoom } from '@leiloes/shared';
+import type { BrowserContext, Locator, Page, WebSocketRoute } from '@playwright/test';
+import { API, TURNSTILE_PASS_COOKIE, type LotRoom } from '@leiloes/shared';
 import { ClockControl } from '../../support/clock';
-import { expect } from '../../support/fixtures';
+import { expect as baseExpect, type Actor } from '../../support/fixtures';
 import { createLot, HOUR, MINUTE, type CreateLotOptions, type TestUser } from '../../support/scenarios';
 import { ROUTES, TID } from '../../support/selectors';
+
+/**
+ * `expect` with a 15 s timeout: every write waits for a fresh Cloudflare Turnstile token (about 1.5 s alone, more when many pages run in parallel).
+ */
+export const expect = baseExpect.configure({ timeout: 15_000 });
 
 /**
  * Shared helpers for the room / bidding / realtime groups (UC11-UC14, UC16, UC21, UC26).
@@ -118,4 +123,36 @@ export async function markNoReload(page: Page) {
 }
 export async function expectNoReload(page: Page) {
   expect(await page.evaluate(() => (window as unknown as { __noReload?: boolean }).__noReload === true)).toBe(true);
+}
+
+/**
+ * After the server clock jumped forward by more than the 4-minute read-pass TTL, an already open page would get TURNSTILE_FAILED on its
+ * next read (its own renewal timer runs in real time). Issues a fresh pass for the actor's browser context, as a real renewal would.
+ */
+export async function refreshReadPass(actor: Actor) {
+  actor.user.api.jar.delete(TURNSTILE_PASS_COOKIE);
+  await actor.user.api.ensureReadPass();
+  const value = actor.user.api.cookie(TURNSTILE_PASS_COOKIE);
+  if (!value) throw new Error('refreshReadPass: the API did not return a read pass');
+  await actor.context.addCookies([{ name: TURNSTILE_PASS_COOKIE, value, url: new URL(actor.page.url()).origin, httpOnly: true, sameSite: 'Lax' }]);
+}
+
+/**
+ * Chromium keeps an already established WebSocket alive when the context goes offline, so "connection loss" needs two steps:
+ * `context.setOffline(true)` (new connection attempts and long-polling fail) plus `drop()` (the open Socket.IO socket is closed, as a dying network would do).
+ * Call `trackSocketIo(context)` BEFORE the page opens the room. Everything is passed through to the real server until `drop()`.
+ */
+export async function trackSocketIo(context: BrowserContext) {
+  const open = new Set<WebSocketRoute>();
+  await context.routeWebSocket(/\/socket\.io\//, (ws) => {
+    ws.connectToServer();
+    open.add(ws);
+    ws.onClose(() => open.delete(ws));
+  });
+  return {
+    async drop() {
+      await Promise.all([...open].map((ws) => ws.close({ code: 1001, reason: 'network lost' })));
+      open.clear();
+    },
+  };
 }

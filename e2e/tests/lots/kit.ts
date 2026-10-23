@@ -1,6 +1,7 @@
-import type { Locator, Page } from '@playwright/test';
-import { API, type LotRoom, type SellerPanel } from '@leiloes/shared';
-import type { ApiClient } from '../../support/api';
+import type { BrowserContext, Locator, Page } from '@playwright/test';
+import { API, TURNSTILE_PASS_COOKIE, type LotRoom, type SellerPanel } from '@leiloes/shared';
+import { ApiClient } from '../../support/api';
+import { WEB_URL } from '../../support/env';
 import { CARD_POOL } from '../../support/cards';
 import { ClockControl } from '../../support/clock';
 import type { TestDb } from '../../support/db';
@@ -65,10 +66,14 @@ export async function requireScryfall(api: ApiClient): Promise<void> {
   test.skip(!(await scryfallReachable), 'the real Scryfall API is not reachable from this machine');
 }
 
-/** Views the item once (fills the API cache of viewed items, BR-EXT-03), so later "API down" steps can still use it. */
-export async function warmItem(user: TestUser, card: PoolCard): Promise<void> {
+/**
+ * Views the item (fills the API cache of viewed items, BR-EXT-03) and marks it as the most recently viewed, so a later "API down"
+ * step finds it in the 12 recent items even when an older cached copy already existed (a fresh copy is not re-fetched).
+ */
+export async function warmItem(user: TestUser, card: PoolCard, db: TestDb): Promise<void> {
   const res = await user.api.get(API.catalogItem('scryfall', card.id));
   if (!res.ok) throw new Error(`could not view ${card.name}: ${res.status}`);
+  await db.query(`UPDATE catalog_item_cache SET "fetchedAt" = (now() AT TIME ZONE 'UTC') WHERE "sourceId" = $1`, [card.id]);
 }
 
 // ------------------------------------------------------------------ lots through the API
@@ -184,3 +189,11 @@ export async function newestLot(user: TestUser): Promise<SellerPanel['lots']['it
 
 /** `data-cents` of the Money inside a locator (assertions never parse formatted text). */
 export const centsOf = (scope: Locator): Locator => scope.locator('[data-cents]').first();
+
+/** After the clock jumped forward: gives the browser contexts a fresh read pass (the old one expires 4 minutes after issue, server clock). */
+export async function refreshReadPass(contexts: BrowserContext[]): Promise<void> {
+  const api = new ApiClient();
+  await api.ensureReadPass();
+  const value = api.cookie(TURNSTILE_PASS_COOKIE);
+  if (value) for (const c of contexts) await c.addCookies([{ name: TURNSTILE_PASS_COOKIE, value, url: WEB_URL, httpOnly: true, sameSite: 'Lax' }]);
+}

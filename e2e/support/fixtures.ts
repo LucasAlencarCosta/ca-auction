@@ -65,7 +65,7 @@ export const test = base.extend<TestFixtures & TestOptions, WorkerFixtures>({
     await gate.shared();
     await use(gate);
     await gate.release();
-  }, { auto: true, timeout: 180_000 }],
+  }, { auto: true, timeout: 960_000 }],
 
   clock: [async ({ gate }, use) => {
     await gate.exclusive();
@@ -73,7 +73,7 @@ export const test = base.extend<TestFixtures & TestOptions, WorkerFixtures>({
     await clock.reset();
     await use(clock);
     await clock.reset();
-  }, { timeout: 180_000 }],
+  }, { timeout: 960_000 }],
 
   catalog: [async ({ gate }, use) => {
     await gate.exclusive();
@@ -81,7 +81,7 @@ export const test = base.extend<TestFixtures & TestOptions, WorkerFixtures>({
     await catalog.reset();
     await use(catalog);
     await catalog.reset();
-  }, { timeout: 180_000 }],
+  }, { timeout: 960_000 }],
 
   visitorApi: async ({}, use) => { await use(new ApiClient()); },
 

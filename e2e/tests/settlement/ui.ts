@@ -1,8 +1,9 @@
 import type { Locator, Page } from '@playwright/test';
-import type { LotRoom } from '@leiloes/shared';
+import { API, type LotRoom } from '@leiloes/shared';
 import { ClockControl } from '../../support/clock';
 import { expect } from '../../support/fixtures';
 import { createLot, endLot, getLot, HOUR, leaveRemaining, MINUTE, placeBid, type CreateLotOptions, type TestUser } from '../../support/scenarios';
+import { TURNSTILE_TEST_TOKEN, WEB_URL } from '../../support/env';
 import { ROUTES, TID } from '../../support/selectors';
 import type { Actor } from '../../support/fixtures';
 
@@ -133,6 +134,29 @@ export async function closedLotWithExtension(clock: ClockControl, seller: TestUs
   const closed = await endLot(clock, lot, seller);
   const receiptCode = await receiptCodeOf(closed, b);
   return { lot: closed, bids, receiptCode };
+}
+
+/**
+ * The read pass (`ts_pass`) expires on the SERVER clock, while the web renews it on a real-time timer. After a clock jump of a
+ * few minutes every open browser would see TURNSTILE_FAILED on its next read, so renew the pass of each open actor right after
+ * moving the clock (the same call the web makes at start-up).
+ */
+export async function renewReadPass(...actors: Array<Pick<Actor, 'context'>>) {
+  for (const a of actors) {
+    const res = await a.context.request.post(`${WEB_URL}${API.turnstileVerify}`, { data: { token: TURNSTILE_TEST_TOKEN } });
+    expect(res.status()).toBe(204);
+  }
+}
+
+/** Like `endLot` but keeps the open browsers working across the clock jump (see `renewReadPass`). */
+export async function endLotWithBrowsers(clock: ClockControl, lot: Pick<LotRoom, 'id' | 'endsAt'>, reader: TestUser, ...actors: Actor[]): Promise<LotRoom> {
+  // two stages: first just BEFORE the end (nothing happens yet, so no event can make a browser read with an expired pass),
+  // renew the passes, then cross the end and close
+  await clock.setNow(new Date(new Date(lot.endsAt).getTime() - 2_000));
+  await renewReadPass(...actors);
+  await clock.setNow(new Date(new Date(lot.endsAt).getTime() + 1_000));
+  await clock.runCloser();
+  return getLot(reader, lot.id);
 }
 
 /** The receipt code is only visible to the winner (`LotRoom.receiptCode`). */

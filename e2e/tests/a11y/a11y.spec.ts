@@ -1,5 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
+import { API } from '@leiloes/shared';
+import { ApiClient } from '../../support/api';
 import { expect, test } from '../../support/fixtures';
 import type { ClockControl } from '../../support/clock';
 import { createLot, createUser } from '../../support/scenarios';
@@ -32,13 +34,19 @@ const PAGES: PageCase[] = [
   { name: 'not found', path: () => '/definitely-not-a-page', ready: 'page-not-found' },
 ];
 
-/** One live lot shared by the worker's tests (created through the real API with the real clock; no clock control needed). */
+/** One live lot shared by the worker's tests: created through the real API (real clock), else any live lot of the showcase. */
 let lotPromise: Promise<string> | undefined;
 function liveLotId(): Promise<string> {
   lotPromise ??= (async () => {
-    const seller = await createUser({ role: 'auctioneer', displayName: 'A11y Seller' });
     const realClock = { now: async () => new Date() } as unknown as ClockControl;
-    return (await createLot({ seller, clock: realClock })).id;
+    try {
+      const seller = await createUser({ role: 'auctioneer', displayName: 'A11y Seller' });
+      return (await createLot({ seller, clock: realClock })).id;
+    } catch {
+      const { items } = await new ApiClient().getJson<{ items: { id: string }[] }>(`${API.lots}?area=live`);
+      if (!items[0]) throw new Error('no live lot available for the room scan');
+      return items[0].id;
+    }
   })();
   return lotPromise;
 }
@@ -74,6 +82,7 @@ test.describe('a11y: no serious or critical violations', () => {
             await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
             // let data/images settle: spinners and skeletons are gone
             await expect(page.getByTestId('page-loading')).toHaveCount(0);
+            await expect(page.locator('[aria-busy="true"]')).toHaveCount(0);
             await page.waitForTimeout(400);
             const violations = await scan(page);
             expect(violations, describeViolations(violations)).toEqual([]);
@@ -91,6 +100,8 @@ test.describe('a11y: compact header (390px) and signed-in header', () => {
     test(`mobile drawer open, visitor, ${theme}`, async ({ page }) => {
       await page.emulateMedia({ colorScheme: theme });
       await page.goto('/');
+      await expect(page.getByTestId('page-home')).toBeVisible();
+      await expect(page.locator('[aria-busy="true"]')).toHaveCount(0);
       await page.getByTestId('layout-menu-toggle').click();
       await expect(page.getByTestId('layout-drawer')).toBeVisible();
       await page.waitForTimeout(300);
@@ -104,6 +115,7 @@ test.describe('a11y: compact header (390px) and signed-in header', () => {
       await page.setViewportSize({ width: 390, height: 844 });
       await page.goto('/');
       await expect(page.getByTestId('layout-balance')).toBeVisible();
+      await expect(page.locator('[aria-busy="true"]')).toHaveCount(0);
       const noOverflow = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
       expect(noOverflow, 'the header must not cause horizontal scroll at 390px').toBe(true);
       expect(await scan(page)).toEqual([]);

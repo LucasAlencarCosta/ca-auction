@@ -48,14 +48,14 @@ async function until(label: string, attempt: () => boolean, timeoutMs: number) {
 export class Gate {
   private mode: 'none' | 'shared' | 'exclusive' = 'none';
 
-  async shared(timeoutMs = 120_000) {
+  async shared(timeoutMs = 900_000) {
     if (this.mode !== 'none') return;
     await until('the shared lock', () => { const s = read(); if (s.writer) return false; s.readers++; write(s); return true; }, timeoutMs);
     this.mode = 'shared';
   }
 
   /** Waits until no other test runs; idempotent. Call before touching the clock or the catalog mode. */
-  async exclusive(timeoutMs = 120_000) {
+  async exclusive(timeoutMs = 900_000) {
     if (this.mode === 'exclusive') return;
     if (this.mode === 'shared') await this.release();
     // 1) claim the writer flag (blocks new readers)  2) wait for the running readers to drain

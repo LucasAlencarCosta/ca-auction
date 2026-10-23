@@ -212,7 +212,7 @@ test.describe('UC06 item search: external API failures (BR-EXT-03, BR-EXT-04)', 
   test('API-level: down answers SEARCH_UNAVAILABLE with the recent items, rate limit answers SEARCH_RATE_LIMITED with the wait', async ({ catalog, auctioneer, db }) => {
     await requireScryfall(auctioneer.user.api);
     const card = await freeCard(db);
-    await warmItem(auctioneer.user, card);
+    await warmItem(auctioneer.user, card, db);
     await catalog.setMode('down');
     const down = await auctioneer.user.api.get(`${API.catalogSearch}?q=${encodeURIComponent(exactQuery(card))}`);
     expect(down.status).toBe(503);
