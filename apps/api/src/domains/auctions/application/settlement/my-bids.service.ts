@@ -5,7 +5,7 @@ import { ClockService } from '../../../../shared/clock.service';
 import { PrismaService } from '../../../../shared/prisma.service';
 import { LotsReadService } from '../lots-read.service';
 import { endedWhere } from '../lots/lot-filters';
-import { viewerStanding } from './viewer-standing';
+import { viewerStanding } from '../viewer-standing';
 
 export type MyBidsTab = 'participating' | 'history';
 

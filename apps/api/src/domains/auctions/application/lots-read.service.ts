@@ -1,10 +1,11 @@
 import { Injectable } from '@nestjs/common';
 import type { Lot } from '@prisma/client';
-import { BidRow, ItemAttribute, LotRoom, LotSummary, ViewerStatus, lotState, minAcceptableBid } from '@leiloes/shared';
+import { BidRow, ItemAttribute, LotRoom, LotSummary, lotState, minAcceptableBid } from '@leiloes/shared';
 import { AppError } from '../../../shared/app-error';
 import { ClockService } from '../../../shared/clock.service';
 import { Db, PrismaService } from '../../../shared/prisma.service';
 import { pseudonymFor } from '../../../shared/pseudonym';
+import { viewerStanding } from './viewer-standing';
 
 type LotWithSeller = Lot & { seller: { displayName: string } };
 
@@ -29,7 +30,7 @@ export class LotsReadService {
       currentBidCents: lot.currentBidCents,
       minNextBidCents: minAcceptableBid(lot),
       bidCount: lot.bidCount,
-      sellerName: lot.seller.displayName,
+      sellerName: lot.seller.displayName, // BR-PRIV-04: the auctioneer is shown by display name
       outcome: (lot.outcome as 'SOLD' | 'UNSOLD' | null) ?? null,
       finalCents: lot.finalCents,
       winnerPseudonym: lot.winnerId ? pseudonymFor(lot.id, lot.winnerId) : null,
@@ -46,17 +47,9 @@ export class LotsReadService {
 
     let viewer: LotRoom['viewer'] = null;
     if (viewerId) {
-      const highest = new Map<string, number>();
-      for (const b of bids) highest.set(b.bidderId, Math.max(highest.get(b.bidderId) ?? 0, b.amountCents));
-      const ranking = [...highest.entries()].sort((a, b) => b[1] - a[1]).map(([id]) => id);
-      const mine = highest.get(viewerId) ?? null;
-      const state = lotState(lot, now);
-      let status: ViewerStatus = 'NONE';
-      if (mine != null) {
-        if (state === 'ENDED' && lot.outcome) status = lot.winnerId === viewerId ? 'WON' : 'LOST';
-        else status = lot.leaderId === viewerId ? 'LEADING' : state === 'ENDED' ? 'LOST' : 'OUTBID';
-      }
-      viewer = { pseudonym: pseudonymFor(lotId, viewerId), status, rank: mine != null ? ranking.indexOf(viewerId) + 1 : null, myHighestCents: mine };
+      // BR-BID-11: same ranking as my-bids (single implementation)
+      const standing = viewerStanding(viewerId, bids, lot, lotState(lot, now) === 'ENDED');
+      viewer = { pseudonym: pseudonymFor(lotId, viewerId), ...standing };
     }
 
     return {

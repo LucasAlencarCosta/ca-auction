@@ -2,7 +2,11 @@ import { Injectable, OnModuleInit } from '@nestjs/common';
 import { DEFAULT_ROLES, PERMISSIONS } from '@leiloes/shared';
 import { PrismaService } from '../../../shared/prisma.service';
 
-/** BR-RBAC: roles and permissions are DATA. New roles/permissions = new rows (see docs/engineering/rbac.md). */
+/**
+ * BR-RBAC-03: roles and permissions are DATA. New roles/permissions = new rows, read from the database on every request
+ * (see docs/engineering/rbac.md).
+ * BR-RBAC-08: they are created by seed data or a script/SQL; there is deliberately no admin route or screen for them.
+ */
 @Injectable()
 export class RbacService implements OnModuleInit {
   constructor(private prisma: PrismaService) {}

@@ -33,6 +33,7 @@ Saldo: total, comprometido (soma dos lances com que lidera), disponível = total
 - BR-WALLET-06 Total e disponível nunca ficam negativos, mesmo com lances simultâneos em lotes diferentes.
 - BR-WALLET-07 Todo movimento (depósito, comprometimento, liberação, débito de arremate, crédito ao leiloeiro) aparece no extrato com data, tipo e valor.
 - BR-WALLET-08 O leiloeiro recebe o crédito dos arremates; o painel mostra o total recebido.
+  - **Decisão registrada (BR-WALLET-07/08):** o crédito do leiloeiro é gravado no extrato (`SETTLEMENT_CREDIT`), mas o leiloeiro não tem tela de carteira nem a permissão `wallet.view`. Ele vê o que recebeu no **total recebido do painel do leiloeiro** (`GET /lots/mine`, `totalReceivedCents`, só lotes arrematados) e o resultado por lote (BR-SETTLE-07). Um extrato separado para o leiloeiro está **fora do escopo**; se for desejado, basta conceder `wallet.view` ao papel `auctioneer` (uma linha em `RolePermission`, sem mudar código). Ver desvio D6 em `docs/engineering/architecture.md`.
 
 ### Lote (BR-LOT)
 - BR-LOT-01 Todo lote nasce de um item da API externa; guarda **cópia completa** (título, imagem, atributos, origem) na criação.
@@ -126,6 +127,7 @@ Saldo: total, comprometido (soma dos lances com que lidera), disponível = total
 - BR-SEC-05 Leituras (GET) e o handshake do socket usam um **passe de leitura** (cookie `ts_pass`, assinado, TTL 4 min) emitido por POST /api/turnstile/verify; renovado pelo front antes de vencer.
 - BR-SEC-06 Token/passe ausente, vencido, reutilizado ou reprovado → TURNSTILE_FAILED; front mostra mensagem simples + "Tentar de novo".
 - BR-SEC-07 Se o Cloudflare estiver indisponível, todas as rotas são recusadas (falha fechada) com aviso.
+  - **Decisão registrada (BR-SEC-07, ADR-007):** a falha fechada vale para tudo o que **depende de uma consulta ao Cloudflare**: a verificação (`POST /turnstile/verify`) e toda escrita recebem `TURNSTILE_FAILED` (`VERIFICATION_UNAVAILABLE`) com aviso. Leituras e socket de quem **já tem um passe de leitura válido** (`ts_pass`) não consultam o Cloudflare e continuam funcionando com ele fora do ar, **no máximo pelo TTL do passe (4 min)**; depois disso são recusadas. Aceito de propósito para proteger a disponibilidade da leitura pública; o passe é assinado, de curta duração e não pode ser renovado sem o Cloudflare. Ver desvio D5 em `docs/engineering/architecture.md`.
 - BR-SEC-08 Chaves em variáveis de ambiente; secreta nunca vai ao front; em dev/E2E usar as chaves de teste do Cloudflare.
 - BR-SEC-09 Mensagens de erro genéricas.
   Chaves de teste: site key invisível que passa `1x00000000000000000000BB`, que falha `2x00000000000000000000BB`; secret que valida `1x0000000000000000000000000000000AA`, que reprova `2x0000000000000000000000000000000AA`, duplicado `3x0000000000000000000000000000000AA`.

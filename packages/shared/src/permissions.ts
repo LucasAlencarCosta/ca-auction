@@ -11,7 +11,11 @@ export const PERMISSIONS = {
 } as const;
 export type PermissionKey = (typeof PERMISSIONS)[keyof typeof PERMISSIONS];
 
-/** Initial roles (seeded on boot). Visitor = no session, no private permissions. */
+/**
+ * Initial roles (seeded on boot). Visitor = no session, no private permissions.
+ * BR-USER-01: two distinct roles, the auctioneer sells and the bidder buys. BR-RBAC-02: a role is a set of permissions
+ * (Visitor, Bidder, Auctioneer). BR-RBAC-05: the split between selling and buying comes only from these permission sets.
+ */
 export const DEFAULT_ROLES: { name: string; publicSignup: boolean; permissions: PermissionKey[] }[] = [
   {
     name: 'bidder',

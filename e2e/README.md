@@ -37,7 +37,7 @@ cd e2e && npx tsc --noEmit          # type-check specs and helpers
 | `catalog` | `setMode('normal' \| 'down' \| 'rate_limited' \| 'no_image' \| 'no_title', missingIds?)` (exclusive) |
 | `db` | `TestDb`: SQL reads (`bids`, `auditEntries`, `wallet`, `lot`...) and tampering helpers |
 | `visitorApi` | Anonymous `ApiClient` |
-| `signUpThroughUi(page, opts)` | Fills the real sign-up form (needs the `auth-register-*` test ids and `/register` route, see `ROUTES`/`TID`) |
+| `signUpThroughUi(page, opts)` | Fills the real sign-up form (uses the `auth-*` test ids of the sign-up form and the `/sign-up` route, see `TID.auth`/`ROUTES.register`) |
 
 ## Support modules
 - `api.ts` `ApiClient`: HTTP client with a cookie jar; adds the Turnstile test token (`XXXX.DUMMY.TOKEN.XXXX`) to writes and obtains the read pass (`POST /api/turnstile/verify`) on demand. `getJson/postJson` throw `ApiRequestError`; `get/post` return `{ status, ok, body }` for refusal assertions (`errorCode(res)`).

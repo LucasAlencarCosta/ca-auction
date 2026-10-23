@@ -9,7 +9,7 @@ import path from 'node:path';
  *    finish, blocks new ones, and restores the state before releasing.
  * State lives in a temp dir shared by all Playwright workers; global setup resets it.
  */
-const DIR = path.join(os.tmpdir(), 'leiloes-e2e-gate');
+const DIR = path.join(os.tmpdir(), `leiloes-e2e-gate${process.env.E2E_DB_NAME ? '-' + process.env.E2E_DB_NAME : ''}`);
 const STATE = path.join(DIR, 'state.json');
 const MUTEX = path.join(DIR, 'mutex');
 interface State { readers: number; writer: boolean }

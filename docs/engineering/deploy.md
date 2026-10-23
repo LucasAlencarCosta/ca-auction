@@ -15,6 +15,8 @@ How the app finds the web build: `WEB_DIST` (the image sets `/app/apps/web/dist`
 
 ## 2. Environment variables
 
+**Production guard (`assertSafeConfig()` in `apps/api/src/config.ts`, called first thing by `bootstrap()`).** When `NODE_ENV=production` (the Docker image sets it) the API throws at startup, before opening the port, and lists every problem, if any of these holds: `TEST_MODE=1`; `JWT_SECRET`, `AUDIT_SECRET` or `PSEUDONYM_SECRET` unset, empty or equal to the development default (`dev-*-secret-change-me`); `TURNSTILE_ENFORCE=0`. Outside production nothing is checked, so local development and the test suites keep their defaults. `docker-compose.yml` therefore has no default for the three secrets: `docker compose up` stops with `required variable JWT_SECRET is missing a value` until they are in `.env`. Unit tests: `apps/api/src/__tests__/config.spec.ts`.
+
 | Variable | Required | Where | Notes |
 |---|---|---|---|
 | `DATABASE_URL` | yes | runtime | `postgresql://user:password@host:5432/dbname`. Append `?sslmode=require` when the provider demands TLS. |
@@ -25,7 +27,7 @@ How the app finds the web build: `WEB_DIST` (the image sets `/app/apps/web/dist`
 | `TURNSTILE_SECRET_KEY` | yes | runtime | Secret of your Cloudflare Turnstile widget (server only). Defaults to the Cloudflare test secret (always validates), which defeats the purpose in production. |
 | `VITE_TURNSTILE_SITE_KEY` | yes | **build time** | Site key of the same widget. Vite inlines it into the JavaScript while the image is built; changing it requires a rebuild (see below). |
 | `COOKIE_SECURE` | yes (`1`) | runtime | `1` behind HTTPS (marks cookies `Secure`). With `0` on an HTTPS site the cookies still work, with `1` on plain HTTP they are dropped by the browser. |
-| `TEST_MODE` | no | runtime | Must be `0` (or unset) in any public deployment: `1` exposes `/api/test/*` (reset, clock). |
+| `TEST_MODE` | no | runtime | Must be `0` (or unset) in any public deployment: `1` exposes `/api/test/*` (reset, clock). Refused at startup when `NODE_ENV=production`. |
 | `SETTLEMENT_TICKER` | no | runtime | Default `1`: lots are opened and closed on time by a job that runs every second and at boot. Keep `1`. |
 | `WEB_DIST` | no | runtime | Defaults to the built web app of the image. |
 | `SEED_ON_BOOT` | no | runtime | `1` loads the demo scenario when the database has no demo users (see section 6). |
@@ -99,7 +101,7 @@ Set `COOKIE_SECURE=1`, `SEED_ON_BOOT=1` and `PORT=3000` under `[env]` in `fly.to
 ### Docker Compose on a VPS
 
 ```bash
-cp .env.example .env          # set real secrets, COOKIE_SECURE=1, VITE_TURNSTILE_SITE_KEY, TURNSTILE_SECRET_KEY
+cp .env.example .env          # REPLACE the three secrets (openssl rand -hex 32; the dev defaults are refused), set COOKIE_SECURE=1, VITE_TURNSTILE_SITE_KEY, TURNSTILE_SECRET_KEY
 docker compose up -d --build
 ```
 Put a TLS-terminating reverse proxy (Caddy, Nginx, Traefik) in front of port 3000 (`APP_PORT`).

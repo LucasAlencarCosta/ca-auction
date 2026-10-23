@@ -42,6 +42,7 @@ export class BiddingService {
   ) {}
 
   /**
+   * BR-QA-09: concurrency is exercised by bidding-concurrency.spec.ts (real parallel transactions) and by multi-context E2E.
    * Accepts or refuses a bid in ONE transaction. Lock order (deadlock-free): the lot row first, then the wallets by ascending userId.
    * Everything below the lot lock is serialized per lot (BR-BID-08): a concurrent bid is re-evaluated against the new current bid.
    */
@@ -57,12 +58,15 @@ export class BiddingService {
     return accepted.result;
   }
 
-  /** BR-BID-05: only users holding `bid.place`. The auctioneer gets its own code; any other missing permission is FORBIDDEN. */
+  /**
+   * BR-BID-05: only users holding `bid.place`. A user who can publish lots (`lot.create`) but cannot bid gets the auctioneer message
+   * (BID_AUCTIONEER_NOT_ALLOWED); any other missing permission is FORBIDDEN. Decided by permission, never by role name (BR-RBAC-01).
+   */
   private async assertMayBid(userId: string): Promise<void> {
     const user = await this.auth.userFromId(userId);
     if (!user) throw new AppError('AUTH_REQUIRED');
     if (user.permissions.includes(PERMISSIONS.BID_PLACE)) return;
-    if (user.role === 'auctioneer') throw new AppError('BID_AUCTIONEER_NOT_ALLOWED');
+    if (user.permissions.includes(PERMISSIONS.LOT_CREATE)) throw new AppError('BID_AUCTIONEER_NOT_ALLOWED');
     throw new AppError('FORBIDDEN', { permission: PERMISSIONS.BID_PLACE });
   }
 

@@ -4,7 +4,7 @@ import { BiddingService } from '../application/bidding/bidding.service';
 import { bidHttp, createBidder, createLot, freezeClock, wallet } from './bidding.test-kit';
 
 /** Simultaneous bids and wallet invariants (BR-BID-08, BR-WALLET-05/06). Clock frozen at T0: lots end in an hour. */
-describe('bidding engine: concurrency', () => {
+describe('bidding engine: concurrency, parallel real transactions (BR-QA-09)', () => {
   let t: TestApp;
   let bidding: BiddingService;
   beforeAll(async () => {
@@ -131,6 +131,31 @@ describe('bidding engine: concurrency', () => {
       const entries = await t.prisma.walletEntry.findMany({ where: { userId: b.user.id } });
       const net = entries.reduce((s, e) => s + (e.type === 'COMMIT' ? e.amountCents : e.type === 'RELEASE' ? -e.amountCents : 0), 0);
       expect(net).toBe((await wallet(t, b.user.id)).committed);
+    }
+  });
+  it('BR-PERF-01 / BR-PERF-06: public reads (room and audit) are served while a bid holds the lot row lock', async () => {
+    const lot = await createLot(t);
+    let release!: () => void;
+    const held = new Promise<void>((resolve) => { release = resolve; });
+    let locked!: () => void;
+    const lockTaken = new Promise<void>((resolve) => { locked = resolve; });
+    // a transaction that behaves like a bid in flight: it keeps the lot row locked (FOR UPDATE) until we let it go
+    const bidInFlight = t.prisma.$transaction(async (tx) => {
+      await tx.$queryRaw`SELECT id FROM lots WHERE id = ${lot.id} FOR UPDATE`;
+      locked();
+      await held;
+    }, { timeout: 20_000 });
+    await lockTaken;
+    try {
+      const started = Date.now();
+      const room = await t.http().get(`/api/lots/${lot.id}`).expect(200);
+      const audit = await t.http().get(`/api/lots/${lot.id}/audit`).expect(200);
+      expect(room.body.id).toBe(lot.id);
+      expect(audit.body.lot.id).toBe(lot.id);
+      expect(Date.now() - started).toBeLessThan(5_000); // no waiting for the lock
+    } finally {
+      release();
+      await bidInFlight;
     }
   });
 });

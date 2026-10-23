@@ -1,5 +1,6 @@
 import { API } from '@leiloes/shared';
 import { ApiClient, errorCode } from '../../support/api';
+import { WEB_URL } from '../../support/env';
 import { expect, test } from '../../support/fixtures';
 import { ROUTES, TID } from '../../support/selectors';
 import { createUser } from '../../support/scenarios';
@@ -203,7 +204,7 @@ test.describe('UC02 session and logout', () => {
   });
 
   test('a tampered or garbage session cookie is treated as a visitor', async ({ page, context }) => {
-    await context.addCookies([{ name: 'session', value: 'not.a.jwt', url: 'http://localhost:5201' }]);
+    await context.addCookies([{ name: 'session', value: 'not.a.jwt', url: WEB_URL }]);
     await page.goto(ROUTES.home);
     await expect(page.getByTestId(TID.layout.signIn)).toBeVisible();
     await page.goto(ROUTES.wallet);

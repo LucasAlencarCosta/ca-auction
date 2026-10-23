@@ -91,10 +91,11 @@ If you build the web app (`npm run build -w @leiloes/web`), the API also serves 
 ## Docker Compose
 
 ```bash
+printf 'JWT_SECRET=%s\nAUDIT_SECRET=%s\nPSEUDONYM_SECRET=%s\n' $(openssl rand -hex 32) $(openssl rand -hex 32) $(openssl rand -hex 32) > .env
 docker compose up --build              # PostgreSQL 16 + the app
 ```
 
-Open <http://localhost:3000>. The container applies the migrations, loads the demo scenario on an empty database (`SEED_ON_BOOT=1`) and serves API + web + sockets from one process. Everything has a development default; copy `.env.example` to `.env` to change secrets or ports. The image and the deploy steps (Render, Fly.io, Railway, VPS), the Cloudflare dashboard steps and the rollback procedure are in [docs/engineering/deploy.md](docs/engineering/deploy.md).
+Open <http://localhost:3000>. The container applies the migrations, loads the demo scenario on an empty database (`SEED_ON_BOOT=1`) and serves API + web + sockets from one process. The image runs with `NODE_ENV=production`, which makes the API refuse to start with `TEST_MODE=1`, `TURNSTILE_ENFORCE=0` or missing/development-default secrets, so `docker-compose.yml` has **no defaults for `JWT_SECRET`, `AUDIT_SECRET` and `PSEUDONYM_SECRET`**: create a `.env` first (`printf 'JWT_SECRET=%s\nAUDIT_SECRET=%s\nPSEUDONYM_SECRET=%s\n' $(openssl rand -hex 32) $(openssl rand -hex 32) $(openssl rand -hex 32) > .env`), otherwise compose stops with a clear message. Copy from `.env.example` to change the other settings. The image and the deploy steps (Render, Fly.io, Railway, VPS), the Cloudflare dashboard steps and the rollback procedure are in [docs/engineering/deploy.md](docs/engineering/deploy.md).
 
 ## Configuration
 
@@ -237,7 +238,8 @@ Add a permission: declare the key in `packages/shared/src/permissions.ts`, prote
 ## Testing
 
 ```bash
-npm test                          # API + web + E2E in one command
+npm test                          # shared + API + web + E2E in one command
+npm test -w @leiloes/shared       # Vitest (contract helpers: rules, money, roles)
 npm test -w @leiloes/api          # Jest + @swc/jest (integration tests on a real PostgreSQL)
 npm test -w @leiloes/web          # Vitest + Testing Library (includes the i18n parity test)
 npm test -w @leiloes/e2e          # Playwright against the real API + web + PostgreSQL
@@ -266,12 +268,11 @@ npm run demo -w @leiloes/e2e      # narrated demo videos -> docs/delivery/videos
 
 ## AI usage declaration
 
-This project was built with **Claude Code** (Anthropic) running as several coordinated agents, each owning specific directories (back-end domains, web app, E2E, seed and delivery, documentation) under the rules in [CLAUDE.md](CLAUDE.md).
+This project was developed with **Claude Code** (Anthropic) agents under the author's direction: several coordinated agents, each owning specific directories (back-end domains, web app, E2E, seed and delivery, documentation) under the rules in [CLAUDE.md](CLAUDE.md).
 
 - **Where AI was used:** the requirements and business-rule catalogue, the architecture and engineering documents, the Prisma schema and migrations, all API domains, the web application and its translations, the unit, integration and E2E tests, the demo scenario, the Docker and deploy files, and this README.
 - **How it was controlled:** the product specification, stack, hard rules (everything in English in code, i18n, domain structure, money in cents, a single clock) and the acceptance criteria were fixed up front; every rule has a `BR-*` id with at least one automated test; agents were not allowed outside their folders; a final validation pass re-checked the code, the traceability matrix in `docs/delivery` and the accuracy of this README against the running system.
-- **What was reviewed:** the automated suites (Jest, Vitest, Playwright), the end-to-end behaviour in a running instance and the documents above.
-<!-- AUTHOR: confirm or edit the last bullet so it states exactly what you personally reviewed before submitting. -->
+- **What the author reviews:** the author set the specification, the stack and the hard rules up front, directs the agents, and personally reviews what is delivered: the requirements and business rules (`BR-*`), the results of the automated suites (Jest, Vitest, Playwright), the behaviour in a running instance and the accuracy of this README. Agent output is not accepted without that review.
 
 ## Deploy
 

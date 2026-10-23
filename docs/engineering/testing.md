@@ -26,8 +26,9 @@ flowchart TB
 |---|---|---|---|---|
 | Pure unit | Jest + SWC | nothing (no DB) | algorithms and rule helpers | `audit/__tests__/chain.spec.ts`, `payments/__tests__/wallet-rules.spec.ts`, helper tests inside `realtime.spec.ts` and `turnstile.spec.ts` |
 | API integration | Jest + SWC + supertest | real PostgreSQL (per-suite copy of a template) | each business rule through the real HTTP/WS surface, including locks and concurrency | `apps/api/src/domains/*/__tests__`, `apps/api/test/*.spec.ts` |
-| E2E | Playwright | real API + web + PostgreSQL `leiloes_e2e` | the user journeys UC01..UC27, success and every refusal | `e2e/tests` (grows with the web app) |
-| Web unit | Vitest + Testing Library | jsdom | components, i18n key parity | `apps/web` (front-end pass) |
+| E2E | Playwright | real API + web + PostgreSQL `leiloes_e2e` | the user journeys UC01..UC27, success and every refusal | `e2e/tests` (383 tests) |
+| Web unit | Vitest + Testing Library | jsdom | components, hooks, i18n key parity, Turnstile and socket clients | `apps/web/src` |
+| Shared unit | Vitest | nothing | contract helpers: rules, money, default roles, error catalog | `packages/shared/test` |
 
 Only two things are ever simulated: the **clock** (BR-QA-06) and the **external item API** (BR-QA-07), plus Cloudflare, which is replaced in Jest by a fake `fetch` and uses Cloudflare's own test keys in E2E (BR-QA-12). The database is never mocked.
 
@@ -92,28 +93,30 @@ Real-time suites additionally call `await t.app.listen(0)` and connect with `soc
 
 ## 3. Coverage map by domain
 
-Counts are the number of declared `it(...)` in each spec (`it.each` expands at run time). Total today: 289 in `src` (277 in `domains/*/__tests__`, 12 in `seed/__tests__`) plus 2 in `test/smoke.spec.ts`.
+Counts are the number of declared `it(...)` in each spec (`it.each` expands at run time). Jest total today: 24 suites, 335 tests (334 run, 1 skipped: the live Scryfall contract, `RUN_LIVE=1`).
 
 | Domain | Spec files | Declared tests | Rules covered (examples) |
 |---|---|---|---|
-| kernel / boot | `test/smoke.spec.ts` | 2 | BR-TIME-04 (`/api/time`), RBAC base data |
-| auth | `auth.spec.ts` | 4 | BR-USER-02/03, BR-RBAC-02/04, single credentials message |
+| kernel / boot | `test/smoke.spec.ts`, `src/__tests__/config.spec.ts` | 2 + 7 | BR-TIME-04 (`/api/time`), BR-RBAC-02 (base roles), production safety guard `assertSafeConfig` (G9) |
+| traceability / tooling | `test/traceability.spec.ts` | 9 | BR-QA-01 (every `BR-*` of requirements.md is cited in code and in a test), BR-QA-02/03/04/05/08/11 (tooling wiring) |
+| auth | `auth.spec.ts` | 9 | BR-USER-01/02/03/04, BR-RBAC-02/03/04/05/08, single credentials message; RBAC by data only: a role and permissions created as DB rows reach `/auth/me` and the guard without code changes, a grant applies on the next request, `publicSignup=false` is rejected at sign-up, no admin/recovery route exists |
 | security | `turnstile.spec.ts` | 29 | BR-SEC-01..09, UC27 |
 | payments | `payments.spec.ts`, `wallet-rules.spec.ts` | 24 + 6 | BR-WALLET-01..08 |
 | catalog | `catalog.spec.ts` | 26 | BR-EXT-01..05, BR-QA-07, BR-LOT-10 badge |
 | audit | `audit.spec.ts`, `chain.spec.ts` | 33 + 16 | BR-AUD-01..08, BR-PRIV-01/02, UC18/19 |
 | auctions: lots | `lots-create.spec.ts`, `lots-cancel.spec.ts`, `lots-showcase.spec.ts`, `lots-seller-panel.spec.ts` | 17 + 13 + 15 + 8 | BR-LOT-01..11, BR-SETTLE-07, UC07..10 |
-| auctions: bidding | `bidding.spec.ts`, `bidding-time.spec.ts`, `bidding-concurrency.spec.ts` | 24 + 6 + 4 | BR-BID-01..11, BR-TIME-01..03, BR-WALLET-03..06, UC12..14 |
+| auctions: bidding | `bidding.spec.ts`, `bidding-time.spec.ts`, `bidding-concurrency.spec.ts`, `viewer-standing.spec.ts` | 25 + 6 + 5 + 5 | BR-BID-01..11 (BR-BID-11: single viewer-ranking function), BR-TIME-01..03, BR-WALLET-03..06, BR-PERF-01/06 (public reads while a bid holds the lot lock), UC12..14 |
 | auctions: settlement | `settlement.spec.ts`, `settlement-ticker.spec.ts`, `settlement-receipts.spec.ts` | 12 + 4 + 10 | BR-SETTLE-01..06, BR-TIME-05, BR-PRIV-01, UC15..17 |
 | realtime | `realtime.spec.ts` | 19 | BR-PERF-03, BR-SEC-05, UC21 |
-| testing | `testing.spec.ts` | 7 | BR-QA-06/08 (reset, clock, 404 outside TEST_MODE) |
+| testing | `testing.spec.ts` | 8 | BR-QA-06/08 (reset, clock, 404 outside TEST_MODE), `run-closer` really closes a due lot (BR-TIME-05, BR-SETTLE-01) |
 | seed | `src/seed/__tests__/seed.spec.ts` | 12 | demo scenario shape, wallet invariants, INTACT audit chains, receipt privacy, idempotence, `/api/test/reset`, and the three-step tampering walkthrough used in the README (BR-AUD-03/04/06) |
-| E2E | `e2e/tests/00-smoke.spec.ts`, `e2e/demo/00-sample.demo.spec.ts` | 2 + 1 demo | BR-SEC-02 (no visible Turnstile), `/api/time`; the use-case suites arrive with the web app |
-| web unit | (front-end pass) | n/a | BR-QA-02, i18n parity |
+| shared contract | `packages/shared/test/*.test.ts` (Vitest, `npm test -w @leiloes/shared`) | 38 | `lotState`, `minAcceptableBid`, `computeExtension` with the 10 min cap (BR-TIME-01/02), money parse/format, default roles, error catalog |
+| web unit | `apps/web/src/**/*.test.{ts,tsx}` (Vitest + Testing Library, `npm test -w @leiloes/web`) | 50 files, 479 tests | BR-QA-02, i18n parity (32), components, hooks, `lib/turnstile.ts` (15), `lib/socket.ts` (10) |
+| E2E | `e2e/tests/**` (Playwright, 383 tests), `e2e/demo` (videos) | 383 | UC01..UC27, UC28 (language), accessibility; see section 4 |
 
 The rule-to-test traceability matrix (every `BR-*`) is maintained under `docs/delivery`.
 
-Known gaps in the API suite: the `publicSignup = false` branch of registration has no dedicated test; `POST /api/test/run-closer` is only tested for its response shape (`{closed: number}`), not for actually closing a due lot, which is how a stale module path in that endpoint went unnoticed until it was fixed.
+Known gap in the API suite: BR-SEC-04 "token already used" and Cloudflare-down behaviour run only against a simulated Cloudflare (Jest), because Cloudflare's test keys cannot produce them in E2E.
 
 ## 4. E2E: Playwright
 
@@ -180,8 +183,11 @@ npm test -w @leiloes/api -- bidding.spec          # one file (pattern)
 npm test -w @leiloes/api -- -t "BR-SETTLE-03"     # by test name
 npm run typecheck -w @leiloes/api                 # SWC does not type-check
 
-# web unit (front-end pass)
+# web unit
 npm test -w @leiloes/web
+
+# shared contract unit
+npm test -w @leiloes/shared
 
 # E2E (starts API on :3201 and web on :5201 itself)
 npm test -w @leiloes/e2e
@@ -192,7 +198,7 @@ cd e2e && npx tsc --noEmit                        # type-check specs
 # demo videos
 npm run demo -w @leiloes/e2e
 
-# everything, one command (BR-QA-11): api, then web, then e2e (stops at the first failure)
+# everything, one command (BR-QA-11): shared, api, web, then e2e (stops at the first failure)
 npm test
 ```
 

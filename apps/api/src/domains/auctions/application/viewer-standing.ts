@@ -3,7 +3,8 @@ import { ViewerStatus } from '@leiloes/shared';
 export interface Standing { status: ViewerStatus; rank: number | null; myHighestCents: number | null }
 
 /**
- * Viewer ranking rules shared with LotsReadService.getRoom: highest bid per bidder, rank 1 = highest.
+ * The single implementation of the viewer ranking, used by the room (LotsReadService.getRoom) and by my-bids:
+ * highest bid per bidder, rank 1 = highest (BR-BID-11).
  * `ended` is the derived state (BR-LOT-05); WON/LOST need the closed outcome, otherwise the leader is still LEADING.
  */
 export function viewerStanding(

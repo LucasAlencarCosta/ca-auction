@@ -6,6 +6,7 @@ import { ZodPipe } from '../../../shared/zod.pipe';
 import { AuthService } from '../application/auth.service';
 import { RbacService } from '../application/rbac.service';
 
+/** BR-USER-04: there is no password recovery route on purpose (sign-up, login, logout, me and the public role list only). */
 @Controller('auth')
 export class AuthController {
   constructor(private auth: AuthService, private rbac: RbacService) {}

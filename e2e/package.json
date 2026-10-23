@@ -6,8 +6,11 @@
     "test": "playwright test --project=chromium",
     "test:ui": "playwright test --project=chromium --ui",
     "demo": "playwright test --project=demo --workers=1",
+    "promo": "playwright test --project=promo --workers=1",
+    "promo:render": "node promo/render.mjs",
     "list": "playwright test --list",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "demo:render": "bash demo/render.sh"
   },
   "dependencies": {
     "@leiloes/shared": "*"

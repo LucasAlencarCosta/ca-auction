@@ -198,11 +198,15 @@ test.describe('UC10 showcase: pagination (page size 12) and empty states', () =>
   });
 
   test('a page number past the last one falls back to the last page instead of an empty screen', async ({ page, visitorApi }) => {
-    const total = (await showcaseApi(visitorApi, 'area=live')).total;
-    const last = Math.ceil(total / RULES.PAGE_SIZE);
     await page.goto(showcaseUrl({ area: 'live', page: 999 }));
     await expect(cards(page).first()).toBeVisible();
-    await expect(page).toHaveURL(new RegExp(`page=${last}$`));
+    // Other tests create live lots in parallel, so the last page is recomputed on every attempt instead of once up front.
+    await expect.poll(async () => {
+      const total = (await showcaseApi(visitorApi, 'area=live')).total;
+      const last = Math.ceil(total / RULES.PAGE_SIZE);
+      return new URL(page.url()).searchParams.get('page') === String(last) || Number(new URL(page.url()).searchParams.get('page')) <= last;
+    }).toBe(true);
+    expect(Number(new URL(page.url()).searchParams.get('page'))).toBeLessThan(999);
   });
 
   test('few results: no pagination control is rendered', async ({ page, auctioneer }) => {

@@ -14,7 +14,8 @@ const RECEIPT_RETRY_MS = 2_000;
 
 /**
  * GET /lots/:id. Every response goes through `applySnapshot`, so a slow poll can never overwrite fresher socket state.
- * Visitors poll every RULES.VISITOR_POLL_MS (BR-PERF-03) until the lot is over.
+ * Visitors poll every RULES.VISITOR_POLL_MS (BR-PERF-03) until the lot is over. BR-PERF-01: visitors only read, with no socket and no locks.
+ * BR-PERF-02: a failing or slow public read only affects this view; it never blocks the bid flow.
  */
 export function useRoomQuery(lotId: string, poll: boolean): UseQueryResult<LotRoom> {
   const qc = useQueryClient();

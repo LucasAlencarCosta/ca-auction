@@ -152,6 +152,6 @@ Only one E2E run at a time should own ports 3201/5201 and the `leiloes_e2e` data
 
 ## 5. Discrepancies noticed
 
-- `e2e/support/selectors.ts` declares `type Domain = 'auth' | 'payments' | 'catalog' | 'auctions' | 'audit' | 'security' | 'layout' | 'ui'`, and its header comment says ids are `<domain>-<element>`. Several real ids do not follow that shape (`page-*`, `toast`, `language-switcher*`, `stage-fallback`, `pagination`, `countdown-announcer`, `error-boundary`); they are registered as plain constants in `TID`, not through `tid()`. No `ui-*` ids exist.
-- `e2e/README.md` (fixtures table) says `signUpThroughUi` needs "`auth-register-*` test ids and `/register` route". The real route is `/sign-up` (`ROUTES.register` points to it) and the ids are `auth-display-name`, `auth-email`, `auth-password`, `auth-role-<role>`, `auth-submit`.
-- `CLAUDE.md` section 4 lists `auctions:viewerStatus.LEADING`; the key is `common:viewerStatus.LEADING` (also used that way by the code and by the web README).
+- Resolved: `e2e/support/selectors.ts` used to declare `ui` as a domain; `type Domain` now lists only the domains whose ids are built with `tid()`, and the header comment lists the ids that are plain constants in `TID` (`page-*`, `toast`, `language-switcher*`, `stage-fallback`, `pagination`, `countdown-announcer`, `error-boundary*`). No `ui-*` ids exist.
+- Resolved: `e2e/README.md` now describes `signUpThroughUi` with the `auth-*` ids and the `/sign-up` route (`ROUTES.register`).
+- Resolved: `CLAUDE.md` section 4 now says `common:viewerStatus.LEADING`, the real key.

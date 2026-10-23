@@ -6,6 +6,7 @@ import { API_PORT, API_URL, DATABASE_URL, REPO_ROOT, TURNSTILE_SECRET_KEY, TURNS
  * Projects:
  *  - chromium: regular tests in e2e/tests (parallel; trace + screenshot on failure).
  *  - demo: narrated video recordings in e2e/demo (1280x800, slowMo, one worker; `npm run demo`).
+ *  - promo: the 1080p presentation film in e2e/promo (own CDP screencast recorder; `npm run promo`, then `npm run promo:render`).
  * The API runs with TEST_MODE=1 against a freshly created database (leiloes_e2e); the web runs through Vite.
  */
 export default defineConfig({
@@ -40,6 +41,22 @@ export default defineConfig({
         trace: 'off',
         screenshot: 'off',
         launchOptions: { slowMo: 250 },
+      },
+    },
+    {
+      name: 'promo',
+      testDir: './promo',
+      testMatch: '**/*.promo.spec.ts',
+      fullyParallel: false,
+      timeout: 1_500_000,
+      use: {
+        ...devices['Desktop Chrome'],
+        viewport: { width: 1280, height: 720 }, // x1.5 device scale = crisp 1920x1080 frames, UI sized for a video
+        deviceScaleFactor: 1.5,
+        video: 'off',
+        trace: 'off',
+        screenshot: 'off',
+        launchOptions: { args: ['--force-color-profile=srgb', '--font-render-hinting=none', '--hide-scrollbars'] },
       },
     },
   ],

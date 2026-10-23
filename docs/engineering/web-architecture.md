@@ -294,4 +294,4 @@ Implementation notes:
 - `useTurnstileStatus()` is exported by `TurnstileProvider` but no component consumes it yet; failures surface through the `TURNSTILE_FAILED` redirect instead.
 - `catalog` and `auctions` depend on each other at domain level (`auctions -> catalog` for `ItemSummary` in `NewLotPage`, `catalog -> auctions` for the new-lot draft in `ItemSearchPage`). There is no module cycle because `catalog/index.ts` does not export pages, but it breaks the "no cycles" spirit of CLAUDE.md section 1; moving the draft/steps to `shared` or the page to `auctions` would remove it.
 - `ErrorBoundary` is mounted once around the routes (remounted per pathname), not separately per route.
-- The e2e README still mentions `/register` and `auth-register-*` ids; the real route is `/sign-up` and the ids are `auth-*` (see [frontend-testing.md](frontend-testing.md#e2e-conventions)).
+- Resolved: the e2e README used to mention `/register` and `auth-register-*` ids; it now says `/sign-up` and `auth-*` (see [frontend-testing.md](frontend-testing.md#e2e-conventions)).

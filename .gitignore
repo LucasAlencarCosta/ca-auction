@@ -11,3 +11,13 @@ design/shots
 apps/api/test/**/*.js
 apps/api/test/**/*.d.ts
 apps/api/test/**/*.js.map
+e2e/playwright-report
+e2e/test-results
+docs/delivery/videos/raw
+tmp
+.tmp
+*.tmp
+*.tsbuildinfo
+
+# narrated flow demos: per-flow webm copies (the MP4s in docs/delivery/videos/flows are kept)
+docs/delivery/videos/webm

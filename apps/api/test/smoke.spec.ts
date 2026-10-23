@@ -8,7 +8,7 @@ describe('API skeleton', () => {
     const r = await t.http().get('/api/time').expect(200);
     expect(new Date(r.body.serverNow).getTime()).toBeGreaterThan(0);
   });
-  it('seeds the initial roles on boot', async () => {
+  it('BR-RBAC-02: seeds the initial roles on boot', async () => {
     expect(await t.prisma.role.count()).toBe(2);
   });
 });

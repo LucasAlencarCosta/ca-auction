@@ -91,10 +91,11 @@ Se você gerar o build da web (`npm run build -w @leiloes/web`), a API também s
 ## Docker Compose
 
 ```bash
+printf 'JWT_SECRET=%s\nAUDIT_SECRET=%s\nPSEUDONYM_SECRET=%s\n' $(openssl rand -hex 32) $(openssl rand -hex 32) $(openssl rand -hex 32) > .env
 docker compose up --build              # PostgreSQL 16 + a aplicação
 ```
 
-Abra <http://localhost:3000>. O contêiner aplica as migrações, carrega o cenário de demonstração em banco vazio (`SEED_ON_BOOT=1`) e serve API + web + sockets em um único processo. Tudo tem valor padrão de desenvolvimento; copie `.env.example` para `.env` para trocar segredos ou portas. A imagem e o passo a passo de deploy (Render, Fly.io, Railway, VPS), os passos no painel da Cloudflare e o procedimento de rollback estão em [docs/engineering/deploy.md](docs/engineering/deploy.md) (inglês).
+Abra <http://localhost:3000>. O contêiner aplica as migrações, carrega o cenário de demonstração em banco vazio (`SEED_ON_BOOT=1`) e serve API + web + sockets em um único processo. A imagem roda com `NODE_ENV=production`, o que faz a API recusar a partida com `TEST_MODE=1`, `TURNSTILE_ENFORCE=0` ou segredos ausentes/iguais ao padrão de desenvolvimento; por isso o `docker-compose.yml` **não tem valor padrão para `JWT_SECRET`, `AUDIT_SECRET` e `PSEUDONYM_SECRET`**: crie antes um `.env` (`printf 'JWT_SECRET=%s\nAUDIT_SECRET=%s\nPSEUDONYM_SECRET=%s\n' $(openssl rand -hex 32) $(openssl rand -hex 32) $(openssl rand -hex 32) > .env`), senão o compose para com uma mensagem clara. Copie do `.env.example` para ajustar as demais configurações. A imagem e o passo a passo de deploy (Render, Fly.io, Railway, VPS), os passos no painel da Cloudflare e o procedimento de rollback estão em [docs/engineering/deploy.md](docs/engineering/deploy.md) (inglês).
 
 ## Configuração
 
@@ -237,7 +238,8 @@ Adicionar uma permissão: declare a chave em `packages/shared/src/permissions.ts
 ## Testes
 
 ```bash
-npm test                          # API + web + E2E em um único comando
+npm test                          # shared + API + web + E2E em um único comando
+npm test -w @leiloes/shared       # Vitest (funções do contrato: regras, dinheiro, papéis)
 npm test -w @leiloes/api          # Jest + @swc/jest (testes de integração em PostgreSQL real)
 npm test -w @leiloes/web          # Vitest + Testing Library (inclui o teste de paridade do i18n)
 npm test -w @leiloes/e2e          # Playwright contra API + web + PostgreSQL reais
@@ -266,12 +268,11 @@ npm run demo -w @leiloes/e2e      # vídeos de demonstração narrados -> docs/d
 
 ## Declaração de uso de IA
 
-Este projeto foi construído com o **Claude Code** (Anthropic) rodando como vários agentes coordenados, cada um dono de diretórios específicos (domínios do back-end, aplicação web, E2E, seed e entrega, documentação), sob as regras do [CLAUDE.md](CLAUDE.md).
+Este projeto foi desenvolvido com agentes do **Claude Code** (Anthropic) sob a direção do autor: vários agentes coordenados, cada um dono de diretórios específicos (domínios do back-end, aplicação web, E2E, seed e entrega, documentação), sob as regras do [CLAUDE.md](CLAUDE.md).
 
 - **Onde a IA foi usada:** o catálogo de requisitos e regras de negócio, a arquitetura e os documentos de engenharia, o schema e as migrações do Prisma, todos os domínios da API, a aplicação web e suas traduções, os testes unitários, de integração e E2E, o cenário de demonstração, os arquivos de Docker e deploy, e este README.
 - **Como foi controlada:** a especificação do produto, a stack, as regras rígidas (tudo em inglês no código, i18n, estrutura por domínio, dinheiro em centavos, relógio único) e os critérios de aceite foram fixados de antemão; toda regra tem um id `BR-*` com pelo menos um teste automatizado; os agentes não podiam editar fora das próprias pastas; uma validação final rechecou o código, a matriz de rastreabilidade em `docs/delivery` e a precisão deste README contra o sistema em execução.
-- **O que foi revisado:** as suítes automatizadas (Jest, Vitest, Playwright), o comportamento ponta a ponta em uma instância em execução e os documentos acima.
-<!-- AUTOR: confirme ou edite o último item para dizer exatamente o que você revisou pessoalmente antes de entregar. -->
+- **O que o autor revisa:** o autor definiu de antemão a especificação, a stack e as regras rígidas, dirige os agentes e revisa pessoalmente o que é entregue: os requisitos e as regras de negócio (`BR-*`), o resultado das suítes automatizadas (Jest, Vitest, Playwright), o comportamento em uma instância em execução e a precisão deste README. A saída dos agentes não é aceita sem essa revisão.
 
 ## Deploy
 

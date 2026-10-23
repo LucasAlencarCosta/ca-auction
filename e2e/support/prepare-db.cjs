@@ -7,7 +7,7 @@ const path = require('node:path');
 async function main() {
   const url = new URL(process.env.DATABASE_URL || 'postgresql://lucascosta@localhost:5432/leiloes_e2e');
   const name = url.pathname.slice(1);
-  if (name !== 'leiloes_e2e') throw new Error(`prepare-db: refusing to drop database "${name}" (only leiloes_e2e)`);
+  if (!name.startsWith('leiloes_e2e')) throw new Error(`prepare-db: refusing to drop database "${name}" (only leiloes_e2e*)`);
   const admin = new URL(url.toString());
   admin.pathname = '/postgres';
   const client = new Client({ connectionString: admin.toString() });

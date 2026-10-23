@@ -9,6 +9,8 @@ import { SecurityModule } from './domains/security/security.module';
 import { RealtimeModule } from './domains/realtime/realtime.module';
 import { TestingModule } from './domains/testing/testing.module';
 
+// BR-PERF-06: reads and writes are isolated by design: visitors use plain read endpoints (no socket, no locks) while bids run in
+// one transaction under the lot row lock (see docs/engineering/architecture.md section 9).
 // SecurityModule (Turnstile guard) must come before AuthModule so its global guard runs first.
 @Module({ imports: [KernelModule, RealtimeModule, SecurityModule, AuthModule, PaymentsModule, CatalogModule, AuditModule, AuctionsModule, TestingModule] })
 export class AppModule {}

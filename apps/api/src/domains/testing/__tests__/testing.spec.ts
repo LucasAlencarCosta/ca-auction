@@ -1,5 +1,6 @@
 import { createTestApp, TestApp } from '../../../../test/app';
 import { signup } from '../../../../test/helpers';
+import { liveLot, passEnd, people, wallet } from '../../auctions/__tests__/settlement-support';
 
 describe('F12 testing domain (/api/test)', () => {
   let t: TestApp;
@@ -53,6 +54,26 @@ describe('F12 testing domain (/api/test)', () => {
     it('run-closer answers {closed:number} (0 when nothing is due or settlement is absent)', async () => {
       const r = await t.http().post('/api/test/run-closer').expect(200);
       expect(typeof r.body.closed).toBe('number');
+    });
+
+    it('run-closer really closes due lots: BR-TIME-05 / BR-SETTLE-01 settle the lot and move the money', async () => {
+      await t.prisma.lot.deleteMany();
+      const p = await people(t);
+      const fx = await liveLot(t, p, { bids: [2000, 3500] }); // bidder 1 leads with 3500
+      const winner = p.bidders[1].user.id;
+      const open = await t.http().post('/api/test/run-closer').expect(200);
+      expect(open.body.closed).toBe(0); // not due yet: the lot is still live
+      expect((await t.prisma.lot.findUniqueOrThrow({ where: { id: fx.lotId } })).closedAt).toBeNull();
+
+      passEnd(t); // the (test) server clock moves past the end
+      const r = await t.http().post('/api/test/run-closer').expect(200);
+      expect(r.body.closed).toBe(1);
+
+      const lot = await t.prisma.lot.findUniqueOrThrow({ where: { id: fx.lotId } });
+      expect(lot).toMatchObject({ outcome: 'SOLD', winnerId: winner, finalCents: 3500 });
+      expect(await wallet(t, winner)).toMatchObject({ totalCents: 100_000 - 3500, committedCents: 0 });
+      expect(await t.prisma.receipt.count({ where: { lotId: fx.lotId } })).toBe(1);
+      expect((await t.http().post('/api/test/run-closer').expect(200)).body.closed).toBe(0); // idempotent: nothing left to close
     });
   });
 

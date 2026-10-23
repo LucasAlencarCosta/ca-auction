@@ -203,6 +203,15 @@ describe('bidding engine: bids and refusals', () => {
       await expect(t.app.get(BiddingService).placeBid(user.id, lot.id, 100)).rejects.toMatchObject({ code: 'FORBIDDEN' });
     });
 
+    it('BR-RBAC-01: the auctioneer message is chosen by permission (lot.create without bid.place), never by role name', async () => {
+      const lot = await createLot(t);
+      const permission = await t.prisma.permission.findUniqueOrThrow({ where: { key: 'lot.create' } });
+      const role = await t.prisma.role.create({ data: { name: 'consignor' } }); // not named "auctioneer"
+      await t.prisma.rolePermission.create({ data: { roleId: role.id, permissionId: permission.id } });
+      const user = await t.prisma.user.create({ data: { email: 'consignor@test.com', passwordHash: 'x', displayName: 'Consignor', roleId: role.id } });
+      await expect(t.app.get(BiddingService).placeBid(user.id, lot.id, 100)).rejects.toMatchObject({ code: 'BID_AUCTIONEER_NOT_ALLOWED' });
+    });
+
     it('a user id that does not exist is treated as not signed in', async () => {
       const lot = await createLot(t);
       await expect(t.app.get(BiddingService).placeBid('ghost', lot.id, 100)).rejects.toMatchObject({ code: 'AUTH_REQUIRED' });

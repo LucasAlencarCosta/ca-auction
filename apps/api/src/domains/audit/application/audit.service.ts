@@ -27,6 +27,10 @@ const str = (v: unknown): string | null => (typeof v === 'string' ? v : null);
 const num = (v: unknown): number | null => (typeof v === 'number' && Number.isFinite(v) ? v : null);
 
 /**
+ * BR-AUD-06: the technique (HMAC chain + chainHead/bidCount anchors) and the step-by-step tampering guide are in the README and
+ * docs/engineering/audit-integrity.md; the steps are automated in seed.spec.ts.
+ * BR-QA-10: tampering is tested by changing the database directly (audit.spec.ts, seed.spec.ts, E2E SQL helpers).
+ * BR-PERF-05: the public audit view reads one RepeatableRead snapshot and takes no row locks, so it never competes with bidding.
  * Tamper-evident bid history. Each lot fact is a row of audit_entries chained with HMAC-SHA256 (secret kept outside the database),
  * anchored in lots.chainHead and receipts.chainHead. Verification is recomputed on every call (BR-AUD-02), never cached.
  */

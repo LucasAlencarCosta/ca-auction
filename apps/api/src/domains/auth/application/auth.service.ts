@@ -17,6 +17,7 @@ export class AuthService {
 
   private toPublic(u: AuthUser): PublicUser { return { id: u.id, displayName: u.displayName, role: u.role, permissions: u.permissions }; }
 
+  /** BR-USER-02: name, e-mail, password and a public role; one e-mail = one account = one role. */
   async register(input: RegisterInput, res: Response): Promise<PublicUser> {
     const role = await this.prisma.role.findUnique({ where: { name: input.role } });
     // BR-RBAC-04: only roles open for public sign-up

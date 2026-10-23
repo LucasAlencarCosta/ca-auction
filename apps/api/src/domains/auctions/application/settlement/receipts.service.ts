@@ -20,7 +20,7 @@ export class ReceiptsService {
       imageUrl: r.lot.imageUrl,
       finalCents: r.amountCents,
       issuedAt: r.issuedAt.toISOString(),
-      sellerName: r.lot.seller.displayName,
+      sellerName: r.lot.seller.displayName, // BR-PRIV-04: the auctioneer is shown by display name
       winnerPseudonym: pseudonymFor(r.lotId, r.winnerId),
       bidCount: r.bidCount,
       source: r.lot.source,

@@ -8,6 +8,7 @@
 - **Prioridade (MoSCoW):** **Must** = obrigatório para o desafio ou decisão do time; **Should** = importante, entra se o prazo permitir; **Could** = opcional (O1 busca/filtro, O3 Docker Compose, O5 modo escuro).
 - **Critérios de aceite:** formato **Dado / Quando / Então** com valores concretos (lance inicial R$ 100,00, incremento R$ 10,00, extensão de 2 min com teto de 10 min). Valores monetários são guardados em centavos (R$ 100,00 = `10000`).
 - **Status:** cada história tem três caixas, preenchidas pela equipe e pela etapa de validação: Implementado, Testado (automatizado) e Validado (evidência registrada no [progress-tracker](../delivery/progress-tracker.md)).
+- **Resultado da validação (2026-10-23):** a coluna Status e as caixas foram preenchidas pelo validador independente. ✅ = todas as regras `BR-*` citadas estão ✅ na [matriz de rastreabilidade](../delivery/requirements-traceability.md) e os testes existem (Jest/Vitest executados; E2E enumerado mas **não reexecutado** pelo validador); 🟡 = parcial (ver nota da regra ou do entregável); ⬜ = não feito. A verificação foi por regra e por caso de uso, não critério a critério.
 - **Papéis em exemplos:** A, B e C são licitantes; L1 e L2 são leiloeiros. Pseudônimos têm 4 caracteres (ex.: `7F3A`).
 
 ## Resumo por épico
@@ -37,18 +38,18 @@ Domínio: **auth** · Features: **F01**
 
 | ID | Título | Prioridade | Regras | UC | Features | Status |
 |---|---|---|---|---|---|---|
-| `US-AUTH-01` | Cadastro escolhendo um papel público | Must | `BR-USER-02`, `BR-RBAC-04` | UC01 | F01 | ⬜ |
-| `US-AUTH-02` | Validação dos campos do cadastro | Must | `BR-USER-02` | UC01 | F01 | ⬜ |
-| `US-AUTH-03` | Um e-mail, uma conta, um papel | Must | `BR-USER-01`, `BR-USER-02` | UC01, UC03 | F01 | ⬜ |
-| `US-AUTH-04` | Login com sessão persistente | Must | `BR-USER-03` | UC02 | F01 | ⬜ |
-| `US-AUTH-05` | Mensagem única para credenciais inválidas | Must | `BR-USER-03`, `BR-SEC-09` | UC02 | F01 | ⬜ |
-| `US-AUTH-06` | Logout | Must | `BR-USER-03` | UC02 | F01 | ⬜ |
-| `US-AUTH-07` | Sem recuperação de senha | Should | `BR-USER-04` | UC02 | F01 | ⬜ |
-| `US-AUTH-08` | Áreas restritas exigem login e papel, com destino útil | Must | `BR-USER-03` | UC03 | F01 | ⬜ |
-| `US-AUTH-09` | Autorização por permissão no servidor | Must | `BR-RBAC-01`, `BR-RBAC-02`, `BR-RBAC-05`, `BR-RBAC-07`, `BR-USER-01` | UC03 | F01 | ⬜ |
-| `US-AUTH-10` | Interface adaptada às permissões | Should | `BR-RBAC-06` | UC03 | F01 | ⬜ |
-| `US-AUTH-11` | Papéis e permissões como dados | Should | `BR-RBAC-02`, `BR-RBAC-03`, `BR-RBAC-08` | UC03 | F01 | ⬜ |
-| `US-AUTH-12` | Login só ao dar o lance, com retorno ao lote | Must | `BR-BID-05`, `BR-USER-03` | UC11, UC02 | F01, F07 | ⬜ |
+| `US-AUTH-01` | Cadastro escolhendo um papel público | Must | `BR-USER-02`, `BR-RBAC-04` | UC01 | F01 | ✅ |
+| `US-AUTH-02` | Validação dos campos do cadastro | Must | `BR-USER-02` | UC01 | F01 | ✅ |
+| `US-AUTH-03` | Um e-mail, uma conta, um papel | Must | `BR-USER-01`, `BR-USER-02` | UC01, UC03 | F01 | ✅ |
+| `US-AUTH-04` | Login com sessão persistente | Must | `BR-USER-03` | UC02 | F01 | ✅ |
+| `US-AUTH-05` | Mensagem única para credenciais inválidas | Must | `BR-USER-03`, `BR-SEC-09` | UC02 | F01 | ✅ |
+| `US-AUTH-06` | Logout | Must | `BR-USER-03` | UC02 | F01 | ✅ |
+| `US-AUTH-07` | Sem recuperação de senha | Should | `BR-USER-04` | UC02 | F01 | ✅ |
+| `US-AUTH-08` | Áreas restritas exigem login e papel, com destino útil | Must | `BR-USER-03` | UC03 | F01 | ✅ |
+| `US-AUTH-09` | Autorização por permissão no servidor | Must | `BR-RBAC-01`, `BR-RBAC-02`, `BR-RBAC-05`, `BR-RBAC-07`, `BR-USER-01` | UC03 | F01 | ✅ |
+| `US-AUTH-10` | Interface adaptada às permissões | Should | `BR-RBAC-06` | UC03 | F01 | ✅ |
+| `US-AUTH-11` | Papéis e permissões como dados | Should | `BR-RBAC-02`, `BR-RBAC-03`, `BR-RBAC-08` | UC03 | F01 | ✅ |
+| `US-AUTH-12` | Login só ao dar o lance, com retorno ao lote | Must | `BR-BID-05`, `BR-USER-03` | UC11, UC02 | F01, F07 | ✅ |
 
 ### US-AUTH-01 · Cadastro escolhendo um papel público
 
@@ -67,9 +68,9 @@ Domínio: **auth** · Features: **F01**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-AUTH-02 · Validação dos campos do cadastro
 
@@ -88,9 +89,9 @@ Domínio: **auth** · Features: **F01**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-AUTH-03 · Um e-mail, uma conta, um papel
 
@@ -108,9 +109,9 @@ Domínio: **auth** · Features: **F01**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-AUTH-04 · Login com sessão persistente
 
@@ -128,9 +129,9 @@ Domínio: **auth** · Features: **F01**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-AUTH-05 · Mensagem única para credenciais inválidas
 
@@ -148,9 +149,9 @@ Domínio: **auth** · Features: **F01**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-AUTH-06 · Logout
 
@@ -168,9 +169,9 @@ Domínio: **auth** · Features: **F01**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-AUTH-07 · Sem recuperação de senha
 
@@ -188,9 +189,9 @@ Domínio: **auth** · Features: **F01**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-AUTH-08 · Áreas restritas exigem login e papel, com destino útil
 
@@ -209,9 +210,9 @@ Domínio: **auth** · Features: **F01**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-AUTH-09 · Autorização por permissão no servidor
 
@@ -231,9 +232,9 @@ Domínio: **auth** · Features: **F01**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-AUTH-10 · Interface adaptada às permissões
 
@@ -252,9 +253,9 @@ Domínio: **auth** · Features: **F01**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-AUTH-11 · Papéis e permissões como dados
 
@@ -273,9 +274,9 @@ Domínio: **auth** · Features: **F01**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-AUTH-12 · Login só ao dar o lance, com retorno ao lote
 
@@ -294,9 +295,9 @@ Domínio: **auth** · Features: **F01**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ---
 
@@ -306,15 +307,15 @@ Domínio: **payments** · Features: **F02**
 
 | ID | Título | Prioridade | Regras | UC | Features | Status |
 |---|---|---|---|---|---|---|
-| `US-WAL-01` | Ver saldo total, comprometido e disponível | Must | `BR-WALLET-01` | UC05 | F02 | ⬜ |
-| `US-WAL-02` | Depósito simulado | Must | `BR-WALLET-02`, `BR-WALLET-07` | UC04, UC05 | F02 | ⬜ |
-| `US-WAL-03` | Recusa de depósito inválido | Must | `BR-WALLET-02` | UC04 | F02 | ⬜ |
-| `US-WAL-04` | Valor comprometido ao liderar | Must | `BR-WALLET-03` | UC05, UC13 | F02, F06 | ⬜ |
-| `US-WAL-05` | Liberação imediata ao ser superado | Must | `BR-WALLET-04` | UC05, UC13 | F02, F06 | ⬜ |
-| `US-WAL-06` | Lance só aceito se o valor integral couber no disponível | Must | `BR-WALLET-05`, `BR-BID-07` | UC12 | F02, F06 | ⬜ |
-| `US-WAL-07` | Saldo nunca negativo, mesmo com lances simultâneos | Must | `BR-WALLET-06`, `BR-BID-08` | UC13, UC12 | F02, F06 | ⬜ |
-| `US-WAL-08` | Extrato de movimentos | Must | `BR-WALLET-07` | UC05 | F02 | ⬜ |
-| `US-WAL-09` | Depósito idempotente | Should | `BR-WALLET-02` | UC04 | F02 | ⬜ |
+| `US-WAL-01` | Ver saldo total, comprometido e disponível | Must | `BR-WALLET-01` | UC05 | F02 | ✅ |
+| `US-WAL-02` | Depósito simulado | Must | `BR-WALLET-02`, `BR-WALLET-07` | UC04, UC05 | F02 | ✅ |
+| `US-WAL-03` | Recusa de depósito inválido | Must | `BR-WALLET-02` | UC04 | F02 | ✅ |
+| `US-WAL-04` | Valor comprometido ao liderar | Must | `BR-WALLET-03` | UC05, UC13 | F02, F06 | ✅ |
+| `US-WAL-05` | Liberação imediata ao ser superado | Must | `BR-WALLET-04` | UC05, UC13 | F02, F06 | ✅ |
+| `US-WAL-06` | Lance só aceito se o valor integral couber no disponível | Must | `BR-WALLET-05`, `BR-BID-07` | UC12 | F02, F06 | ✅ |
+| `US-WAL-07` | Saldo nunca negativo, mesmo com lances simultâneos | Must | `BR-WALLET-06`, `BR-BID-08` | UC13, UC12 | F02, F06 | ✅ |
+| `US-WAL-08` | Extrato de movimentos | Must | `BR-WALLET-07` | UC05 | F02 | ✅ |
+| `US-WAL-09` | Depósito idempotente | Should | `BR-WALLET-02` | UC04 | F02 | ✅ |
 
 ### US-WAL-01 · Ver saldo total, comprometido e disponível
 
@@ -332,9 +333,9 @@ Domínio: **payments** · Features: **F02**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-WAL-02 · Depósito simulado
 
@@ -352,9 +353,9 @@ Domínio: **payments** · Features: **F02**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-WAL-03 · Recusa de depósito inválido
 
@@ -373,9 +374,9 @@ Domínio: **payments** · Features: **F02**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-WAL-04 · Valor comprometido ao liderar
 
@@ -393,9 +394,9 @@ Domínio: **payments** · Features: **F02**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-WAL-05 · Liberação imediata ao ser superado
 
@@ -413,9 +414,9 @@ Domínio: **payments** · Features: **F02**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-WAL-06 · Lance só aceito se o valor integral couber no disponível
 
@@ -433,9 +434,9 @@ Domínio: **payments** · Features: **F02**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-WAL-07 · Saldo nunca negativo, mesmo com lances simultâneos
 
@@ -453,9 +454,9 @@ Domínio: **payments** · Features: **F02**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-WAL-08 · Extrato de movimentos
 
@@ -473,9 +474,9 @@ Domínio: **payments** · Features: **F02**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-WAL-09 · Depósito idempotente
 
@@ -493,9 +494,9 @@ Domínio: **payments** · Features: **F02**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ---
 
@@ -505,16 +506,16 @@ Domínio: **catalog** · Features: **F03**
 
 | ID | Título | Prioridade | Regras | UC | Features | Status |
 |---|---|---|---|---|---|---|
-| `US-CAT-01` | Buscar itens colecionáveis na API pública | Must | `BR-EXT-01` | UC06 | F03 | ⬜ |
-| `US-CAT-02` | Busca com pausa de digitação e reaproveitamento | Should | `BR-EXT-05` | UC06 | F03 | ⬜ |
-| `US-CAT-03` | Estados da busca: carregando, vazio, sem título, sem imagem | Must | `BR-EXT-04` | UC06 | F03 | ⬜ |
-| `US-CAT-04` | Busca com a API fora do ar | Must | `BR-EXT-03`, `BR-EXT-02` | UC06, UC20 | F03 | ⬜ |
-| `US-CAT-05` | Limite de requisições da API | Should | `BR-EXT-03` | UC06 | F03 | ⬜ |
-| `US-CAT-06` | Item "Em leilão" na busca | Must | `BR-LOT-10` | UC06, UC07 | F03, F04 | ⬜ |
-| `US-CAT-07` | Fonte e créditos do item | Should | `BR-EXT-06` | UC17 | F03, F07 | ⬜ |
-| `US-CAT-08` | Imagem com alternativa | Must | `BR-EXT-04` | UC20, UC17 | F03, F05, F07 | ⬜ |
-| `US-CAT-09` | Cópia do item guardada no lote | Must | `BR-LOT-01`, `BR-EXT-02` | UC20, UC07 | F03, F04 | ⬜ |
-| `US-CAT-10` | Item que some ao criar o lote | Should | `BR-EXT-03`, `BR-LOT-01` | UC07, UC20 | F03, F04 | ⬜ |
+| `US-CAT-01` | Buscar itens colecionáveis na API pública | Must | `BR-EXT-01` | UC06 | F03 | ✅ |
+| `US-CAT-02` | Busca com pausa de digitação e reaproveitamento | Should | `BR-EXT-05` | UC06 | F03 | ✅ |
+| `US-CAT-03` | Estados da busca: carregando, vazio, sem título, sem imagem | Must | `BR-EXT-04` | UC06 | F03 | ✅ |
+| `US-CAT-04` | Busca com a API fora do ar | Must | `BR-EXT-03`, `BR-EXT-02` | UC06, UC20 | F03 | ✅ |
+| `US-CAT-05` | Limite de requisições da API | Should | `BR-EXT-03` | UC06 | F03 | ✅ |
+| `US-CAT-06` | Item "Em leilão" na busca | Must | `BR-LOT-10` | UC06, UC07 | F03, F04 | ✅ |
+| `US-CAT-07` | Fonte e créditos do item | Should | `BR-EXT-06` | UC17 | F03, F07 | ✅ |
+| `US-CAT-08` | Imagem com alternativa | Must | `BR-EXT-04` | UC20, UC17 | F03, F05, F07 | ✅ |
+| `US-CAT-09` | Cópia do item guardada no lote | Must | `BR-LOT-01`, `BR-EXT-02` | UC20, UC07 | F03, F04 | ✅ |
+| `US-CAT-10` | Item que some ao criar o lote | Should | `BR-EXT-03`, `BR-LOT-01` | UC07, UC20 | F03, F04 | ✅ |
 
 ### US-CAT-01 · Buscar itens colecionáveis na API pública
 
@@ -532,9 +533,9 @@ Domínio: **catalog** · Features: **F03**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-CAT-02 · Busca com pausa de digitação e reaproveitamento
 
@@ -552,9 +553,9 @@ Domínio: **catalog** · Features: **F03**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-CAT-03 · Estados da busca: carregando, vazio, sem título, sem imagem
 
@@ -573,9 +574,9 @@ Domínio: **catalog** · Features: **F03**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-CAT-04 · Busca com a API fora do ar
 
@@ -593,9 +594,9 @@ Domínio: **catalog** · Features: **F03**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-CAT-05 · Limite de requisições da API
 
@@ -613,9 +614,9 @@ Domínio: **catalog** · Features: **F03**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-CAT-06 · Item "Em leilão" na busca
 
@@ -633,9 +634,9 @@ Domínio: **catalog** · Features: **F03**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-CAT-07 · Fonte e créditos do item
 
@@ -653,9 +654,9 @@ Domínio: **catalog** · Features: **F03**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-CAT-08 · Imagem com alternativa
 
@@ -673,9 +674,9 @@ Domínio: **catalog** · Features: **F03**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-CAT-09 · Cópia do item guardada no lote
 
@@ -693,9 +694,9 @@ Domínio: **catalog** · Features: **F03**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-CAT-10 · Item que some ao criar o lote
 
@@ -713,9 +714,9 @@ Domínio: **catalog** · Features: **F03**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ---
 
@@ -725,24 +726,24 @@ Domínio: **auctions** · Features: **F04, F05**
 
 | ID | Título | Prioridade | Regras | UC | Features | Status |
 |---|---|---|---|---|---|---|
-| `US-LOT-01` | Criar lote a partir de um item | Must | `BR-LOT-01`, `BR-LOT-02` | UC07 | F04 | ⬜ |
-| `US-LOT-02` | Validações por campo do lote | Must | `BR-LOT-03` | UC07 | F04 | ⬜ |
-| `US-LOT-03` | Começar agora ou agendar | Must | `BR-LOT-04`, `BR-LOT-05`, `BR-TIME-05` | UC07 | F04 | ⬜ |
-| `US-LOT-04` | Revisão antes de publicar, sem edição depois | Must | `BR-LOT-04`, `BR-LOT-09` | UC07 | F04 | ⬜ |
-| `US-LOT-05` | Início que passa durante o preenchimento | Must | `BR-LOT-03` | UC07 | F04 | ⬜ |
-| `US-LOT-06` | Um item em apenas um lote ativo | Must | `BR-LOT-10` | UC07 | F04 | ⬜ |
-| `US-LOT-07` | Transição automática de estados | Must | `BR-LOT-05`, `BR-TIME-05` | UC10, UC15 | F04, F08 | ⬜ |
-| `US-LOT-08` | Cancelar lote sem lances | Must | `BR-LOT-07` | UC08 | F04 | ⬜ |
-| `US-LOT-09` | Cancelamento recusado com lances | Must | `BR-LOT-08`, `BR-LOT-07` | UC08, UC23 | F04 | ⬜ |
-| `US-LOT-10` | Cancelamento de lote de outro leiloeiro ou já encerrado | Must | `BR-LOT-07` | UC08 | F04 | ⬜ |
-| `US-LOT-11` | Cancelamento e primeiro lance simultâneos | Must | `BR-LOT-11`, `BR-BID-08` | UC08 | F04, F06 | ⬜ |
-| `US-LOT-12` | Lote cancelado fora da vitrine e página por link direto | Must | `BR-LOT-06` | UC08, UC10 | F05 | ⬜ |
-| `US-LOT-13` | Painel do leiloeiro: meus lotes por estado | Must | `BR-LOT-05`, `BR-RBAC-01` | UC09 | F04 | ⬜ |
-| `US-LOT-14` | Vitrine com abas e ordens | Must | `BR-LOT-05`, `BR-LOT-06` | UC10 | F05 | ⬜ |
-| `US-LOT-15` | Paginação e estados vazios da vitrine | Must | `BR-LOT-06` | UC10 | F05 | ⬜ |
-| `US-LOT-16` | Atualização periódica da vitrine | Must | `BR-PERF-04`, `BR-LOT-05` | UC10 | F05 | ⬜ |
-| `US-LOT-17` | Home com lote em destaque | Should | `BR-LOT-05`, `BR-LOT-06` | UC10 | F05 | ⬜ |
-| `US-LOT-18` | Busca e filtros na vitrine (opcional O1) | Could | `BR-LOT-05` | UC24 | F05 | ⬜ |
+| `US-LOT-01` | Criar lote a partir de um item | Must | `BR-LOT-01`, `BR-LOT-02` | UC07 | F04 | ✅ |
+| `US-LOT-02` | Validações por campo do lote | Must | `BR-LOT-03` | UC07 | F04 | ✅ |
+| `US-LOT-03` | Começar agora ou agendar | Must | `BR-LOT-04`, `BR-LOT-05`, `BR-TIME-05` | UC07 | F04 | ✅ |
+| `US-LOT-04` | Revisão antes de publicar, sem edição depois | Must | `BR-LOT-04`, `BR-LOT-09` | UC07 | F04 | ✅ |
+| `US-LOT-05` | Início que passa durante o preenchimento | Must | `BR-LOT-03` | UC07 | F04 | ✅ |
+| `US-LOT-06` | Um item em apenas um lote ativo | Must | `BR-LOT-10` | UC07 | F04 | ✅ |
+| `US-LOT-07` | Transição automática de estados | Must | `BR-LOT-05`, `BR-TIME-05` | UC10, UC15 | F04, F08 | ✅ |
+| `US-LOT-08` | Cancelar lote sem lances | Must | `BR-LOT-07` | UC08 | F04 | ✅ |
+| `US-LOT-09` | Cancelamento recusado com lances | Must | `BR-LOT-08`, `BR-LOT-07` | UC08, UC23 | F04 | ✅ |
+| `US-LOT-10` | Cancelamento de lote de outro leiloeiro ou já encerrado | Must | `BR-LOT-07` | UC08 | F04 | ✅ |
+| `US-LOT-11` | Cancelamento e primeiro lance simultâneos | Must | `BR-LOT-11`, `BR-BID-08` | UC08 | F04, F06 | ✅ |
+| `US-LOT-12` | Lote cancelado fora da vitrine e página por link direto | Must | `BR-LOT-06` | UC08, UC10 | F05 | ✅ |
+| `US-LOT-13` | Painel do leiloeiro: meus lotes por estado | Must | `BR-LOT-05`, `BR-RBAC-01` | UC09 | F04 | ✅ |
+| `US-LOT-14` | Vitrine com abas e ordens | Must | `BR-LOT-05`, `BR-LOT-06` | UC10 | F05 | ✅ |
+| `US-LOT-15` | Paginação e estados vazios da vitrine | Must | `BR-LOT-06` | UC10 | F05 | ✅ |
+| `US-LOT-16` | Atualização periódica da vitrine | Must | `BR-PERF-04`, `BR-LOT-05` | UC10 | F05 | ✅ |
+| `US-LOT-17` | Home com lote em destaque | Should | `BR-LOT-05`, `BR-LOT-06` | UC10 | F05 | ✅ |
+| `US-LOT-18` | Busca e filtros na vitrine (opcional O1) | Could | `BR-LOT-05` | UC24 | F05 | ✅ |
 
 ### US-LOT-01 · Criar lote a partir de um item
 
@@ -761,9 +762,9 @@ Domínio: **auctions** · Features: **F04, F05**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-LOT-02 · Validações por campo do lote
 
@@ -783,9 +784,9 @@ Domínio: **auctions** · Features: **F04, F05**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-LOT-03 · Começar agora ou agendar
 
@@ -804,9 +805,9 @@ Domínio: **auctions** · Features: **F04, F05**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-LOT-04 · Revisão antes de publicar, sem edição depois
 
@@ -824,9 +825,9 @@ Domínio: **auctions** · Features: **F04, F05**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-LOT-05 · Início que passa durante o preenchimento
 
@@ -843,9 +844,9 @@ Domínio: **auctions** · Features: **F04, F05**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-LOT-06 · Um item em apenas um lote ativo
 
@@ -864,9 +865,9 @@ Domínio: **auctions** · Features: **F04, F05**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-LOT-07 · Transição automática de estados
 
@@ -885,9 +886,9 @@ Domínio: **auctions** · Features: **F04, F05**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-LOT-08 · Cancelar lote sem lances
 
@@ -905,9 +906,9 @@ Domínio: **auctions** · Features: **F04, F05**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-LOT-09 · Cancelamento recusado com lances
 
@@ -926,9 +927,9 @@ Domínio: **auctions** · Features: **F04, F05**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-LOT-10 · Cancelamento de lote de outro leiloeiro ou já encerrado
 
@@ -947,9 +948,9 @@ Domínio: **auctions** · Features: **F04, F05**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-LOT-11 · Cancelamento e primeiro lance simultâneos
 
@@ -967,9 +968,9 @@ Domínio: **auctions** · Features: **F04, F05**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-LOT-12 · Lote cancelado fora da vitrine e página por link direto
 
@@ -988,9 +989,9 @@ Domínio: **auctions** · Features: **F04, F05**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-LOT-13 · Painel do leiloeiro: meus lotes por estado
 
@@ -1008,9 +1009,9 @@ Domínio: **auctions** · Features: **F04, F05**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-LOT-14 · Vitrine com abas e ordens
 
@@ -1030,9 +1031,9 @@ Domínio: **auctions** · Features: **F04, F05**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-LOT-15 · Paginação e estados vazios da vitrine
 
@@ -1050,9 +1051,9 @@ Domínio: **auctions** · Features: **F04, F05**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-LOT-16 · Atualização periódica da vitrine
 
@@ -1070,9 +1071,9 @@ Domínio: **auctions** · Features: **F04, F05**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-LOT-17 · Home com lote em destaque
 
@@ -1090,9 +1091,9 @@ Domínio: **auctions** · Features: **F04, F05**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-LOT-18 · Busca e filtros na vitrine (opcional O1)
 
@@ -1111,9 +1112,9 @@ Domínio: **auctions** · Features: **F04, F05**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ---
 
@@ -1123,25 +1124,25 @@ Domínio: **auctions** · Features: **F06**
 
 | ID | Título | Prioridade | Regras | UC | Features | Status |
 |---|---|---|---|---|---|---|
-| `US-BID-01` | Dar o primeiro lance em lote ao vivo | Must | `BR-BID-01`, `BR-BID-02`, `BR-BID-10` | UC12 | F06 | ⬜ |
-| `US-BID-02` | Primeiro lance deve ser no mínimo o lance inicial | Must | `BR-BID-02`, `BR-BID-07` | UC12 | F06 | ⬜ |
-| `US-BID-03` | Lances seguintes cobrem o atual mais o incremento | Must | `BR-BID-03`, `BR-BID-07`, `BR-WALLET-04` | UC12, UC13 | F06 | ⬜ |
-| `US-BID-04` | Líder não cobre o próprio lance | Must | `BR-BID-04`, `BR-BID-07` | UC12, UC13 | F06 | ⬜ |
-| `US-BID-05` | Só quem tem permissão de lance pode dar lance | Must | `BR-BID-05`, `BR-USER-01`, `BR-RBAC-07` | UC11, UC12, UC03 | F06, F01 | ⬜ |
-| `US-BID-06` | Recusa por estado do lote | Must | `BR-BID-01`, `BR-BID-07` | UC12 | F06 | ⬜ |
-| `US-BID-07` | Fim vigente exclusivo, decidido pelo relógio do servidor | Must | `BR-BID-01`, `BR-TIME-04` | UC14, UC12 | F06 | ⬜ |
-| `US-BID-08` | Valor de lance inválido | Must | `BR-BID-07`, `BR-BID-06` | UC12 | F06 | ⬜ |
-| `US-BID-09` | Um único motivo de recusa, na ordem definida | Must | `BR-BID-06`, `BR-BID-07` | UC12 | F06 | ⬜ |
-| `US-BID-10` | Recusa não deixa rastro | Must | `BR-BID-06`, `BR-WALLET-06` | UC12 | F06 | ⬜ |
-| `US-BID-11` | Lances simultâneos processados um por vez | Must | `BR-BID-08`, `BR-WALLET-06` | UC12, UC13 | F06 | ⬜ |
-| `US-BID-12` | Reenvio acidental não duplica o lance | Must | `BR-BID-09` | UC12 | F06 | ⬜ |
-| `US-BID-13` | Número de sequência e horário em cada lance | Must | `BR-BID-10` | UC12, UC18 | F06, F10 | ⬜ |
-| `US-BID-14` | Posição no ranking de licitantes | Must | `BR-BID-11` | UC13 | F06, F07 | ⬜ |
-| `US-BID-15` | Prorrogação por lance dentro da janela | Must | `BR-TIME-01` | UC14 | F06 | ⬜ |
-| `US-BID-16` | Sem prorrogação fora da janela | Must | `BR-TIME-01` | UC14 | F06 | ⬜ |
-| `US-BID-17` | Limite total de 10 minutos de prorrogação | Must | `BR-TIME-02` | UC14 | F06 | ⬜ |
-| `US-BID-18` | Prorrogação registrada e avisada | Must | `BR-TIME-03`, `BR-AUD-07` | UC14 | F06, F07, F10 | ⬜ |
-| `US-BID-19` | Recusas claras na sala, com o valor mantido | Must | `BR-BID-06`, `BR-BID-07` | UC12 | F06, F07 | ⬜ |
+| `US-BID-01` | Dar o primeiro lance em lote ao vivo | Must | `BR-BID-01`, `BR-BID-02`, `BR-BID-10` | UC12 | F06 | ✅ |
+| `US-BID-02` | Primeiro lance deve ser no mínimo o lance inicial | Must | `BR-BID-02`, `BR-BID-07` | UC12 | F06 | ✅ |
+| `US-BID-03` | Lances seguintes cobrem o atual mais o incremento | Must | `BR-BID-03`, `BR-BID-07`, `BR-WALLET-04` | UC12, UC13 | F06 | ✅ |
+| `US-BID-04` | Líder não cobre o próprio lance | Must | `BR-BID-04`, `BR-BID-07` | UC12, UC13 | F06 | ✅ |
+| `US-BID-05` | Só quem tem permissão de lance pode dar lance | Must | `BR-BID-05`, `BR-USER-01`, `BR-RBAC-07` | UC11, UC12, UC03 | F06, F01 | ✅ |
+| `US-BID-06` | Recusa por estado do lote | Must | `BR-BID-01`, `BR-BID-07` | UC12 | F06 | ✅ |
+| `US-BID-07` | Fim vigente exclusivo, decidido pelo relógio do servidor | Must | `BR-BID-01`, `BR-TIME-04` | UC14, UC12 | F06 | ✅ |
+| `US-BID-08` | Valor de lance inválido | Must | `BR-BID-07`, `BR-BID-06` | UC12 | F06 | ✅ |
+| `US-BID-09` | Um único motivo de recusa, na ordem definida | Must | `BR-BID-06`, `BR-BID-07` | UC12 | F06 | ✅ |
+| `US-BID-10` | Recusa não deixa rastro | Must | `BR-BID-06`, `BR-WALLET-06` | UC12 | F06 | ✅ |
+| `US-BID-11` | Lances simultâneos processados um por vez | Must | `BR-BID-08`, `BR-WALLET-06` | UC12, UC13 | F06 | ✅ |
+| `US-BID-12` | Reenvio acidental não duplica o lance | Must | `BR-BID-09` | UC12 | F06 | ✅ |
+| `US-BID-13` | Número de sequência e horário em cada lance | Must | `BR-BID-10` | UC12, UC18 | F06, F10 | ✅ |
+| `US-BID-14` | Posição no ranking de licitantes | Must | `BR-BID-11` | UC13 | F06, F07 | ✅ |
+| `US-BID-15` | Prorrogação por lance dentro da janela | Must | `BR-TIME-01` | UC14 | F06 | ✅ |
+| `US-BID-16` | Sem prorrogação fora da janela | Must | `BR-TIME-01` | UC14 | F06 | ✅ |
+| `US-BID-17` | Limite total de 10 minutos de prorrogação | Must | `BR-TIME-02` | UC14 | F06 | ✅ |
+| `US-BID-18` | Prorrogação registrada e avisada | Must | `BR-TIME-03`, `BR-AUD-07` | UC14 | F06, F07, F10 | ✅ |
+| `US-BID-19` | Recusas claras na sala, com o valor mantido | Must | `BR-BID-06`, `BR-BID-07` | UC12 | F06, F07 | ✅ |
 
 ### US-BID-01 · Dar o primeiro lance em lote ao vivo
 
@@ -1159,9 +1160,9 @@ Domínio: **auctions** · Features: **F06**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-BID-02 · Primeiro lance deve ser no mínimo o lance inicial
 
@@ -1179,9 +1180,9 @@ Domínio: **auctions** · Features: **F06**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-BID-03 · Lances seguintes cobrem o atual mais o incremento
 
@@ -1199,9 +1200,9 @@ Domínio: **auctions** · Features: **F06**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-BID-04 · Líder não cobre o próprio lance
 
@@ -1219,9 +1220,9 @@ Domínio: **auctions** · Features: **F06**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-BID-05 · Só quem tem permissão de lance pode dar lance
 
@@ -1240,9 +1241,9 @@ Domínio: **auctions** · Features: **F06**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-BID-06 · Recusa por estado do lote
 
@@ -1261,9 +1262,9 @@ Domínio: **auctions** · Features: **F06**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-BID-07 · Fim vigente exclusivo, decidido pelo relógio do servidor
 
@@ -1282,9 +1283,9 @@ Domínio: **auctions** · Features: **F06**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-BID-08 · Valor de lance inválido
 
@@ -1302,9 +1303,9 @@ Domínio: **auctions** · Features: **F06**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-BID-09 · Um único motivo de recusa, na ordem definida
 
@@ -1323,9 +1324,9 @@ Domínio: **auctions** · Features: **F06**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-BID-10 · Recusa não deixa rastro
 
@@ -1342,9 +1343,9 @@ Domínio: **auctions** · Features: **F06**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-BID-11 · Lances simultâneos processados um por vez
 
@@ -1363,9 +1364,9 @@ Domínio: **auctions** · Features: **F06**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-BID-12 · Reenvio acidental não duplica o lance
 
@@ -1383,9 +1384,9 @@ Domínio: **auctions** · Features: **F06**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-BID-13 · Número de sequência e horário em cada lance
 
@@ -1403,9 +1404,9 @@ Domínio: **auctions** · Features: **F06**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-BID-14 · Posição no ranking de licitantes
 
@@ -1423,9 +1424,9 @@ Domínio: **auctions** · Features: **F06**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-BID-15 · Prorrogação por lance dentro da janela
 
@@ -1443,9 +1444,9 @@ Domínio: **auctions** · Features: **F06**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-BID-16 · Sem prorrogação fora da janela
 
@@ -1462,9 +1463,9 @@ Domínio: **auctions** · Features: **F06**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-BID-17 · Limite total de 10 minutos de prorrogação
 
@@ -1483,9 +1484,9 @@ Domínio: **auctions** · Features: **F06**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-BID-18 · Prorrogação registrada e avisada
 
@@ -1503,9 +1504,9 @@ Domínio: **auctions** · Features: **F06**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-BID-19 · Recusas claras na sala, com o valor mantido
 
@@ -1523,9 +1524,9 @@ Domínio: **auctions** · Features: **F06**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ---
 
@@ -1535,16 +1536,16 @@ Domínio: **realtime** · Features: **F07**
 
 | ID | Título | Prioridade | Regras | UC | Features | Status |
 |---|---|---|---|---|---|---|
-| `US-RT-01` | Sala do lote completa | Must | `BR-TIME-04`, `BR-BID-11` | UC11 | F07 | ⬜ |
-| `US-RT-02` | Tempo real por socket para usuários logados | Must | `BR-PERF-03` | UC21, UC13 | F07 | ⬜ |
-| `US-RT-03` | Consulta periódica para visitantes | Must | `BR-PERF-03`, `BR-PERF-01` | UC11, UC26 | F07 | ⬜ |
-| `US-RT-04` | Indicador de ganhando ou superado | Must | `BR-WALLET-03`, `BR-WALLET-04`, `BR-BID-11` | UC13 | F07 | ⬜ |
-| `US-RT-05` | Notificação de superação e atualização de saldo | Should | `BR-WALLET-04`, `BR-PERF-03` | UC13, UC05 | F02, F07 | ⬜ |
-| `US-RT-06` | Reconexão da sala | Must | `BR-PERF-03`, `BR-TIME-04` | UC21 | F07 | ⬜ |
-| `US-RT-07` | Eventos repetidos ou fora de ordem são ignorados | Should | `BR-PERF-03` | UC21 | F07 | ⬜ |
-| `US-RT-08` | Visitantes não atrasam os lances | Must | `BR-PERF-01`, `BR-PERF-05`, `BR-PERF-06` | UC26 | F07, F10 | ⬜ |
-| `US-RT-09` | Falha na leitura pública não derruba a operação | Must | `BR-PERF-02` | UC26 | F07 | ⬜ |
-| `US-RT-10` | Abertura, encerramento e cancelamento refletidos na sala | Must | `BR-LOT-05`, `BR-SETTLE-01` | UC10, UC15, UC21 | F07, F08 | ⬜ |
+| `US-RT-01` | Sala do lote completa | Must | `BR-TIME-04`, `BR-BID-11` | UC11 | F07 | ✅ |
+| `US-RT-02` | Tempo real por socket para usuários logados | Must | `BR-PERF-03` | UC21, UC13 | F07 | ✅ |
+| `US-RT-03` | Consulta periódica para visitantes | Must | `BR-PERF-03`, `BR-PERF-01` | UC11, UC26 | F07 | ✅ |
+| `US-RT-04` | Indicador de ganhando ou superado | Must | `BR-WALLET-03`, `BR-WALLET-04`, `BR-BID-11` | UC13 | F07 | ✅ |
+| `US-RT-05` | Notificação de superação e atualização de saldo | Should | `BR-WALLET-04`, `BR-PERF-03` | UC13, UC05 | F02, F07 | ✅ |
+| `US-RT-06` | Reconexão da sala | Must | `BR-PERF-03`, `BR-TIME-04` | UC21 | F07 | ✅ |
+| `US-RT-07` | Eventos repetidos ou fora de ordem são ignorados | Should | `BR-PERF-03` | UC21 | F07 | ✅ |
+| `US-RT-08` | Visitantes não atrasam os lances | Must | `BR-PERF-01`, `BR-PERF-05`, `BR-PERF-06` | UC26 | F07, F10 | ✅ |
+| `US-RT-09` | Falha na leitura pública não derruba a operação | Must | `BR-PERF-02` | UC26 | F07 | ✅ |
+| `US-RT-10` | Abertura, encerramento e cancelamento refletidos na sala | Must | `BR-LOT-05`, `BR-SETTLE-01` | UC10, UC15, UC21 | F07, F08 | ✅ |
 
 ### US-RT-01 · Sala do lote completa
 
@@ -1562,9 +1563,9 @@ Domínio: **realtime** · Features: **F07**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-RT-02 · Tempo real por socket para usuários logados
 
@@ -1583,9 +1584,9 @@ Domínio: **realtime** · Features: **F07**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-RT-03 · Consulta periódica para visitantes
 
@@ -1604,9 +1605,9 @@ Domínio: **realtime** · Features: **F07**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-RT-04 · Indicador de ganhando ou superado
 
@@ -1625,9 +1626,9 @@ Domínio: **realtime** · Features: **F07**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-RT-05 · Notificação de superação e atualização de saldo
 
@@ -1645,9 +1646,9 @@ Domínio: **realtime** · Features: **F07**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-RT-06 · Reconexão da sala
 
@@ -1665,9 +1666,9 @@ Domínio: **realtime** · Features: **F07**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-RT-07 · Eventos repetidos ou fora de ordem são ignorados
 
@@ -1685,9 +1686,9 @@ Domínio: **realtime** · Features: **F07**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-RT-08 · Visitantes não atrasam os lances
 
@@ -1706,9 +1707,9 @@ Domínio: **realtime** · Features: **F07**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-RT-09 · Falha na leitura pública não derruba a operação
 
@@ -1726,9 +1727,9 @@ Domínio: **realtime** · Features: **F07**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-RT-10 · Abertura, encerramento e cancelamento refletidos na sala
 
@@ -1747,9 +1748,9 @@ Domínio: **realtime** · Features: **F07**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ---
 
@@ -1759,18 +1760,18 @@ Domínio: **auctions, payments** · Features: **F08, F09**
 
 | ID | Título | Prioridade | Regras | UC | Features | Status |
 |---|---|---|---|---|---|---|
-| `US-SET-01` | Encerramento automático no fim vigente | Must | `BR-TIME-05`, `BR-SETTLE-03` | UC15 | F08 | ⬜ |
-| `US-SET-02` | Liquidação do arremate | Must | `BR-SETTLE-01`, `BR-SETTLE-04`, `BR-SETTLE-05` | UC15 | F08 | ⬜ |
-| `US-SET-03` | Lote sem lances fecha sem vencedor | Must | `BR-SETTLE-02` | UC15 | F08 | ⬜ |
-| `US-SET-04` | Liquidação única e completa | Must | `BR-SETTLE-03` | UC15 | F08 | ⬜ |
-| `US-SET-05` | Lote prorrogado encerra no fim vigente | Must | `BR-TIME-01`, `BR-SETTLE-01` | UC15, UC14 | F08 | ⬜ |
-| `US-SET-06` | Comprovante do arremate | Must | `BR-SETTLE-06` | UC17, UC15 | F08, F09 | ⬜ |
-| `US-SET-07` | Comprovante público e compartilhável | Must | `BR-SETTLE-06`, `BR-PRIV-01`, `BR-AUD-01` | UC17 | F09 | ⬜ |
-| `US-SET-08` | Comprovante inexistente | Must | `BR-SETTLE-06` | UC17 | F09 | ⬜ |
-| `US-SET-09` | Comprovante com a API externa fora | Must | `BR-EXT-02`, `BR-AUD-08` | UC17, UC20 | F09 | ⬜ |
-| `US-SET-10` | Meus arremates: participando e histórico | Must | `BR-BID-11`, `BR-SETTLE-06` | UC16 | F09 | ⬜ |
-| `US-SET-11` | Resultado do lote encerrado na sala | Should | `BR-SETTLE-01`, `BR-SETTLE-02`, `BR-SETTLE-06` | UC15, UC16 | F08, F09 | ⬜ |
-| `US-SET-12` | Resultado por lote e total recebido pelo leiloeiro | Must | `BR-SETTLE-07`, `BR-WALLET-08`, `BR-SETTLE-05` | UC09 | F04, F08 | ⬜ |
+| `US-SET-01` | Encerramento automático no fim vigente | Must | `BR-TIME-05`, `BR-SETTLE-03` | UC15 | F08 | ✅ |
+| `US-SET-02` | Liquidação do arremate | Must | `BR-SETTLE-01`, `BR-SETTLE-04`, `BR-SETTLE-05` | UC15 | F08 | ✅ |
+| `US-SET-03` | Lote sem lances fecha sem vencedor | Must | `BR-SETTLE-02` | UC15 | F08 | ✅ |
+| `US-SET-04` | Liquidação única e completa | Must | `BR-SETTLE-03` | UC15 | F08 | ✅ |
+| `US-SET-05` | Lote prorrogado encerra no fim vigente | Must | `BR-TIME-01`, `BR-SETTLE-01` | UC15, UC14 | F08 | ✅ |
+| `US-SET-06` | Comprovante do arremate | Must | `BR-SETTLE-06` | UC17, UC15 | F08, F09 | ✅ |
+| `US-SET-07` | Comprovante público e compartilhável | Must | `BR-SETTLE-06`, `BR-PRIV-01`, `BR-AUD-01` | UC17 | F09 | ✅ |
+| `US-SET-08` | Comprovante inexistente | Must | `BR-SETTLE-06` | UC17 | F09 | ✅ |
+| `US-SET-09` | Comprovante com a API externa fora | Must | `BR-EXT-02`, `BR-AUD-08` | UC17, UC20 | F09 | ✅ |
+| `US-SET-10` | Meus arremates: participando e histórico | Must | `BR-BID-11`, `BR-SETTLE-06` | UC16 | F09 | ✅ |
+| `US-SET-11` | Resultado do lote encerrado na sala | Should | `BR-SETTLE-01`, `BR-SETTLE-02`, `BR-SETTLE-06` | UC15, UC16 | F08, F09 | ✅ |
+| `US-SET-12` | Resultado por lote e total recebido pelo leiloeiro | Must | `BR-SETTLE-07`, `BR-WALLET-08`, `BR-SETTLE-05` | UC09 | F04, F08 | ✅ |
 
 ### US-SET-01 · Encerramento automático no fim vigente
 
@@ -1789,9 +1790,9 @@ Domínio: **auctions, payments** · Features: **F08, F09**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-SET-02 · Liquidação do arremate
 
@@ -1810,9 +1811,9 @@ Domínio: **auctions, payments** · Features: **F08, F09**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-SET-03 · Lote sem lances fecha sem vencedor
 
@@ -1830,9 +1831,9 @@ Domínio: **auctions, payments** · Features: **F08, F09**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-SET-04 · Liquidação única e completa
 
@@ -1851,9 +1852,9 @@ Domínio: **auctions, payments** · Features: **F08, F09**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-SET-05 · Lote prorrogado encerra no fim vigente
 
@@ -1871,9 +1872,9 @@ Domínio: **auctions, payments** · Features: **F08, F09**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-SET-06 · Comprovante do arremate
 
@@ -1891,9 +1892,9 @@ Domínio: **auctions, payments** · Features: **F08, F09**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-SET-07 · Comprovante público e compartilhável
 
@@ -1912,9 +1913,9 @@ Domínio: **auctions, payments** · Features: **F08, F09**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-SET-08 · Comprovante inexistente
 
@@ -1931,9 +1932,9 @@ Domínio: **auctions, payments** · Features: **F08, F09**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-SET-09 · Comprovante com a API externa fora
 
@@ -1951,9 +1952,9 @@ Domínio: **auctions, payments** · Features: **F08, F09**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-SET-10 · Meus arremates: participando e histórico
 
@@ -1972,9 +1973,9 @@ Domínio: **auctions, payments** · Features: **F08, F09**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-SET-11 · Resultado do lote encerrado na sala
 
@@ -1993,9 +1994,9 @@ Domínio: **auctions, payments** · Features: **F08, F09**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-SET-12 · Resultado por lote e total recebido pelo leiloeiro
 
@@ -2013,9 +2014,9 @@ Domínio: **auctions, payments** · Features: **F08, F09**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ---
 
@@ -2025,22 +2026,22 @@ Domínio: **audit** · Features: **F10**
 
 | ID | Título | Prioridade | Regras | UC | Features | Status |
 |---|---|---|---|---|---|---|
-| `US-AUD-01` | Auditoria pública sem login | Must | `BR-AUD-01` | UC18 | F10 | ⬜ |
-| `US-AUD-02` | Selo recalculado a cada acesso | Must | `BR-AUD-02` | UC18 | F10 | ⬜ |
-| `US-AUD-03` | Cadeia de hashes com HMAC | Must | `BR-AUD-06`, `BR-AUD-03` | UC18 | F10 | ⬜ |
-| `US-AUD-04` | Detectar alteração de valor, autor ou horário | Must | `BR-AUD-03` | UC18 | F10 | ⬜ |
-| `US-AUD-05` | Detectar remoção do meio, inserção e reordenação | Must | `BR-AUD-03` | UC18 | F10 | ⬜ |
-| `US-AUD-06` | Detectar remoção dos últimos lances | Must | `BR-AUD-04` | UC18 | F10 | ⬜ |
-| `US-AUD-07` | Indicar o ponto da quebra | Must | `BR-AUD-05` | UC18 | F10 | ⬜ |
-| `US-AUD-08` | Prorrogações, cancelamento e fechamento no histórico auditado | Must | `BR-AUD-07`, `BR-TIME-03` | UC18, UC14 | F10 | ⬜ |
-| `US-AUD-09` | Auditoria independente da API externa | Must | `BR-AUD-08`, `BR-EXT-02` | UC18, UC20 | F10 | ⬜ |
-| `US-AUD-10` | Passo a passo para adulterar no README | Must | `BR-AUD-06` | UC18, UC22 | F10, F11 | ⬜ |
-| `US-AUD-11` | Auditoria de lote ao vivo | Should | `BR-AUD-01`, `BR-AUD-02` | UC18 | F10 | ⬜ |
-| `US-AUD-12` | Impressão digital do histórico no comprovante | Must | `BR-AUD-04`, `BR-SETTLE-06` | UC17, UC18 | F09, F10 | ⬜ |
-| `US-AUD-13` | Privacidade: nenhum dado pessoal em auditoria e comprovante | Must | `BR-PRIV-01` | UC19, UC17, UC18 | F09, F10 | ⬜ |
-| `US-AUD-14` | Pseudônimo estável no lote e diferente entre lotes | Must | `BR-PRIV-02` | UC19 | F10, F07 | ⬜ |
-| `US-AUD-15` | "Você" nos meus lances na sala | Must | `BR-PRIV-03` | UC19, UC13 | F07 | ⬜ |
-| `US-AUD-16` | Leiloeiro identificado pelo nome de exibição | Should | `BR-PRIV-04` | UC19, UC17 | F09, F07 | ⬜ |
+| `US-AUD-01` | Auditoria pública sem login | Must | `BR-AUD-01` | UC18 | F10 | ✅ |
+| `US-AUD-02` | Selo recalculado a cada acesso | Must | `BR-AUD-02` | UC18 | F10 | ✅ |
+| `US-AUD-03` | Cadeia de hashes com HMAC | Must | `BR-AUD-06`, `BR-AUD-03` | UC18 | F10 | ✅ |
+| `US-AUD-04` | Detectar alteração de valor, autor ou horário | Must | `BR-AUD-03` | UC18 | F10 | ✅ |
+| `US-AUD-05` | Detectar remoção do meio, inserção e reordenação | Must | `BR-AUD-03` | UC18 | F10 | ✅ |
+| `US-AUD-06` | Detectar remoção dos últimos lances | Must | `BR-AUD-04` | UC18 | F10 | ✅ |
+| `US-AUD-07` | Indicar o ponto da quebra | Must | `BR-AUD-05` | UC18 | F10 | ✅ |
+| `US-AUD-08` | Prorrogações, cancelamento e fechamento no histórico auditado | Must | `BR-AUD-07`, `BR-TIME-03` | UC18, UC14 | F10 | ✅ |
+| `US-AUD-09` | Auditoria independente da API externa | Must | `BR-AUD-08`, `BR-EXT-02` | UC18, UC20 | F10 | ✅ |
+| `US-AUD-10` | Passo a passo para adulterar no README | Must | `BR-AUD-06` | UC18, UC22 | F10, F11 | ✅ |
+| `US-AUD-11` | Auditoria de lote ao vivo | Should | `BR-AUD-01`, `BR-AUD-02` | UC18 | F10 | ✅ |
+| `US-AUD-12` | Impressão digital do histórico no comprovante | Must | `BR-AUD-04`, `BR-SETTLE-06` | UC17, UC18 | F09, F10 | ✅ |
+| `US-AUD-13` | Privacidade: nenhum dado pessoal em auditoria e comprovante | Must | `BR-PRIV-01` | UC19, UC17, UC18 | F09, F10 | ✅ |
+| `US-AUD-14` | Pseudônimo estável no lote e diferente entre lotes | Must | `BR-PRIV-02` | UC19 | F10, F07 | ✅ |
+| `US-AUD-15` | "Você" nos meus lances na sala | Must | `BR-PRIV-03` | UC19, UC13 | F07 | ✅ |
+| `US-AUD-16` | Leiloeiro identificado pelo nome de exibição | Should | `BR-PRIV-04` | UC19, UC17 | F09, F07 | ✅ |
 
 ### US-AUD-01 · Auditoria pública sem login
 
@@ -2058,9 +2059,9 @@ Domínio: **audit** · Features: **F10**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-AUD-02 · Selo recalculado a cada acesso
 
@@ -2079,9 +2080,9 @@ Domínio: **audit** · Features: **F10**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-AUD-03 · Cadeia de hashes com HMAC
 
@@ -2099,9 +2100,9 @@ Domínio: **audit** · Features: **F10**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-AUD-04 · Detectar alteração de valor, autor ou horário
 
@@ -2120,9 +2121,9 @@ Domínio: **audit** · Features: **F10**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-AUD-05 · Detectar remoção do meio, inserção e reordenação
 
@@ -2141,9 +2142,9 @@ Domínio: **audit** · Features: **F10**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-AUD-06 · Detectar remoção dos últimos lances
 
@@ -2161,9 +2162,9 @@ Domínio: **audit** · Features: **F10**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-AUD-07 · Indicar o ponto da quebra
 
@@ -2181,9 +2182,9 @@ Domínio: **audit** · Features: **F10**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-AUD-08 · Prorrogações, cancelamento e fechamento no histórico auditado
 
@@ -2202,9 +2203,9 @@ Domínio: **audit** · Features: **F10**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-AUD-09 · Auditoria independente da API externa
 
@@ -2221,9 +2222,9 @@ Domínio: **audit** · Features: **F10**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-AUD-10 · Passo a passo para adulterar no README
 
@@ -2241,9 +2242,9 @@ Domínio: **audit** · Features: **F10**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-AUD-11 · Auditoria de lote ao vivo
 
@@ -2261,9 +2262,9 @@ Domínio: **audit** · Features: **F10**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-AUD-12 · Impressão digital do histórico no comprovante
 
@@ -2281,9 +2282,9 @@ Domínio: **audit** · Features: **F10**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-AUD-13 · Privacidade: nenhum dado pessoal em auditoria e comprovante
 
@@ -2301,9 +2302,9 @@ Domínio: **audit** · Features: **F10**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-AUD-14 · Pseudônimo estável no lote e diferente entre lotes
 
@@ -2321,9 +2322,9 @@ Domínio: **audit** · Features: **F10**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-AUD-15 · "Você" nos meus lances na sala
 
@@ -2341,9 +2342,9 @@ Domínio: **audit** · Features: **F10**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-AUD-16 · Leiloeiro identificado pelo nome de exibição
 
@@ -2360,9 +2361,9 @@ Domínio: **audit** · Features: **F10**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ---
 
@@ -2372,15 +2373,15 @@ Domínio: **security** · Features: **F13**
 
 | ID | Título | Prioridade | Regras | UC | Features | Status |
 |---|---|---|---|---|---|---|
-| `US-SEC-01` | Verificação invisível em todas as rotas | Must | `BR-SEC-01`, `BR-SEC-02` | UC27 | F13 | ⬜ |
-| `US-SEC-02` | Validação sempre no servidor | Must | `BR-SEC-03` | UC27 | F13 | ⬜ |
-| `US-SEC-03` | Token novo e de uso único em toda escrita | Must | `BR-SEC-04` | UC27 | F13 | ⬜ |
-| `US-SEC-04` | Passe de leitura para GET e socket | Must | `BR-SEC-05` | UC27 | F13 | ⬜ |
-| `US-SEC-05` | Falha da verificação com mensagem simples | Must | `BR-SEC-06`, `BR-SEC-09` | UC27 | F13 | ⬜ |
-| `US-SEC-06` | Renovação automática, inclusive com a sala aberta | Must | `BR-SEC-04`, `BR-SEC-05` | UC27 | F13, F07 | ⬜ |
-| `US-SEC-07` | Falha fechada se o Cloudflare estiver indisponível | Must | `BR-SEC-07` | UC27 | F13 | ⬜ |
-| `US-SEC-08` | Chaves por ambiente e chaves de teste | Must | `BR-SEC-08` | UC27 | F13, F12 | ⬜ |
-| `US-SEC-09` | Mensagens de erro genéricas | Should | `BR-SEC-09` | UC27, UC02 | F13, F01 | ⬜ |
+| `US-SEC-01` | Verificação invisível em todas as rotas | Must | `BR-SEC-01`, `BR-SEC-02` | UC27 | F13 | ✅ |
+| `US-SEC-02` | Validação sempre no servidor | Must | `BR-SEC-03` | UC27 | F13 | ✅ |
+| `US-SEC-03` | Token novo e de uso único em toda escrita | Must | `BR-SEC-04` | UC27 | F13 | ✅ |
+| `US-SEC-04` | Passe de leitura para GET e socket | Must | `BR-SEC-05` | UC27 | F13 | ✅ |
+| `US-SEC-05` | Falha da verificação com mensagem simples | Must | `BR-SEC-06`, `BR-SEC-09` | UC27 | F13 | ✅ |
+| `US-SEC-06` | Renovação automática, inclusive com a sala aberta | Must | `BR-SEC-04`, `BR-SEC-05` | UC27 | F13, F07 | ✅ |
+| `US-SEC-07` | Falha fechada se o Cloudflare estiver indisponível | Must | `BR-SEC-07` | UC27 | F13 | 🟡 |
+| `US-SEC-08` | Chaves por ambiente e chaves de teste | Must | `BR-SEC-08` | UC27 | F13, F12 | ✅ |
+| `US-SEC-09` | Mensagens de erro genéricas | Should | `BR-SEC-09` | UC27, UC02 | F13, F01 | ✅ |
 
 ### US-SEC-01 · Verificação invisível em todas as rotas
 
@@ -2398,9 +2399,9 @@ Domínio: **security** · Features: **F13**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-SEC-02 · Validação sempre no servidor
 
@@ -2418,9 +2419,9 @@ Domínio: **security** · Features: **F13**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-SEC-03 · Token novo e de uso único em toda escrita
 
@@ -2438,9 +2439,9 @@ Domínio: **security** · Features: **F13**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-SEC-04 · Passe de leitura para GET e socket
 
@@ -2459,9 +2460,9 @@ Domínio: **security** · Features: **F13**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-SEC-05 · Falha da verificação com mensagem simples
 
@@ -2480,9 +2481,9 @@ Domínio: **security** · Features: **F13**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-SEC-06 · Renovação automática, inclusive com a sala aberta
 
@@ -2500,9 +2501,9 @@ Domínio: **security** · Features: **F13**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-SEC-07 · Falha fechada se o Cloudflare estiver indisponível
 
@@ -2520,8 +2521,8 @@ Domínio: **security** · Features: **F13**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
+- [x] Implementado
+- [x] Testado (automatizado)
 - [ ] Validado
 
 ### US-SEC-08 · Chaves por ambiente e chaves de teste
@@ -2540,9 +2541,9 @@ Domínio: **security** · Features: **F13**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-SEC-09 · Mensagens de erro genéricas
 
@@ -2560,9 +2561,9 @@ Domínio: **security** · Features: **F13**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ---
 
@@ -2572,12 +2573,12 @@ Domínio: **web (shared)** · Features: **F00**
 
 | ID | Título | Prioridade | Regras | UC | Features | Status |
 |---|---|---|---|---|---|---|
-| `US-I18N-01` | Alternar idioma entre en e pt-BR | Must | — | — | F00 | ⬜ |
-| `US-I18N-02` | Paridade de chaves entre idiomas | Must | `BR-QA-02` | — | F12 | ⬜ |
-| `US-I18N-03` | Erros traduzidos pelo código | Must | `BR-BID-06`, `BR-SEC-06` | UC12 | F06, F00 | ⬜ |
-| `US-I18N-04` | Formatação de moeda e data por idioma | Must | — | UC07 | F00 | ⬜ |
-| `US-I18N-05` | Estados, atributos do item e pseudônimo traduzidos | Should | `BR-PRIV-02` | UC19 | F00 | ⬜ |
-| `US-I18N-06` | API e código sempre em inglês | Should | — | — | F00 | ⬜ |
+| `US-I18N-01` | Alternar idioma entre en e pt-BR | Must | — | — | F00 | ✅ |
+| `US-I18N-02` | Paridade de chaves entre idiomas | Must | `BR-QA-02` | — | F12 | ✅ |
+| `US-I18N-03` | Erros traduzidos pelo código | Must | `BR-BID-06`, `BR-SEC-06` | UC12 | F06, F00 | ✅ |
+| `US-I18N-04` | Formatação de moeda e data por idioma | Must | — | UC07 | F00 | ✅ |
+| `US-I18N-05` | Estados, atributos do item e pseudônimo traduzidos | Should | `BR-PRIV-02` | UC19 | F00 | ✅ |
+| `US-I18N-06` | API e código sempre em inglês | Should | — | — | F00 | ✅ |
 
 ### US-I18N-01 · Alternar idioma entre en e pt-BR
 
@@ -2596,9 +2597,9 @@ Domínio: **web (shared)** · Features: **F00**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-I18N-02 · Paridade de chaves entre idiomas
 
@@ -2616,9 +2617,9 @@ Domínio: **web (shared)** · Features: **F00**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-I18N-03 · Erros traduzidos pelo código
 
@@ -2636,9 +2637,9 @@ Domínio: **web (shared)** · Features: **F00**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-I18N-04 · Formatação de moeda e data por idioma
 
@@ -2656,9 +2657,9 @@ Domínio: **web (shared)** · Features: **F00**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-I18N-05 · Estados, atributos do item e pseudônimo traduzidos
 
@@ -2677,9 +2678,9 @@ Domínio: **web (shared)** · Features: **F00**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-I18N-06 · API e código sempre em inglês
 
@@ -2697,9 +2698,9 @@ Domínio: **web (shared)** · Features: **F00**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ---
 
@@ -2709,25 +2710,25 @@ Domínio: **testing** · Features: **F11, F12**
 
 | ID | Título | Prioridade | Regras | UC | Features | Status |
 |---|---|---|---|---|---|---|
-| `US-QA-01` | Toda regra de negócio tem teste automatizado | Must | `BR-QA-01` | — | F12 | ⬜ |
-| `US-QA-02` | Testes unitários de back e front | Must | `BR-QA-02`, `BR-QA-03` | — | F12 | ⬜ |
-| `US-QA-03` | E2E cobrindo todos os casos de uso | Must | `BR-QA-04`, `BR-QA-05` | UC01, UC27 | F12 | ⬜ |
-| `US-QA-04` | Relógio controlável nos testes | Must | `BR-QA-06` | UC14, UC15 | F12 | ⬜ |
-| `US-QA-05` | API externa substituível por respostas controladas | Must | `BR-QA-07` | UC06, UC20 | F12, F03 | ⬜ |
-| `US-QA-06` | Testes independentes e paralelizáveis | Must | `BR-QA-08` | — | F12 | ⬜ |
-| `US-QA-07` | Tempo real e concorrência com vários usuários | Must | `BR-QA-09` | UC12, UC21, UC26 | F12 | ⬜ |
-| `US-QA-08` | Adulteração testada pelo banco | Must | `BR-QA-10` | UC18 | F12, F10 | ⬜ |
-| `US-QA-09` | Um comando para todos os testes e relatório de falhas | Must | `BR-QA-11` | — | F12 | ⬜ |
-| `US-QA-10` | Turnstile com chaves de teste no E2E | Must | `BR-QA-12`, `BR-SEC-08` | UC27 | F12, F13 | ⬜ |
-| `US-QA-11` | Seed de demonstração e comando de reset | Must | — | UC22 | F11 | ⬜ |
-| `US-QA-12` | Primeiro acesso do avaliador | Must | — | UC22 | F11 | ⬜ |
+| `US-QA-01` | Toda regra de negócio tem teste automatizado | Must | `BR-QA-01` | — | F12 | 🟡 |
+| `US-QA-02` | Testes unitários de back e front | Must | `BR-QA-02`, `BR-QA-03` | — | F12 | ✅ |
+| `US-QA-03` | E2E cobrindo todos os casos de uso | Must | `BR-QA-04`, `BR-QA-05` | UC01, UC27 | F12 | ✅ |
+| `US-QA-04` | Relógio controlável nos testes | Must | `BR-QA-06` | UC14, UC15 | F12 | ✅ |
+| `US-QA-05` | API externa substituível por respostas controladas | Must | `BR-QA-07` | UC06, UC20 | F12, F03 | ✅ |
+| `US-QA-06` | Testes independentes e paralelizáveis | Must | `BR-QA-08` | — | F12 | ✅ |
+| `US-QA-07` | Tempo real e concorrência com vários usuários | Must | `BR-QA-09` | UC12, UC21, UC26 | F12 | ✅ |
+| `US-QA-08` | Adulteração testada pelo banco | Must | `BR-QA-10` | UC18 | F12, F10 | ✅ |
+| `US-QA-09` | Um comando para todos os testes e relatório de falhas | Must | `BR-QA-11` | — | F12 | ✅ |
+| `US-QA-10` | Turnstile com chaves de teste no E2E | Must | `BR-QA-12`, `BR-SEC-08` | UC27 | F12, F13 | 🟡 |
+| `US-QA-11` | Seed de demonstração e comando de reset | Must | — | UC22 | F11 | ✅ |
+| `US-QA-12` | Primeiro acesso do avaliador | Must | — | UC22 | F11 | ✅ |
 | `US-QA-13` | Deploy público | Must | — | UC22 | F11 | ⬜ |
-| `US-QA-14` | README completo | Must | `BR-AUD-06`, `BR-SEC-08` | UC22 | F11 | ⬜ |
-| `US-QA-15` | Declaração de uso de IA | Should | — | — | F11 | ⬜ |
-| `US-QA-16` | Vídeos de demonstração | Should | — | UC12, UC14, UC18 | F11, F12 | ⬜ |
-| `US-QA-17` | Docker Compose (opcional O3) | Could | — | UC22 | F11 | ⬜ |
-| `US-QA-18` | Tema claro e escuro (opcional O5) | Could | — | UC25 | F05, F07 | ⬜ |
-| `US-QA-19` | Contrato compartilhado entre front e back | Must | `BR-QA-01` | — | F00 | ⬜ |
+| `US-QA-14` | README completo | Must | `BR-AUD-06`, `BR-SEC-08` | UC22 | F11 | 🟡 |
+| `US-QA-15` | Declaração de uso de IA | Should | — | — | F11 | 🟡 |
+| `US-QA-16` | Vídeos de demonstração | Should | — | UC12, UC14, UC18 | F11, F12 | 🟡 |
+| `US-QA-17` | Docker Compose (opcional O3) | Could | — | UC22 | F11 | 🟡 |
+| `US-QA-18` | Tema claro e escuro (opcional O5) | Could | — | UC25 | F05, F07 | ✅ |
+| `US-QA-19` | Contrato compartilhado entre front e back | Must | `BR-QA-01` | — | F00 | ✅ |
 
 ### US-QA-01 · Toda regra de negócio tem teste automatizado
 
@@ -2745,8 +2746,8 @@ Domínio: **testing** · Features: **F11, F12**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
+- [x] Implementado
+- [x] Testado (automatizado)
 - [ ] Validado
 
 ### US-QA-02 · Testes unitários de back e front
@@ -2765,9 +2766,9 @@ Domínio: **testing** · Features: **F11, F12**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-QA-03 · E2E cobrindo todos os casos de uso
 
@@ -2785,9 +2786,9 @@ Domínio: **testing** · Features: **F11, F12**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-QA-04 · Relógio controlável nos testes
 
@@ -2805,9 +2806,9 @@ Domínio: **testing** · Features: **F11, F12**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-QA-05 · API externa substituível por respostas controladas
 
@@ -2825,9 +2826,9 @@ Domínio: **testing** · Features: **F11, F12**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-QA-06 · Testes independentes e paralelizáveis
 
@@ -2844,9 +2845,9 @@ Domínio: **testing** · Features: **F11, F12**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-QA-07 · Tempo real e concorrência com vários usuários
 
@@ -2864,9 +2865,9 @@ Domínio: **testing** · Features: **F11, F12**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-QA-08 · Adulteração testada pelo banco
 
@@ -2883,9 +2884,9 @@ Domínio: **testing** · Features: **F11, F12**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-QA-09 · Um comando para todos os testes e relatório de falhas
 
@@ -2903,9 +2904,9 @@ Domínio: **testing** · Features: **F11, F12**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-QA-10 · Turnstile com chaves de teste no E2E
 
@@ -2922,8 +2923,8 @@ Domínio: **testing** · Features: **F11, F12**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
+- [x] Implementado
+- [x] Testado (automatizado)
 - [ ] Validado
 
 ### US-QA-11 · Seed de demonstração e comando de reset
@@ -2943,9 +2944,9 @@ Domínio: **testing** · Features: **F11, F12**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-QA-12 · Primeiro acesso do avaliador
 
@@ -2963,9 +2964,9 @@ Domínio: **testing** · Features: **F11, F12**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-QA-13 · Deploy público
 
@@ -3003,8 +3004,8 @@ Domínio: **testing** · Features: **F11, F12**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
+- [x] Implementado
+- [x] Testado (automatizado)
 - [ ] Validado
 
 ### US-QA-15 · Declaração de uso de IA
@@ -3022,7 +3023,7 @@ Domínio: **testing** · Features: **F11, F12**
 
 **Status**
 
-- [ ] Implementado
+- [x] Implementado
 - [ ] Testado (automatizado)
 - [ ] Validado
 
@@ -3061,7 +3062,7 @@ Domínio: **testing** · Features: **F11, F12**
 
 **Status**
 
-- [ ] Implementado
+- [x] Implementado
 - [ ] Testado (automatizado)
 - [ ] Validado
 
@@ -3081,9 +3082,9 @@ Domínio: **testing** · Features: **F11, F12**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado
 
 ### US-QA-19 · Contrato compartilhado entre front e back
 
@@ -3101,6 +3102,6 @@ Domínio: **testing** · Features: **F11, F12**
 
 **Status**
 
-- [ ] Implementado
-- [ ] Testado (automatizado)
-- [ ] Validado
+- [x] Implementado
+- [x] Testado (automatizado)
+- [x] Validado

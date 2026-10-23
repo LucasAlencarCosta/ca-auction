@@ -7,6 +7,8 @@ const shared = fileURLToPath(new URL('../../packages/shared/src/index.ts', impor
 const apiTarget = process.env.VITE_API_TARGET ?? 'http://localhost:3001';
 const port = Number(process.env.WEB_PORT ?? 5173);
 
+// BR-QA-02: web unit tests run with Vitest + Testing Library (`npm test -w @leiloes/web`).
+// BR-QA-11: the root `npm test` runs api (Jest), web (Vitest) and e2e (Playwright, trace + screenshot on failure) in sequence.
 export default defineConfig({
   plugins: [react()],
   resolve: {

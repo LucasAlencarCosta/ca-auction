@@ -2,11 +2,14 @@ import type { Locator, Page } from '@playwright/test';
 
 /**
  * Test-id convention (CLAUDE.md section 4): `data-testid="<domain>-<element>"`, kebab-case.
- * Domains: auth | payments | catalog | auctions | audit | security | layout | ui.
+ * Domains passed to tid()/byTid(): auth | payments | catalog | auctions | audit | security | layout (the shared header/footer).
+ * Some real ids do not follow `<domain>-<element>` and are registered as plain constants in TID, never built with tid():
+ * `page-*` (one per route), `toast`, `language-switcher*`, `stage-fallback`, `pagination`, `countdown-announcer`, `error-boundary*`.
+ * There are no `ui-*` ids.
  * Examples: `auctions-bid-input`, `auctions-bid-submit`, `payments-balance-available`, `audit-status`.
  * Prefer these over text or roles (text is translated). Use role/text only when i18n-stable.
  */
-export type Domain = 'auth' | 'payments' | 'catalog' | 'auctions' | 'audit' | 'security' | 'layout' | 'ui';
+export type Domain = 'auth' | 'payments' | 'catalog' | 'auctions' | 'audit' | 'security' | 'layout';
 
 /** Builds a test id: tid('auctions', 'bid-input') -> 'auctions-bid-input'. */
 export const tid = (domain: Domain, element: string) => `${domain}-${element}`;

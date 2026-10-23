@@ -5,7 +5,7 @@ import { AppError } from '../../../shared/app-error';
 import { REQUIRE_LOGIN, REQUIRE_PERMISSION } from '../../../shared/auth.decorators';
 import { AuthService } from '../application/auth.service';
 
-/** Global guard: attaches req.user (when a session exists) and enforces @RequirePermission/@RequireLogin (BR-RBAC-01/06/07). */
+/** Global guard (BR-RBAC-03: permissions come from the database on every request): attaches req.user (when a session exists) and enforces @RequirePermission/@RequireLogin (BR-RBAC-01/06/07). */
 @Injectable()
 export class AuthGuard implements CanActivate {
   constructor(private reflector: Reflector, private auth: AuthService) {}

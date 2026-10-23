@@ -77,10 +77,10 @@ Mechanics:
 |---|---|
 | Visitor | `401 AUTH_REQUIRED` (the web sends the person to login and back to the lot with the amount preserved) |
 | Role holding `bid.place` | proceeds |
-| Role named `auctioneer` without `bid.place` | `403 BID_AUCTIONEER_NOT_ALLOWED` |
+| Any role holding `lot.create` but not `bid.place` (the default `auctioneer`, or a custom role) | `403 BID_AUCTIONEER_NOT_ALLOWED` |
 | Any other role without `bid.place` | `403 FORBIDDEN { permission: 'bid.place' }` |
 
-The `auctioneer` comparison is the only place where a role name is read; it only selects a friendlier error code, never grants access (deviation D3 in [architecture.md](architecture.md)).
+The friendlier error code is chosen by permission (`lot.create` without `bid.place`), so no role name is read anywhere in the code (deviation D3 in [architecture.md](architecture.md) is resolved).
 
 ## 3. How to add a permission
 
@@ -191,7 +191,9 @@ UPDATE "Role" SET "publicSignup" = true WHERE name = 'moderator';
 
 | What | Where |
 |---|---|
-| Sign-up gives the right permissions; unknown role refused (the `publicSignup = false` branch has no dedicated test yet); `/auth/roles` | `auth/__tests__/auth.spec.ts` |
+| Sign-up gives the right permissions; unknown role refused; `/auth/roles` | `auth/__tests__/auth.spec.ts` |
+| A role + permissions created purely as DB rows get the permissions on `/auth/me` and guard enforcement (`FORBIDDEN` with `data.permission`); a grant to an existing role applies on the next request; a new permission row shows up; `publicSignup = false` is hidden and rejected at sign-up, `true` opens it; no admin / role-management / password-recovery route exists | `auth/__tests__/auth.spec.ts` (BR-RBAC-03/04/08, BR-USER-04) |
+| A custom role with `lot.create` and without `bid.place` gets `BID_AUCTIONEER_NOT_ALLOWED` (by permission, not by role name) | `auctions/__tests__/bidding.spec.ts` |
 | `FORBIDDEN` with `data.permission` on catalog | `catalog/__tests__/catalog.spec.ts` |
 | Wallet routes: visitor 401, auctioneer 403 | `payments/__tests__/payments.spec.ts` |
 | Create/cancel lot: bidder 403 `FORBIDDEN`, visitor 401 | `auctions/__tests__/lots-create.spec.ts`, `lots-cancel.spec.ts` |

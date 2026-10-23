@@ -16,7 +16,7 @@ export const SOCKET_ERROR_EVENT = 'error';
 const toApiError = (code: ErrorCode, data?: Record<string, unknown>): ApiError => ({ code, message: ERRORS[code].message, ...(data ? { data } : {}) });
 
 /**
- * Socket.IO gateway (default path /socket.io, same origin so cookies travel). Signed-in users only (BR-PERF-03):
+ * Socket.IO gateway (default path /socket.io, same origin so cookies travel). Signed-in users only (BR-PERF-03). BR-PERF-01: visitors never open a socket, so their load cannot slow bidding:
  * the handshake needs a valid `session` cookie and, when Turnstile is enforced, a valid read pass (BR-SEC-05).
  * A refused handshake never becomes a connection: the client gets `connect_error` whose `data` is an ApiError body
  * (AUTH_REQUIRED or TURNSTILE_FAILED with data.reason).

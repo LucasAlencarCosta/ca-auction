@@ -1,7 +1,9 @@
-# Whole stack on one command:  cp .env.example .env   (optional, everything has a development default)
-#                              docker compose up --build
+# Whole stack on one command:  create .env with the three secrets (below), then  docker compose up --build
 # App (API + web + sockets): http://localhost:3000   PostgreSQL: internal network only (uncomment `ports` to reach it).
-# The defaults below are for LOCAL use. For a public deploy set real secrets (see docs/engineering/deploy.md).
+# The three secrets (JWT_SECRET, AUDIT_SECRET, PSEUDONYM_SECRET) are REQUIRED: the image runs with NODE_ENV=production and refuses to
+# start with unset or development-default secrets, TEST_MODE=1 or TURNSTILE_ENFORCE=0. Quick start:
+#   printf 'JWT_SECRET=%s\nAUDIT_SECRET=%s\nPSEUDONYM_SECRET=%s\n' $(openssl rand -hex 32) $(openssl rand -hex 32) $(openssl rand -hex 32) > .env
+# Other defaults below are for LOCAL use (see docs/engineering/deploy.md).
 name: casa-aurea-leiloes
 
 services:
@@ -37,13 +39,16 @@ services:
     environment:
       DATABASE_URL: postgresql://${POSTGRES_USER:-leiloes}:${POSTGRES_PASSWORD:-leiloes}@db:5432/${POSTGRES_DB:-leiloes}
       PORT: "3000"
-      JWT_SECRET: ${JWT_SECRET:-dev-jwt-secret-change-me}
-      AUDIT_SECRET: ${AUDIT_SECRET:-dev-audit-secret-change-me}
-      PSEUDONYM_SECRET: ${PSEUDONYM_SECRET:-dev-pseudonym-secret-change-me}
+      # The image runs with NODE_ENV=production, which refuses unset or development-default secrets (assertSafeConfig).
+      # No defaults on purpose: compose stops with the message below when one is missing. Generate with: openssl rand -hex 32
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env (openssl rand -hex 32); production refuses the development default}
+      AUDIT_SECRET: ${AUDIT_SECRET:?Set AUDIT_SECRET in .env (openssl rand -hex 32); permanent, never change it after lots have history}
+      PSEUDONYM_SECRET: ${PSEUDONYM_SECRET:?Set PSEUDONYM_SECRET in .env (openssl rand -hex 32)}
       # Runtime (private) Turnstile secret. Default = Cloudflare test secret that always validates.
       TURNSTILE_SECRET_KEY: ${TURNSTILE_SECRET_KEY:-1x0000000000000000000000000000000AA}
       # The local URL is plain HTTP: Secure cookies would be dropped by the browser. Set 1 behind HTTPS.
       COOKIE_SECURE: ${COOKIE_SECURE:-0}
+      # TEST_MODE=1 is refused in production (the image sets NODE_ENV=production); kept only so the value is explicit.
       TEST_MODE: ${TEST_MODE:-0}
       SETTLEMENT_TICKER: ${SETTLEMENT_TICKER:-1}
       WEB_DIST: /app/apps/web/dist

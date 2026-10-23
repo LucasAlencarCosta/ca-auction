@@ -10,7 +10,7 @@ import { AllExceptionsFilter } from './shared/exception.filter';
 import { ClockService } from './shared/clock.service';
 import { PrismaService } from './shared/prisma.service';
 import { seedScenario } from './seed/scenario';
-import { cfg } from './config';
+import { assertSafeConfig, cfg } from './config';
 
 export async function createApp() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule, { logger: ['error', 'warn', 'log'] });
@@ -48,6 +48,7 @@ export function serveWebApp(app: NestExpressApplication, dir = webDistDir()): bo
 }
 
 async function bootstrap() {
+  assertSafeConfig(); // production safety (G9): refuse TEST_MODE, default secrets and TURNSTILE_ENFORCE=0
   const app = await createApp();
   app.enableShutdownHooks();
   if (serveWebApp(app)) console.log(`Serving the web app from ${webDistDir()}`);

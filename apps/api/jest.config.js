@@ -1,4 +1,8 @@
-/** Jest with SWC (Rust compiler) as the transformer: BR-QA-03. */
+/**
+ * Jest with SWC (Rust compiler) as the transformer: BR-QA-03.
+ * BR-QA-01: every business rule has at least one automated test (enforced by test/traceability.spec.ts; matrix in docs/delivery).
+ * BR-QA-08: each suite runs on its own database cloned from the template (test/app.ts).
+ */
 module.exports = {
   rootDir: '.',
   testEnvironment: 'node',
