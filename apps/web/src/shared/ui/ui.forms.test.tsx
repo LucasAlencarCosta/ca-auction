@@ -36,6 +36,25 @@ describe('FormField + controls', () => {
     expect(screen.getByText('Hint text')).toBeInTheDocument();
   });
 
+  it('exposes the required state on the control (the asterisk is aria-hidden)', () => {
+    renderWithProviders(
+      <>
+        <FormField label="Name" required>
+          <Input />
+        </FormField>
+        <FormField label="Bid" required>
+          <MoneyInput valueCents={null} onChangeCents={() => {}} />
+        </FormField>
+        <FormField label="Nickname">
+          <Input />
+        </FormField>
+      </>,
+    );
+    expect(screen.getByLabelText(/^Name/)).toHaveAttribute('aria-required', 'true');
+    expect(screen.getByLabelText(/^Bid/)).toHaveAttribute('aria-required', 'true');
+    expect(screen.getByLabelText('Nickname')).not.toHaveAttribute('aria-required');
+  });
+
   it('Select and Textarea take the same invalid styling', () => {
     renderWithProviders(
       <>

@@ -271,7 +271,7 @@ Implementation notes:
 | Dialogs | One behavior for `Modal`, `ConfirmDialog` and the mobile drawer: initial focus (`[data-autofocus]` or first focusable), Tab trap, Escape (only the top-most dialog reacts), scroll lock, focus restore to the opener | `useDialogBehavior` |
 | Menus and popups | WAI-ARIA menu button (arrows, Home/End, Escape returns focus to the trigger); outside press and focus-out close | `UserMenu`, `NotificationBell`, `useDismissable` |
 | Tabs | Automatic activation, roving `tabindex`, Left/Right (wrapping), Home/End, optional `aria-controls` | `Tabs` |
-| Forms | `FormField` wires `id`, `aria-invalid`, `aria-describedby` (hint and error) and `role="alert"` on errors; required marker is `aria-hidden` | `FormField` |
+| Forms | `FormField` wires `id`, `aria-invalid`, `aria-describedby` (hint and error) and `role="alert"` on errors; the required marker is `aria-hidden` and the control gets `aria-required` | `FormField` |
 | Live updates | The countdown digits are `aria-live="off"`; a separate polite region announces only "last minute" and "ended". Toast region is always mounted (`aria-live="polite"`), errors use `role="alert"`; auto-dismiss pauses on hover/focus (WCAG 2.2.1) | `Countdown`, `Toast` |
 | Names | Accessible name starts with the visible text (language buttons: "EN English", WCAG 2.5.3); icon buttons have `aria-label`; images use `alt`, failed images show a labelled fallback | `LanguageSwitcher`, `Stage` |
 | Contrast | Every text/background pair in `tokens.css` is checked for WCAG AA (4.5:1 text, 3:1 UI); gold is decorative or `--gold-text` | `tokens.css` |

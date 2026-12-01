@@ -31,7 +31,8 @@ export function FormField({ label, children, error, hint, required, className, '
         {label}
         {required && <span aria-hidden="true"> *</span>}
       </label>
-      {cloneElement(children, { id, 'aria-invalid': errorText ? true : undefined, 'aria-describedby': describedBy, invalid: !!errorText } as object)}
+      {/* the asterisk is decorative (aria-hidden), so the required state is exposed to assistive tech on the control itself */}
+      {cloneElement(children, { id, 'aria-invalid': errorText ? true : undefined, 'aria-required': required || undefined, 'aria-describedby': describedBy, invalid: !!errorText } as object)}
       {hint && !errorText && (
         <span id={hintId} className="hint">
           {hint}
