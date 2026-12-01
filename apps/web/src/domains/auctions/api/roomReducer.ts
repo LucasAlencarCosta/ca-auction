@@ -1,4 +1,5 @@
 import type { BidRow, LotBidEvent, LotClosedEvent, LotExtendedEvent, LotRoom, PlaceBidResult } from '@leiloes/shared';
+import type { LotStateEvent } from '@/shared/lib/socket';
 
 /**
  * Pure state transitions of the cached lot room (BR-PERF-03). Every socket event, poll response and bid response goes
@@ -73,7 +74,7 @@ export function applyExtended(prev: LotRoom, e: LotExtendedEvent): LotRoom {
   return { ...prev, endsAt: laterIso(prev.endsAt, e.endsAt), extendedMs: e.extendedMs, serverNow: e.serverNow };
 }
 
-export function applyOpened(prev: LotRoom, e: { lotId: string; serverNow?: string }): LotRoom {
+export function applyOpened(prev: LotRoom, e: LotStateEvent): LotRoom {
   if (e.lotId !== prev.id || prev.state !== 'SCHEDULED') return prev;
   return { ...prev, state: 'LIVE', serverNow: e.serverNow ?? prev.serverNow };
 }
@@ -97,7 +98,7 @@ export function applyClosed(prev: LotRoom, e: LotClosedEvent): LotRoom {
   };
 }
 
-export function applyCancelled(prev: LotRoom, e: { lotId: string; serverNow?: string }): LotRoom {
+export function applyCancelled(prev: LotRoom, e: LotStateEvent): LotRoom {
   if (e.lotId !== prev.id || isTerminal(prev.state)) return prev;
   return { ...prev, state: 'CANCELLED', serverNow: e.serverNow ?? prev.serverNow };
 }

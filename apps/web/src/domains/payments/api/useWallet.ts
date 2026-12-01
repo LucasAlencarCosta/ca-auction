@@ -1,20 +1,20 @@
 import { useCallback } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { PERMISSIONS, type Wallet } from '@leiloes/shared';
+import type { Wallet } from '@leiloes/shared';
 import { useAuth } from '@/domains/auth';
 import type { ApiClientError } from '@/shared/lib/api';
 import { useUserSocket } from '@/shared/lib/socket';
 import { paymentsEndpoints } from './endpoints';
-
-export const WALLET_QUERY_KEY = ['wallet'] as const;
+import { useCanViewWallet, walletKey } from './walletKeys';
 
 /** Wallet of the signed-in user. Only queried when the user has `wallet.view`. */
 export function useWallet() {
-  const { user, can } = useAuth();
+  const { user } = useAuth();
+  const enabled = useCanViewWallet();
   return useQuery<Wallet, ApiClientError>({
-    queryKey: [...WALLET_QUERY_KEY, user?.id ?? 'anonymous'],
+    queryKey: walletKey(user?.id),
     queryFn: paymentsEndpoints.wallet,
-    enabled: !!user && can(PERMISSIONS.WALLET_VIEW),
+    enabled,
   });
 }
 
@@ -28,7 +28,7 @@ export function useWalletLiveUpdates(): void {
   const userId = user?.id;
   const onWallet = useCallback(
     (wallet: Wallet) => {
-      if (userId) qc.setQueryData([...WALLET_QUERY_KEY, userId], wallet);
+      if (userId) qc.setQueryData(walletKey(userId), wallet);
     },
     [qc, userId],
   );

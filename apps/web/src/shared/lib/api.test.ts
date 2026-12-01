@@ -9,7 +9,7 @@ vi.mock('./turnstile', () => ({
 }));
 vi.mock('./navigate', () => ({ navigateTo: vi.fn(), currentPath: vi.fn(() => '/auctions') }));
 
-import { ApiClientError, http, withQuery } from './api';
+import { ApiClientError, http, parseJsonBody, toApiClientError, withQuery } from './api';
 import * as turnstile from './turnstile';
 import * as navigate from './navigate';
 
@@ -23,6 +23,23 @@ describe('api client', () => {
 
   it('builds query strings skipping empty values', () => {
     expect(withQuery('/api/lots', { area: 'live', page: 2, q: '', minCents: undefined })).toBe('/api/lots?area=live&page=2');
+  });
+
+  it('parses JSON bodies and tolerates empty or non-JSON ones', () => {
+    expect(parseJsonBody('{"a":1}')).toEqual({ a: 1 });
+    expect(parseJsonBody('')).toBeUndefined();
+    expect(parseJsonBody('<html>boom</html>')).toBeUndefined();
+  });
+
+  it('builds ApiClientError from a body, defaulting the code by status class', () => {
+    expect(toApiClientError(409, { code: 'BID_TOO_LOW', message: 'm', data: { x: 1 } })).toMatchObject({
+      code: 'BID_TOO_LOW',
+      message: 'm',
+      status: 409,
+      data: { x: 1 },
+    });
+    expect(toApiClientError(503, undefined)).toMatchObject({ code: 'INTERNAL_ERROR', message: 'Something went wrong.', status: 503 });
+    expect(toApiClientError(400, null)).toMatchObject({ code: 'VALIDATION_FAILED', status: 400 });
   });
 
   it('GET waits for the read pass, sends cookies and carries no Turnstile header', async () => {
