@@ -3,6 +3,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import type { LoginInput, PublicUser, RegisterInput } from '@leiloes/shared';
 import { ApiClientError } from '@/shared/lib/api';
 import { authEndpoints } from './endpoints';
+import { clearSessionHint, readSessionHint, writeSessionHint } from './sessionHint';
 
 export const ME_QUERY_KEY = ['auth', 'me'] as const;
 
@@ -33,6 +34,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         throw e;
       }
     },
+    // Render the last known user right away; the real answer from /auth/me replaces it.
+    placeholderData: () => readSessionHint(),
     staleTime: Infinity,
     retry: false,
   });
@@ -46,6 +49,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const signIn = useCallback(
     async (input: LoginInput) => {
       const u = await authEndpoints.login(input);
+      writeSessionHint(u);
       resetPrivateCache();
       qc.setQueryData(ME_QUERY_KEY, u);
       return u;
@@ -55,6 +59,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const signUp = useCallback(
     async (input: RegisterInput) => {
       const u = await authEndpoints.register(input);
+      writeSessionHint(u);
       resetPrivateCache();
       qc.setQueryData(ME_QUERY_KEY, u);
       return u;
@@ -65,6 +70,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     try {
       await authEndpoints.logout();
     } finally {
+      clearSessionHint();
       qc.setQueryData(ME_QUERY_KEY, null);
       resetPrivateCache();
     }

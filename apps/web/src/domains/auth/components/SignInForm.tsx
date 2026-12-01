@@ -7,6 +7,7 @@ import { ApiClientError } from '@/shared/lib/api';
 import { translateError, type TranslatableError } from '@/shared/i18n';
 import { apiFieldErrors, zodFieldErrors, type FieldErrors } from '@/shared/lib/validation';
 import { useAuth } from '../api/auth';
+import { readSessionHint } from '../api/sessionHint';
 
 export interface SignInFormProps {
   /** Preserved so "Create account" keeps the post-login destination. */
@@ -22,6 +23,7 @@ export function SignInForm({ next }: SignInFormProps) {
   // kept as an error (not a translated string) so it follows the language when it changes
   const [formError, setFormError] = useState<TranslatableError | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const lastUser = readSessionHint();
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
@@ -51,6 +53,9 @@ export function SignInForm({ next }: SignInFormProps) {
     <form onSubmit={onSubmit} noValidate data-testid="auth-sign-in-form">
       <div className="label">{t('signIn.label')}</div>
       <h2 className="mt8 mb24">{t('signIn.title')}</h2>
+      {lastUser && (
+        <p className="muted mb16" data-testid="auth-welcome-back" dangerouslySetInnerHTML={{ __html: t('signIn.welcomeBack', { name: lastUser.displayName }) }} />
+      )}
       {formError && (
         <Banner tone="bad" className="mb16" data-testid="auth-error">
           {translateError(t, formError)}

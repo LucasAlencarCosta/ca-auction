@@ -15,6 +15,7 @@
     "submit": "Entrar",
     "noAccount": "Ainda não tem conta?",
     "createAccount": "Criar conta",
+    "welcomeBack": "Bem-vindo de volta, <b>{{name}}</b>. Sua sessão expirou.",
     "caption": "Bem-vindo de volta ao leilão."
   },
   "signUp": {

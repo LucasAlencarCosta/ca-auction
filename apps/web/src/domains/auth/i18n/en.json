@@ -15,6 +15,7 @@
     "submit": "Sign in",
     "noAccount": "Don't have an account yet?",
     "createAccount": "Create account",
+    "welcomeBack": "Welcome back, <b>{{name}}</b>. Your session has expired.",
     "caption": "Welcome back to the auction."
   },
   "signUp": {
