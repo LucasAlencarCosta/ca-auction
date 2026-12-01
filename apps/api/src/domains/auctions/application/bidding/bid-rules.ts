@@ -33,7 +33,7 @@ export function assertBidAcceptable(lot: BidTarget, bidderId: string, amountCent
   if (state === 'ENDED') throw new AppError('BID_LOT_ENDED');
   if (lot.leaderId === bidderId) throw new AppError('BID_ALREADY_LEADING', { currentBidCents: lot.currentBidCents });
   const minNextBidCents = minAcceptableBid(lot);
-  if (amountCents < minNextBidCents) {
+  if (amountCents <= minNextBidCents) {
     throw new AppError('BID_BELOW_MINIMUM', { minNextBidCents, currentBidCents: lot.currentBidCents });
   }
 }
