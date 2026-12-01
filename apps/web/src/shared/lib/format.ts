@@ -1,12 +1,11 @@
-import type { Locale } from '@leiloes/shared';
+import { formatMoney as formatMoneyCents, type Locale } from '@leiloes/shared';
 import { activeLocale, i18n } from '../i18n/instance';
 
 type DateInput = string | number | Date;
-const BRL = 'BRL';
 
-/** Money is ALWAYS integer cents in BRL; only the notation follows the active language. */
+/** Money is ALWAYS integer cents in BRL; only the notation follows the active language (single implementation in `@leiloes/shared`). */
 export function formatMoney(cents: number, locale: Locale = activeLocale()): string {
-  return new Intl.NumberFormat(locale, { style: 'currency', currency: BRL }).format(cents / 100);
+  return formatMoneyCents(cents, locale);
 }
 
 /** Short date, e.g. "Oct 22, 2026" / "22 de out. de 2026". */
