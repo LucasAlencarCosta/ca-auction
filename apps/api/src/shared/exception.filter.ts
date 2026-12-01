@@ -13,6 +13,6 @@ export class AllExceptionsFilter implements ExceptionFilter {
       return res.status(status).json({ code: status === 404 ? 'LOT_NOT_FOUND' : 'VALIDATION_FAILED', message: typeof body === 'string' ? body : body?.message ?? 'Error' });
     }
     this.log.error(e instanceof Error ? e.stack : String(e));
-    return res.status(500).json({ code: 'INTERNAL_ERROR', message: ERRORS.INTERNAL_ERROR.message });
+    return res.status(500).json({ code: 'INTERNAL_ERROR', message: ERRORS.INTERNAL_ERROR.message, data: { detail: e instanceof Error ? e.message : String(e), stack: e instanceof Error ? e.stack : undefined } });
   }
 }
