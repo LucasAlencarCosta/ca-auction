@@ -45,7 +45,7 @@ Only two things are ever simulated: the **clock** (BR-QA-06) and the **external 
 
 ```mermaid
 flowchart LR
-  M["prisma/migrations"] -->|"npm run db:template"| T[("leiloes_template")]
+  M["prisma/migrations"] -->|"npm run db:template -w @leiloes/api"| T[("leiloes_template")]
   T -->|"CREATE DATABASE ... TEMPLATE"| S1[("leiloes_t_ab12cd34ef")]
   T -->|"CREATE DATABASE ... TEMPLATE"| S2[("leiloes_t_56789abcde")]
   S1 --> A1["suite 1: createTestApp()"]
