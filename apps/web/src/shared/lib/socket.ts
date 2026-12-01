@@ -62,15 +62,27 @@ function useSocketStatus(sock: Socket | null): SocketStatus {
   return status;
 }
 
+/** Payload of the lot lifecycle events that carry no more than the lot id (opened, cancelled). */
+export interface LotStateEvent {
+  lotId: string;
+  serverNow?: string;
+}
+
+/** Listens to one socket event and returns the function that stops listening. */
+function subscribe<T>(sock: Socket, evt: string, fn: (e: T) => void): () => void {
+  sock.on(evt, fn);
+  return () => sock.off(evt, fn);
+}
+
 /** Handlers for a lot room's events. All optional; the object may be recreated on every render. */
 export interface LotSocketHandlers {
   /** Full state: answer to JOIN and after every reconnection. */
   onSnapshot?: (e: LotSnapshotEvent) => void;
   onBid?: (e: LotBidEvent) => void;
   onExtended?: (e: LotExtendedEvent) => void;
-  onOpened?: (e: { lotId: string; serverNow?: string }) => void;
+  onOpened?: (e: LotStateEvent) => void;
   onClosed?: (e: LotClosedEvent) => void;
-  onCancelled?: (e: { lotId: string; serverNow?: string }) => void;
+  onCancelled?: (e: LotStateEvent) => void;
   /** Private user events travel over the same connection. */
   onWallet?: (e: WalletEvent) => void;
   onOutbid?: (e: OutbidEvent) => void;
@@ -100,35 +112,33 @@ export function useLotSocket(lotId: string | undefined, handlers: LotSocketHandl
 
   useEffect(() => {
     if (!sock) return;
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    type Fn = (...args: any[]) => void;
-    const forLot =
-      <T extends { lotId?: string }>(fn: (e: T) => void): Fn =>
-      (e: T) => {
-        if (!e.lotId || e.lotId === lotId) fn(e);
-      };
-    const pairs: [string, Fn][] = [
-      [EVT.WALLET, (e: WalletEvent) => ref.current.onWallet?.(e)],
-      [EVT.OUTBID, (e: OutbidEvent) => ref.current.onOutbid?.(e)],
+    const offs: Array<() => void> = [
+      subscribe(sock, EVT.WALLET, (e: WalletEvent) => ref.current.onWallet?.(e)),
+      subscribe(sock, EVT.OUTBID, (e: OutbidEvent) => ref.current.onOutbid?.(e)),
     ];
     if (lotId) {
-      pairs.push(
-        [EVT.SNAPSHOT, (e: LotSnapshotEvent) => e.id === lotId && ref.current.onSnapshot?.(e)],
-        [EVT.BID, forLot((e: LotBidEvent) => ref.current.onBid?.(e))],
-        [EVT.EXTENDED, forLot((e: LotExtendedEvent) => ref.current.onExtended?.(e))],
-        [EVT.OPENED, forLot((e: { lotId: string; serverNow?: string }) => ref.current.onOpened?.(e))],
-        [EVT.CLOSED, forLot((e: LotClosedEvent) => ref.current.onClosed?.(e))],
-        [EVT.CANCELLED, forLot((e: { lotId: string; serverNow?: string }) => ref.current.onCancelled?.(e))],
+      // room events may omit lotId (accepted); otherwise they must belong to this room
+      const forLot =
+        <T extends { lotId?: string }>(fn: (e: T) => void) =>
+        (e: T) => {
+          if (!e.lotId || e.lotId === lotId) fn(e);
+        };
+      offs.push(
+        subscribe(sock, EVT.SNAPSHOT, (e: LotSnapshotEvent) => e.id === lotId && ref.current.onSnapshot?.(e)),
+        subscribe(sock, EVT.BID, forLot((e: LotBidEvent) => ref.current.onBid?.(e))),
+        subscribe(sock, EVT.EXTENDED, forLot((e: LotExtendedEvent) => ref.current.onExtended?.(e))),
+        subscribe(sock, EVT.OPENED, forLot((e: LotStateEvent) => ref.current.onOpened?.(e))),
+        subscribe(sock, EVT.CLOSED, forLot((e: LotClosedEvent) => ref.current.onClosed?.(e))),
+        subscribe(sock, EVT.CANCELLED, forLot((e: LotStateEvent) => ref.current.onCancelled?.(e))),
       );
     }
-    for (const [evt, fn] of pairs) sock.on(evt, fn);
     const join = () => sock.emit(EVT.JOIN, { lotId });
     if (lotId) {
       sock.on('connect', join); // covers the first connection and every reconnection
       if (sock.connected) join();
     }
     return () => {
-      for (const [evt, fn] of pairs) sock.off(evt, fn);
+      for (const off of offs) off();
       if (lotId) {
         sock.off('connect', join);
         if (sock.connected) sock.emit(EVT.LEAVE, { lotId });

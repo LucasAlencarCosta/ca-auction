@@ -1,18 +1,12 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import type { LotRoom, PlaceBidResult, Wallet } from '@leiloes/shared';
 import { useAuth } from '@/domains/auth';
-import { WALLET_QUERY_KEY } from '@/domains/payments';
+import { walletKey } from '@/domains/payments';
+import { newIdempotencyKey } from '@/shared/lib/idempotency';
 import { syncServerClock } from '@/shared/lib/serverClock';
 import { auctionsEndpoints } from './endpoints';
 import { applyPlaceBidResult } from './roomReducer';
 import { roomKey } from './roomQueries';
-
-/** A fresh key for every attempt (BR-BID-09: the API de-duplicates a repeated key, a new attempt must not be swallowed). */
-export function newIdempotencyKey(): string {
-  const c = globalThis.crypto;
-  if (c && typeof c.randomUUID === 'function') return c.randomUUID();
-  return `bid-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
-}
 
 /**
  * POST /lots/:id/bids. On success the response is applied like a socket update (room + wallet caches).
@@ -23,11 +17,11 @@ export function usePlaceBid(lotId: string) {
   const { user } = useAuth();
   const userId = user?.id;
   return useMutation<PlaceBidResult, Error, { amountCents: number }>({
-    mutationFn: ({ amountCents }) => auctionsEndpoints.placeBid(lotId, { amountCents, idempotencyKey: newIdempotencyKey() }),
+    mutationFn: ({ amountCents }) => auctionsEndpoints.placeBid(lotId, { amountCents, idempotencyKey: newIdempotencyKey('bid') }),
     onSuccess: (result) => {
       syncServerClock(result.lot.serverNow);
       qc.setQueryData<LotRoom>(roomKey(lotId), (prev) => applyPlaceBidResult(prev, result));
-      if (userId) qc.setQueryData<Wallet>([...WALLET_QUERY_KEY, userId], result.wallet);
+      if (userId) qc.setQueryData<Wallet>(walletKey(userId), result.wallet);
       void qc.invalidateQueries({ queryKey: ['auctions', 'my-bids'] });
     },
     onError: () => {

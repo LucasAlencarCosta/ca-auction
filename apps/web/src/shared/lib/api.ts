@@ -38,6 +38,23 @@ export function withQuery(path: string, query?: RequestOptions['query']): string
   return qs ? `${path}${path.includes('?') ? '&' : '?'}${qs}` : path;
 }
 
+/** Parses a response body; empty or non-JSON bodies yield `undefined` (the status alone then drives the error). */
+export function parseJsonBody(text: string): unknown {
+  if (!text) return undefined;
+  try {
+    return JSON.parse(text);
+  } catch {
+    return undefined;
+  }
+}
+
+/** Maps a failed response to ApiClientError: uses the API body `{ code, message, data }` and falls back by status class. */
+export function toApiClientError(status: number, body: unknown): ApiClientError {
+  const err = (body ?? {}) as Partial<ApiError>;
+  const code = (err.code ?? (status >= 500 ? 'INTERNAL_ERROR' : 'VALIDATION_FAILED')) as ErrorCode;
+  return new ApiClientError(code, err.message ?? 'Something went wrong.', status, err.data);
+}
+
 function goToVerificationFailed(): void {
   invalidatePass();
   if (currentPath() !== TURNSTILE_FAIL_PATH) navigateTo(TURNSTILE_FAIL_PATH);
@@ -78,21 +95,11 @@ export async function request<T>(method: string, path: string, opts: RequestOpti
     throw new ApiClientError('NETWORK_UNAVAILABLE', 'No connection to the server.', 0);
   }
 
-  const text = await res.text();
-  let json: unknown = undefined;
-  if (text) {
-    try {
-      json = JSON.parse(text);
-    } catch {
-      /* non-JSON body */
-    }
-  }
-
+  const json = parseJsonBody(await res.text());
   if (!res.ok) {
-    const err = (json ?? {}) as Partial<ApiError>;
-    const code = (err.code ?? (res.status >= 500 ? 'INTERNAL_ERROR' : 'VALIDATION_FAILED')) as ErrorCode;
-    if (code === 'TURNSTILE_FAILED') goToVerificationFailed();
-    throw new ApiClientError(code, err.message ?? 'Something went wrong.', res.status, err.data);
+    const err = toApiClientError(res.status, json);
+    if (err.code === 'TURNSTILE_FAILED') goToVerificationFailed();
+    throw err;
   }
   return json as T;
 }

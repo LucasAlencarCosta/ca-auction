@@ -1,5 +1,6 @@
-export { useWallet, useWalletLiveUpdates, WALLET_QUERY_KEY } from './api/useWallet';
-export { useWalletEntries, WALLET_ENTRIES_KEY } from './api/useWalletEntries';
+export { useWallet, useWalletLiveUpdates } from './api/useWallet';
+export { useWalletEntries } from './api/useWalletEntries';
+export { WALLET_QUERY_KEY, WALLET_ENTRIES_KEY, walletKey, walletEntriesKey } from './api/walletKeys';
 export { useDeposit } from './api/useDeposit';
 export { validateDepositAmount } from './api/depositValidation';
 export { paymentsEndpoints } from './api/endpoints';
