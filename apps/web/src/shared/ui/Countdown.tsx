@@ -56,7 +56,7 @@ export function Countdown({ endsAt, label, badge, hotBelowMs = 60_000, variant =
     );
   }
   return (
-    <div className={cx('timer', !ended && remaining < hotBelowMs && 'hot', className)} data-remaining-ms={remaining} data-ended={ended} {...rest}>
+    <div className={cx('timer', hot && 'hot', className)} data-remaining-ms={remaining} data-ended={ended} {...rest}>
       <div>
         {label && <small>{label}</small>}
         <span className="digits" data-ended={ended} role="timer" aria-live="off">
