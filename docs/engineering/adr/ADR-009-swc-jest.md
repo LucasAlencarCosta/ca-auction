@@ -9,8 +9,8 @@ BR-QA-03 requires back-end unit tests in Jest with SWC (`@swc/jest`). The suite 
 
 ## Decision
 
-- **Jest 29 + `@swc/jest`** as the transformer (Rust compiler, no type-check): target `es2022`, `legacyDecorator` and `decoratorMetadata` enabled (required by Nest dependency injection), `keepClassNames`, CommonJS output. `moduleNameMapper` resolves `@leiloes/shared` to its TypeScript source so no build step is required. Types are checked separately by `npm run typecheck`.
-- **Real PostgreSQL, no database mocks.** `npm run db:template` builds `leiloes_template` once (`prisma migrate deploy`); each suite calls `createTestApp()`, which creates `leiloes_t_<random>` with `CREATE DATABASE ... TEMPLATE leiloes_template`, boots the full `AppModule`, and drops the database in `close()`.
+- **Jest 29 + `@swc/jest`** as the transformer (Rust compiler, no type-check): target `es2022`, `legacyDecorator` and `decoratorMetadata` enabled (required by Nest dependency injection), `keepClassNames`, CommonJS output. `moduleNameMapper` resolves `@leiloes/shared` to its TypeScript source so no build step is required. Types are checked separately by `npm run typecheck -w @leiloes/api`.
+- **Real PostgreSQL, no database mocks.** `npm run db:template -w @leiloes/api` builds `leiloes_template` once (`prisma migrate deploy`); each suite calls `createTestApp()`, which creates `leiloes_t_<random>` with `CREATE DATABASE ... TEMPLATE leiloes_template`, boots the full `AppModule`, and drops the database in `close()`.
 - `test/env.ts` (jest `setupFiles`) sets safe defaults: `TURNSTILE_ENFORCE=0`, `TEST_MODE=1`, `SETTLEMENT_TICKER=0`; configuration is read on demand (`cfg()`), so specs can override per suite.
 - Time is frozen with `jest.spyOn(clock, 'now')`; Cloudflare is replaced with a fake `fetch`; the external catalog is stubbed per spec; sockets use a real server on port 0 with `socket.io-client`.
 
@@ -23,7 +23,7 @@ Positive:
 
 Negative:
 
-- SWC does not type-check, so type errors surface only through `npm run typecheck`.
+- SWC does not type-check, so type errors surface only through `npm run typecheck -w @leiloes/api`.
 - The template database must be rebuilt after every migration, and nobody may be connected to it while it is copied.
 - Requires a local PostgreSQL server (role `lucascosta` by default; override with `TEST_DB_ADMIN_URL`).
 - `legacyDecorator` + metadata is SWC-specific configuration that must stay aligned with `tsconfig` (`experimentalDecorators`, `emitDecoratorMetadata`).
