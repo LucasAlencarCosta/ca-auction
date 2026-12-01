@@ -46,8 +46,7 @@ const UNITS: [Intl.RelativeTimeFormatUnit, number][] = [
 export function formatRelative(value: DateInput, now: number = Date.now(), locale: Locale = activeLocale()): string {
   const diff = new Date(value).getTime() - now;
   const rtf = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' });
-  for (const [unit, size] of UNITS) {
-    if (Math.abs(diff) >= size || unit === 'second') return rtf.format(Math.round(diff / size), unit);
-  }
-  return rtf.format(0, 'second');
+  // First unit the difference reaches; anything under a second falls through to the last entry ("second").
+  const [unit, size] = UNITS.find(([, size]) => Math.abs(diff) >= size) ?? UNITS[UNITS.length - 1];
+  return rtf.format(Math.round(diff / size), unit);
 }
