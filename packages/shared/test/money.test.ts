@@ -21,6 +21,12 @@ describe('parseMoneyToCents (money is integer cents, BRL)', () => {
     expect(parseMoneyToCents(input)).toBeNull();
   });
 
+  it('rejects amounts that cannot be represented exactly as integer cents', () => {
+    expect(parseMoneyToCents('90071992547410')).toBeNull();
+    expect(parseMoneyToCents('99999999999999999999')).toBeNull();
+    expect(parseMoneyToCents('90071992547409,90')).toBe(9_007_199_254_740_990);
+  });
+
   it('never returns a fractional number of cents', () => {
     expect(Number.isInteger(parseMoneyToCents('19,99'))).toBe(true);
     expect(parseMoneyToCents('19,99')).toBe(1_999);
